@@ -16,7 +16,7 @@ label.chip{display:inline-block;margin:0 6px 6px 0}
 label.chip input{display:none}
 label.chip span{display:inline-block;padding:8px 14px;border:1px solid var(--bd);border-radius:20px}
 label.chip input:checked+span{background:var(--ac);color:#fff;border-color:var(--ac)}
-input[type=text],input[type=date],textarea{width:100%;padding:10px;font:inherit;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg)}
+input[type=text],input[type=date],textarea,select{width:100%;padding:10px;font:inherit;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg)}
 button,.btn{-webkit-appearance:none;appearance:none;display:block;width:100%;padding:14px;margin-top:8px;font:inherit;font-weight:600;border:0;border-radius:10px;background:var(--ac);color:#fff;text-align:center;text-decoration:none}
 button.sub{background:transparent;color:var(--ac);border:1px solid var(--ac)}
 button:disabled{opacity:.5}
@@ -74,6 +74,19 @@ canvas,video{width:100%;border-radius:8px;background:#000;display:block}
   <button id="copyall" class="sub">📋 日付・コメント・風の一覧をまとめてコピー</button>
   <textarea id="archive" rows="10" readonly class="hide" style="margin-top:8px"></textarea>
   <div id="cmsg" class="mut"></div>
+  <div id="logbox">
+    <p class="mut" style="margin:16px 0 4px">風ログ（年間の分析用。年に数回、パソコンで集計します）</p>
+    <p class="mut" style="margin:0 0 4px">体重帯（任意・風の強さを比べるため）</p>
+    <select id="wt">
+      <option value="">未設定</option><option value="lt60">60kg未満</option><option value="60-70">60〜70kg</option>
+      <option value="70-80">70〜80kg</option><option value="ge80">80kg以上</option>
+    </select>
+    <p class="mut" style="margin:10px 0 4px">YouTubeのURL（公開後に貼る。空欄でOK）</p>
+    <input type="text" id="lurl" placeholder="https://youtu.be/…">
+    <button id="savelog" class="sub">💾 風ログを保存（.log）</button>
+    <button id="sharelog" class="sub">📤 共有メニューで保存（Boxなど）</button>
+    <div id="lmsg" class="mut"></div>
+  </div>
 </div>
 
 <div class="card">
@@ -89,6 +102,7 @@ canvas,video{width:100%;border-radius:8px;background:#000;display:block}
 <div class="card" id="result" hidden>
   <h2>④ 確認してアップロード</h2>
   <video id="out" controls playsinline></video>
+  <button id="savelog2" class="sub">💾 風ログを保存（YouTubeに送る前に）</button>
   <p class="mut" style="margin:10px 0 4px">YouTubeのタイトル（自動で入ります。直せます）</p>
   <input type="text" id="t">
   <p class="mut" style="margin:8px 0 4px">説明欄（場所・日付・コメント・風の一覧）</p>
@@ -100,6 +114,8 @@ canvas,video{width:100%;border-radius:8px;background:#000;display:block}
   <button id="share">▶ YouTubeアプリに送る（おすすめ）</button>
   <button id="copyT" class="sub">タイトルをコピー</button>
   <button id="copyD" class="sub">説明欄をコピー（ハッシュタグ込み）</button>
+  <label class="mut" style="display:block;margin:8px 0"><input type="checkbox" id="rel"> 説明欄に「風ログアプリの案内」を入れる（guest.html の公開後に使う）</label>
+  <button id="copyPin" class="sub">固定コメント用の文をコピー</button>
   <button id="api" class="hide">⬆ このアプリから直接アップロード（API）</button>
   <a id="save" class="btn sub" style="background:transparent;color:var(--ac);border:1px solid var(--ac)">動画を端末に保存</a>
   <p class="mut" style="margin:8px 0 0">iPhone: 「YouTubeアプリに送る」で共有先にYouTubeが出ないときは、共有画面の「ビデオを保存」で写真アプリに保存してから、YouTubeアプリで追加してください。</p>
@@ -176,6 +192,7 @@ $("file").onchange = async e => {
   $("ok").disabled = true;
   const r = await shotTime(file);
   const t = r ? r.t : new Date();
+    shotHM = hmOf(t);
   $("fname").textContent = file.name + (r
     ? `（撮影 ${t.getMonth() + 1}/${t.getDate()} ${t.getHours()}:${String(t.getMinutes()).padStart(2, "0")} ← ${r.src}）`
     : "（撮影日時を取得できませんでした。日付と時刻を確認してください）");
@@ -307,6 +324,80 @@ $("copyall").onclick = async () => {
     $("cmsg").textContent = "自動コピーできませんでした。上の文字を長押ししてコピーしてください。";
   }
 };
+
+// ==== 風ログ（純粋関数）begin ==== 形式の仕様: 40_projects/wind_forecast/wind_log_spec.md（wl1）
+const LOG_VER = "wl1";
+const LV_CODE = { w: 0, b: 1, "6": 2, "5": 3, "4": 4, "3": 5, "2": 6 };   // 風の強さ → 0〜6（大きいほど強い）
+const WT_OPTS = ["lt60", "60-70", "70-80", "ge80"];                      // 体重帯（任意）
+const YT_URL = /^https:\/\/(youtu\.be\/|www\.youtube\.com\/|youtube\.com\/|m\.youtube\.com\/)[A-Za-z0-9_\-.\/?=&%]+$/;
+// タブ・改行・制御文字は空白にする（1行が崩れたり、偽の項目を作られたりしないため）
+const logClean = (s, max) => String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+function buildLog(o) {   // o = { date:"YYYY-MM-DD", time:"HHMM", spot, wind:{9:"5",…}, dir:{9:"NE",…}, wt, url, note }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date || "")) throw new Error("日付を入れてください。");
+  const spot = logClean(o.spot, 40);
+  if (!spot) throw new Error("場所を入れてください。");
+  if (!HRS.some(h => o.wind[h])) throw new Error("風を1つ以上選んでください。");
+  const f = [LOG_VER, "date=" + o.date, "spot=" + spot];
+  if (/^\d{4}$/.test(o.time || "")) f.push("time=" + o.time);
+  HRS.forEach(h => {
+    if (!o.wind[h]) return;
+    if (!(o.wind[h] in LV_CODE)) throw new Error("風の値が不正です。");
+    f.push(`w${String(h).padStart(2, "0")}=${LV_CODE[o.wind[h]]}`);
+  });
+  HRS.forEach(h => { if (o.dir[h]) f.push(`d${String(h).padStart(2, "0")}=${o.dir[h]}`); });
+  if (WT_OPTS.includes(o.wt)) f.push("wt=" + o.wt);
+  const url = String(o.url || "").trim();
+  if (url) {
+    if (!YT_URL.test(url) || url.length > 200) throw new Error("YouTubeのURLの形式ではありません。空欄にするか、貼り直してください。");
+    f.push("url=" + url);
+  }
+  const note = logClean(o.note, 200);
+  if (note) f.push("note=" + note);
+  return f.join("\t") + "\n";
+}
+// ==== 風ログ（純粋関数）end ====
+
+// ---- 風ログ: 画面とのつなぎ ----
+let shotHM = "";                                   // 撮影時刻 HHMM（動画を選んだとき）
+const hmOf = d => String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0");
+const logMsg = t => { $("lmsg").textContent = t; $("msg").textContent = t; };
+function logFile() {
+  let c = $("comment").value;
+  if (lastHeader && c.startsWith(lastHeader)) c = c.slice(lastHeader.length);   // 【場所】日付 は項目に分けて持つので除く
+  const o = { date: $("date").value, time: shotHM || hmOf(new Date()), spot: spotName(), wind, dir, wt: $("wt").value, url: $("lurl").value, note: c };
+  return { text: buildLog(o), name: `wind_log_${o.date}_${o.time}.log` };
+}
+function saveLog() {
+  let r;
+  try { r = logFile(); } catch (e) { logMsg(e.message); return; }
+  const u = URL.createObjectURL(new Blob([r.text], { type: "text/plain;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = u; a.download = r.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 10000);
+  logMsg(`風ログを保存しました（${r.name}）。Boxの wind_log フォルダに移してください。`);
+}
+async function shareLog() {
+  let r;
+  try { r = logFile(); } catch (e) { logMsg(e.message); return; }
+  const f = new File([r.text], r.name, { type: "text/plain" });
+  if (!navigator.canShare || !navigator.canShare({ files: [f] })) { logMsg("この端末では共有メニューで保存できません。「風ログを保存」を使ってください。"); return; }
+  try { await navigator.share({ files: [f] }); logMsg("共有メニューを開きました。保存先にBoxなどを選んでください。"); } catch (e) { /* キャンセル */ }
+}
+$("savelog").onclick = saveLog;
+$("savelog2").onclick = saveLog;
+$("sharelog").onclick = shareLog;
+// 説明欄の「関連」案内（ゲスト用ページ guest.html を公開してから使う）
+const guestUrl = () => { try { return new URL("guest.html", location.href).href; } catch (e) { return ""; } };
+const relText = () => `[関連]\nこの動画の風ログは、無料アプリで記録しています。\nあなたも使ってみてください（プロフィールのリンクからも開けます）\n${guestUrl()}`;
+try { $("wt").value = localStorage.getItem("wl_wt") || ""; $("rel").checked = localStorage.getItem("wl_rel") === "1"; } catch (e) { /* 保存できない環境では既定のまま */ }
+$("wt").onchange = () => { try { localStorage.setItem("wl_wt", $("wt").value); } catch (e) { /* 無視 */ } };
+$("rel").onchange = () => {
+  try { localStorage.setItem("wl_rel", $("rel").checked ? "1" : "0"); } catch (e) { /* 無視 */ }
+  const d = $("d");
+  d.value = d.value.replace(/\s*\[関連\][\s\S]*$/, "");
+  if ($("rel").checked) d.value = d.value.trimEnd() + "\n\n" + relText();
+};
+$("copyPin").onclick = () => copyTo(`この動画の風の状況（場所・時間帯別の風向・風の強さ）は、無料アプリで記録しています。スマホだけで使えます。\n\n使ってみたい方は、プロフィールのリンクから。\n${guestUrl()}\n\n#WingFoil #風ログ`, "固定コメント用の文をコピーしました。");
 
 // 動画に焼き付けるグラフ（薄いグレーの半透明パネル）。論理サイズ1000x500で描いて拡大縮小する
 // 矢印の経路をCanvasに作る（中心x,y・向きdeg・倍率sc）。塗りと縁取りは呼び出し側で行う
@@ -464,7 +555,7 @@ const hashtags = sp => `#WingFoil #Shorts${sp ? " " + (SPOT_TAG[sp] || "#" + sp.
 const fullDesc = () => `${$("d").value.trim()}\n\n${$("h").value.trim()}`;
 function fillYT() {                       // YouTube用の既定値: タイトル / 説明欄 / ハッシュタグ / 場所
   $("t").value = M.title;
-  $("d").value = archiveText();
+  $("d").value = archiveText() + ($("rel").checked ? "\n\n" + relText() : "");
   $("h").value = hashtags(M.sp);
   $("loc").value = M.sp;
 }
