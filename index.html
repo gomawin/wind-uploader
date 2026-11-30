@@ -65,22 +65,22 @@ canvas,video{width:100%;border-radius:8px;background:#000;display:block}
   <input type="text" id="other" class="hide" placeholder="場所を入力">
   <p class="mut" style="margin:8px 0 4px">日付（動画の撮影日が自動で入ります）</p>
   <input type="date" id="date">
-  <p class="mut" style="margin:10px 0 4px">焼き付ける文字（自由に編集できます。【場所】日付は最初から表示、それ以降の文字は動画の冒頭でタイピング表示されます。【場所】日付を消すと、焼き付けにも入りません）</p>
+  <p class="mut" style="margin:10px 0 4px">焼き付ける文字（自由に編集できます。【場所】日付を消すと、焼き付けにも入りません）</p>
   <textarea id="comment" rows="5"></textarea>
-  <p class="mut" style="margin:8px 0 4px">映像の時刻（コメントの下に1行あけて、最初から表示されます。消すと入りません）</p>
+  <p class="mut" style="margin:8px 0 4px">映像の時刻（動画の撮影時刻が自動で入ります。コメントの下に1行あけて入ります。消すと入りません）</p>
   <input type="text" id="tline">
 </div>
 
 <div class="card">
   <h2>③ 余韻テキスト（複数選択できます）</h2>
-  <p class="mut" style="margin:0 0 8px">選んだ言葉は、コメントの下に1行ずつ入り、動画の冒頭で1文字ずつタイピング表示されます（全体で約2〜4秒）。</p>
+  <p class="mut" style="margin:0 0 8px">選んだ言葉は、コメントの下に1行ずつ入り、動画の最初の3秒間に文字として表示されます。</p>
   <div id="yoin" class="yoin"></div>
   <div id="ycnt" class="mut"></div>
 </div>
 
 <div class="card">
   <h2>④ 時間別の風（風速 m/s と風向き）</h2>
-  <p class="mut" style="margin:0 0 8px">時間ごとに、上の段で風速（m/s）、下の段で風向きをタップして選びます。選ばない時間は出ません（—）。グラフには、風速を矢印の色、風向きを矢印の向きで焼き付けます。風向きは「風が吹いてくる方向」です（北西＝北西から吹く）。矢印は風が吹いていく向きで、上が北です。風向きを選ばない時間は、矢印の代わりに丸になります。動画では、文字のあとに1時間ごと0.5秒間隔で段階的に表示されます。</p>
+  <p class="mut" style="margin:0 0 8px">時間ごとに、上の段で風速（m/s）、下の段で風向きをタップして選びます。選ばない時間は出ません（—）。グラフには、風速を矢印の色、風向きを矢印の向きで焼き付けます。風向きは「風が吹いてくる方向」です（北西＝北西から吹く）。矢印は風が吹いていく向きで、上が北です。風向きを選ばない時間は、矢印の代わりに丸になります。動画では、最初の3秒は文字だけを表示し、そのあとグラフが1時間ごと1秒間隔で段階的に表示されます。</p>
   <div id="winds"></div>
   <div id="chart"></div>
   <div id="logbox">
@@ -168,6 +168,14 @@ async function shotTime(f) {
       const type = String.fromCharCode(hd.getUint8(4), hd.getUint8(5), hd.getUint8(6), hd.getUint8(7));
       if (size === 1) { size = Number(hd.getBigUint64(8)); hl = 16; } else if (size === 0) size = f.size - off;
       if (type === "moov") {
+        // ① 撮影した場所の現地時刻（iPhoneなどが記録。例 2026-12-01T13:05:12+0900）をそのまま使う
+        try {
+          const txt = new TextDecoder("latin1").decode(new Uint8Array(await f.slice(off, off + Math.min(size, 8 << 20)).arrayBuffer()));
+          const i = txt.indexOf("com.apple.quicktime.creationdate");
+          const m = i >= 0 && txt.slice(i, i + 600).match(/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})/);
+          if (m && +m[1] >= 2000) return { t: new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]), src: "動画の撮影日時" };
+        } catch (e) {}
+        // ② 動画に記録された作成日時（世界標準時なので、この端末の時刻に直す）
         const b = new DataView(await f.slice(off + hl, off + hl + 32).arrayBuffer());
         const secs = b.getUint8(8) === 1 ? Number(b.getBigUint64(12)) : b.getUint32(12);
         const t = new Date((secs - 2082844800) * 1000);
@@ -485,34 +493,34 @@ async function burn(dst) {
   const c = $("cv"); c.width = W; c.height = H;
   const ctx = c.getContext("2d");
 
-  // 文字=幅の4.5% / 濃いグレー / 薄いグレーの半透明ボックス / 余白12 / 上から8% / 中央寄せ
-  const fs = Math.round(W * 0.045), pad = 12, side = 20, lh = fs * 1.25;
-  ctx.font = `${fs}px ${FONT}`;
-  const lines = wrapO(ctx, M.text, W - 2 * (pad + side));
-  const bw = lines.length ? Math.max(...lines.map(l => ctx.measureText(l.s).width)) : 0;
-  // 時間割: 【場所】日付と時刻は最初から表示 → 残りの文字を1文字ずつ(約2〜4秒) → 少し待つ → 風速グラフを1時間ずつ0.5秒間隔で表示
-  const hl = M.head.length, ml = M.mid.length, tailStart = hl + ml;
-  const TD = 0.3, TY = ml ? Math.min(4, Math.max(2, ml * 0.06)) : 0, GAP = 0.5;
-  const gStart = TD + TY + (ml ? 0.4 : 0);
-  const bx = (W - bw) / 2, by = H * 0.08;
-  const gw = Math.min(W * 0.94, H * 0.84);              // グラフの幅（縦長なら画面幅の94%）
+  // 文字=短辺の4.5%（縦動画は幅の4.5%と同じ） / 濃いグレー / 薄いグレーの半透明ボックス / 余白12 / 上から8% / 中央寄せ
+  // 時間割: 最初の3秒は文字だけ → そのあと風速グラフを1時間ずつ1秒間隔で表示
+  const TEXT_SEC = 3, GAP = 1, gStart = TEXT_SEC;
+  const pad = 12, side = 20, by = H * 0.08;
+  const gwMax = Math.min(W * 0.94, H * 0.84);            // グラフの幅の上限（縦長なら画面幅の94%）
+  let fs, lh, lines, bw, boxBottom, gw;
+  for (let sc = 1; sc >= 0.6; sc -= 0.1) {               // 文字とグラフが重ならないよう、入りきらなければ文字を少し小さくする
+    fs = Math.round(Math.min(W, H) * 0.045 * sc); lh = fs * 1.25;
+    ctx.font = `${fs}px ${FONT}`;
+    lines = wrapO(ctx, M.text, W - 2 * (pad + side));
+    bw = lines.length ? Math.max(...lines.map(l => ctx.measureText(l.s).width)) : 0;
+    boxBottom = lines.length ? by + lines.length * lh + pad - (lh - fs) : by;   // 文字ボックスの下端
+    gw = Math.min(gwMax, (H - boxBottom - 16 - H * 0.02) * 2);   // 文字の下に残った高さに入る幅（グラフは横:縦=2:1）
+    if (gw >= gwMax * 0.7) break;
+  }
+  gw = Math.max(gw, 120);
+  const bx = (W - bw) / 2;
   const nData = HRS.filter(h => wind[h]).length;         // 風の入力が1つもなければグラフなし
   const gcs = []; for (let i = 1; i <= nData; i++) gcs.push(graphCanvas(gw, i));   // gcs[i-1] = 先頭からi時間分を描いたグラフ
-  const gh = gcs.length ? gcs[0].height : 0;
-  const boxBottom = lines.length ? by + lines.length * lh + pad - (lh - fs) : by;   // 文字ボックスの下端
-  const gx = (W - gw) / 2, gy = Math.min(boxBottom + 16, H - gh);   // 文字の直下に配置
+  const gx = (W - gw) / 2, gy = boxBottom + 16;          // 文字の直下に配置
   const drawFrame = end => {
     const t = v.currentTime;
-    const n = end ? ml : ml ? Math.max(0, Math.min(ml, Math.floor((t - TD) / TY * ml))) : 0;   // タイピングで見せる文字数
     ctx.drawImage(v, 0, 0, W, H);
     ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.font = `${fs}px ${FONT}`;
     ctx.fillStyle = "rgba(236,239,241,.72)";             // 薄いグレーの半透明（文字は濃いグレー）
     if (lines.length) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx - pad, by - pad, bw + 2 * pad, lines.length * lh + 2 * pad - (lh - fs), 12) : ctx.rect(bx - pad, by - pad, bw + 2 * pad, lines.length * lh + 2 * pad - (lh - fs)); ctx.fill(); }
     ctx.fillStyle = "#111";
-    lines.forEach((l, i) => {
-      const s = l.off >= tailStart ? l.s : l.s.slice(0, Math.max(0, hl + n - l.off));   // 時刻の行は常に全部、それ以外はタイピングの途中まで
-      if (s) ctx.fillText(s, bx, by + i * lh);
-    });
+    lines.forEach((l, i) => ctx.fillText(l.s, bx, by + i * lh));
     if (gcs.length && (end || t >= gStart)) {
       const i = end ? gcs.length : Math.min(gcs.length, Math.floor((t - gStart) / GAP) + 1);
       ctx.drawImage(gcs[i - 1], gx, gy);
