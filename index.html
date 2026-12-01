@@ -111,7 +111,7 @@ canvas,video{width:100%;border-radius:8px;background:#000;display:block}
 <div class="card" id="result" hidden>
   <h2>⑥ 確認してアップロード</h2>
   <video id="out" controls playsinline></video>
-  <p class="mut" style="margin:10px 0 4px">サムネ画像（冒頭の「処理中...0%」の画面）。YouTubeは自動でサムネを選ぶので、確実に使うにはYouTube Studioでこの画像をサムネに設定してください。</p>
+  <p class="mut" style="margin:10px 0 4px">サムネ画像（冒頭の「答え合わせ 0%」の画面）。YouTubeは自動でサムネを選ぶので、確実に使うにはYouTube Studioでこの画像をサムネに設定してください。</p>
   <img id="thumb" alt="サムネ画像" style="width:100%;border-radius:8px;display:block">
   <a id="saveThumb" class="btn sub" style="background:transparent;color:var(--ac);border:1px solid var(--ac)">🖼 サムネ画像を保存</a>
   <p class="mut" style="margin:10px 0 4px">YouTubeのタイトル（自動で入ります。直せます）</p>
@@ -127,6 +127,7 @@ canvas,video{width:100%;border-radius:8px;background:#000;display:block}
   <button id="copyD" class="sub">説明欄をコピー（ハッシュタグ込み）</button>
   <label class="mut" style="display:block;margin:8px 0"><input type="checkbox" id="rel"> 説明欄に「風ログアプリの案内」を入れる（guest.html の公開後に使う）</label>
   <button id="copyPin" class="sub">固定コメント用の文をコピー</button>
+  <select id="priv" class="hide"><option value="private">非公開</option><option value="unlisted">限定公開</option><option value="public">公開</option></select>
   <button id="api" class="hide">⬆ このアプリから直接アップロード（API）</button>
   <a id="save" class="btn sub" style="background:transparent;color:var(--ac);border:1px solid var(--ac)">動画を端末に保存</a>
   <p class="mut" style="margin:8px 0 0">iPhone: 「YouTubeアプリに送る」で共有先にYouTubeが出ないときは、共有画面の「ビデオを保存」で写真アプリに保存してから、YouTubeアプリで追加してください。</p>
@@ -480,7 +481,7 @@ function arrowPath(g, x, y, deg, sc) {
   g.beginPath(); ARROW.forEach(([px, py], i) => i ? g.lineTo(px, py) : g.moveTo(px, py)); g.closePath();
   g.restore();
 }
-function graphCanvas(gw, lim, banner) {   // banner=false: 「処理中...%」の帯なし（最後の3秒用）   // lim: 風の入力がある時間のうち、先頭から何個まで描くか（省略すると全部）
+function graphCanvas(gw, lim, banner) {   // banner=false: 「答え合わせ %」の帯なし（最後の3秒用）   // lim: 風の入力がある時間のうち、先頭から何個まで描くか（省略すると全部）
   if (!HRS.some(h => wind[h])) return null;
   const nAll = HRS.filter(h => wind[h]).length;
   const shown = new Set(HRS.filter(h => wind[h]).slice(0, lim == null ? nAll : lim));   // lim=0 は矢印なしの空のグラフ
@@ -488,7 +489,7 @@ function graphCanvas(gw, lim, banner) {   // banner=false: 「処理中...%」�
   const W = h => shown.has(h) ? wind[h] : "";
   const k = gw / 1000, c = document.createElement("canvas");
   const showB = banner !== false;
-  c.width = Math.round(gw); c.height = Math.round((showB ? 630 : 500) * k);   // 上の130は「処理中...%」の帯、下の500がグラフ
+  c.width = Math.round(gw); c.height = Math.round((showB ? 630 : 500) * k);   // 上の130は「答え合わせ %」の帯、下の500がグラフ
   const g = c.getContext("2d");
   g.scale(k, k);
   const L = 70, R = 860, T = 56, B = 420;
@@ -497,10 +498,10 @@ function graphCanvas(gw, lim, banner) {   // banner=false: 「処理中...%」�
   g.fillStyle = "rgba(236,239,241,.86)";
   const PH = showB ? 630 : 500;
   g.beginPath(); g.roundRect ? g.roundRect(0, 0, 1000, PH, 24) : g.rect(0, 0, 1000, PH); g.fill();
-  // 目立つ「処理中...%」の帯と進み具合の棒（サムネでも分かるように大きく）
+  // 目立つ「答え合わせ %」の帯と進み具合の棒（サムネでも分かるように大きく）
   if (showB) {
     g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#D8341C"; g.font = font(92, 800);
-    g.fillText(`処理中...${pct}%`, 500, 94);
+    g.fillText(`答え合わせ ${pct}%`, 500, 94);
     g.fillStyle = "rgba(0,0,0,.15)"; g.fillRect(80, 106, 840, 16);
     g.fillStyle = "#D8341C"; g.fillRect(80, 106, 840 * pct / 100, 16);
     g.translate(0, 130);
@@ -625,7 +626,7 @@ async function burn(dst) {
   const total = INTRO_SEC + clips.reduce((a, c) => a + c.dur, 0) + GAP_EST * (clips.length - 1);
   const nData = HRS.filter(h => wind[h]).length;
   const gcs = []; for (let i = 0; i <= nData; i++) gcs.push(graphCanvas(gw, i));
-  const gDone = nData ? graphCanvas(gw, nData, false) : null;                    // 100%になったあと（最後の3秒）: 「処理中...%」なし   // gcs[i] = 矢印がi個の状態（0〜nData）。風の入力がなければ空
+  const gDone = nData ? graphCanvas(gw, nData, false) : null;                    // 100%になったあと（最後の3秒）: 「答え合わせ %」なし   // gcs[i] = 矢印がi個の状態（0〜nData）。風の入力がなければ空
   const tFirst = INTRO_SEC, tLast = Math.max(tFirst, total - TAIL_SEC);          // 最後の矢印は、終わりの3秒前から表示
   const stepT = i => nData <= 1 ? tLast : tFirst + (tLast - tFirst) * (i - 1) / (nData - 1);
 
@@ -671,7 +672,7 @@ async function burn(dst) {
   bgDraw(still.getContext("2d"));
   v.pause(); await seekTo(v, 0);
 
-  S.mode = "still"; render(0);                           // サムネ用の画像（冒頭の「処理中...0%」の画面）
+  S.mode = "still"; render(0);                           // サムネ用の画像（冒頭の「答え合わせ 0%」の画面）
   thumbBlob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.92));
 
   let alive = true, t0 = 0;
