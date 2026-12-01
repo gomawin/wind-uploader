@@ -70,17 +70,17 @@ canvas,video{width:100%;border-radius:8px;background:#000;display:block}
 </div>
 
 <div class="card">
-  <h2>③ 前半に表示する内容（興味をそそる一言）</h2>
-  <p class="mut" style="margin:0 0 8px">動画の前半（全体の長さの半分まで）の4行目に表示します。</p>
+  <h2>③ 前半に表示する内容（興味をそそる一言・複数選べます）</h2>
+  <p class="mut" style="margin:0 0 8px">動画の前半（全体の長さの半分まで）の4行目に、1行ずつ表示します。</p>
   <div id="hookp" class="yoin"></div>
-  <input type="text" id="hookx" class="hide" placeholder="前半に表示する内容を入力" style="margin-top:6px">
+  <input type="text" id="hookx" class="hide" placeholder="その他の内容を入力" style="margin-top:6px">
 </div>
 
 <div class="card">
-  <h2>④ 後半に表示する内容（その答え）</h2>
-  <p class="mut" style="margin:0 0 8px">動画の後半の4行目に表示します。</p>
+  <h2>④ 後半に表示する内容（その答え・複数選べます）</h2>
+  <p class="mut" style="margin:0 0 8px">選ぶと下の欄に入ります。欄は自由に編集できます（例: 「ベストな時間帯は、13〜15時」）。動画の後半の4行目に、1行ずつ表示します。</p>
   <div id="ansp" class="yoin"></div>
-  <input type="text" id="ansx" class="hide" placeholder="後半に表示する内容を入力" style="margin-top:6px">
+  <textarea id="anst" rows="4" placeholder="ここに後半の内容が入ります。直接書くこともできます。" style="margin-top:6px"></textarea>
 </div>
 
 <div class="card">
@@ -92,9 +92,8 @@ canvas,video{width:100%;border-radius:8px;background:#000;display:block}
     <p class="mut" style="margin:16px 0 4px">風ログ（年間の分析用。年に数回、パソコンで集計します）</p>
     <p class="mut" style="margin:10px 0 4px">YouTubeのURL（公開後に貼る。空欄でOK）</p>
     <input type="text" id="lurl" placeholder="https://youtu.be/…">
-    <p class="mut" style="margin:6px 0 0">保存先: Box\goma-brain\10_wingfoil\wind_forecast\logs（初回だけ、このフォルダを選びます。2回目からは自動で保存します）</p>
+    <p class="mut" style="margin:6px 0 0">初回だけ、風ログを入れる「logs」フォルダを選びます。選んだフォルダは覚えておき、2回目からは自動で保存します（パソコンのChrome/Edge）。</p>
     <button id="savelog" class="sub">💾 風ログを保存（.log）</button>
-    <button id="pickdir" class="sub hide">📁 保存場所を指定して保存</button>
     <div id="lmsg" class="mut"></div>
   </div>
 </div>
@@ -112,6 +111,9 @@ canvas,video{width:100%;border-radius:8px;background:#000;display:block}
 <div class="card" id="result" hidden>
   <h2>⑥ 確認してアップロード</h2>
   <video id="out" controls playsinline></video>
+  <p class="mut" style="margin:10px 0 4px">サムネ画像（冒頭の「処理中...0%」の画面）。YouTubeは自動でサムネを選ぶので、確実に使うにはYouTube Studioでこの画像をサムネに設定してください。</p>
+  <img id="thumb" alt="サムネ画像" style="width:100%;border-radius:8px;display:block">
+  <a id="saveThumb" class="btn sub" style="background:transparent;color:var(--ac);border:1px solid var(--ac)">🖼 サムネ画像を保存</a>
   <p class="mut" style="margin:10px 0 4px">YouTubeのタイトル（自動で入ります。直せます）</p>
   <input type="text" id="t">
   <p class="mut" style="margin:8px 0 4px">説明欄（場所・日付・コメント・風の一覧）</p>
@@ -141,7 +143,7 @@ const CLIENT_ID = "";
 const WD = "日月火水木金土";
 const FONT = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP",Meiryo,sans-serif';
 const $ = id => document.getElementById(id);
-let blob, M, clips = [];   // clips: 選んだ動画（撮影時刻の古い順）
+let blob, M, thumbBlob, clips = [];   // clips: 選んだ動画（撮影時刻の古い順）
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;   // どの端末でも同じ形式になるよう自前で作る
 
 if (CLIENT_ID) { $("api").classList.remove("hide"); $("priv").classList.remove("hide"); }
@@ -255,7 +257,7 @@ function getMeta() {
   const sp = spotName(), date = dateStr();
   const text = $("comment").value.trim();                      // 説明欄・風ログ用（動画には焼き付けない）
   const title = `【${sp}】${date}`;                           // 動画の1行目・YouTubeのタイトル
-  return { sp, date, title, text, hook: pickVal("hook", "hookx"), answer: pickVal("ans", "ansx"), tags: [title, "WingFoil"] };
+  return { sp, date, title, text, hook: hookText(), answer: answerText(), tags: [title, "WingFoil"] };
 }
 
 // 折り返し（各行が元の文章の何文字目から始まるか off も持つ）
@@ -274,21 +276,21 @@ function wrapO(ctx, text, maxW) {
   return out;
 }
 
-// ★ 前半（興味をそそる一言）の選択肢。ここを書き換えると選択肢が変わります（最後に「その他」が自動で付きます）
-const HOOK_OPTS = ["この日、風はいつ吹いた？","何時から風が上がった？","この風、予報通りだった？","ベストな時間帯はいつ？","午後、風はどうなる？","最後に笑ったのは誰？"];
-// ★ 後半（その答え）の選択肢
-const ANSWER_OPTS = ["この短い時間が全てだった","午後組の逆転勝利","仕事中に吹いた日","最後まで残った人の勝ち","朝からいた人だけが知る風","予報だけじゃ分からない日","海はこういう日がある","この時間を逃したら別の日","分かる人には分かるグラフ","ある時刻から別世界","今日は風に振り回された","待った人だけが乗れた日","片づけた後に吹いた日","今日は海が本気だった","爆風注意報発令中","ダンパーとの戦い","暖かいけど優しくない","南国なのに修行の日","風だけは本気だった","今日も容赦なし","暖かさに騙される日","この風を求めて来た","ムイネーらしい一日"];
-function buildPicker(boxId, name, opts, inputId) {
-  const box = $(boxId);
-  box.innerHTML = ["なし", ...opts, "その他"].map((t, i) => `<label class="chip"><input type="radio" name="${name}" value="${t}"${i === 0 ? " checked" : ""}><span>${t}</span></label>`).join("");
-  box.onchange = () => $(inputId).classList.toggle("hide", box.querySelector("input:checked").value !== "その他");
-}
-const pickVal = (name, inputId) => {
-  const v = document.querySelector(`input[name=${name}]:checked`).value;
-  return v === "なし" ? "" : v === "その他" ? $(inputId).value.trim() : v;
+// ★ 前半（興味をそそる一言）の選択肢（複数選べます。最後に「その他」が付きます）
+const HOOK_OPTS = ["ベストな時間帯は？","南系予報の結果は？","北系予報の結果は？","今日の勝者は？","なぜヘトヘトになった？","平均Wingサイズは？"];
+// ★ 後半の選択肢（選ぶと下の編集欄に入ります）
+const ANSWER_OPTS = ["ベストな時間帯は、","南系予報の結果は、","北系予報の結果は、","今日の勝者は、","ヘトヘトになった原因は、","平均Wingサイズは、"];
+$("hookp").innerHTML = [...HOOK_OPTS, "その他"].map(t => `<label class="chip"><input type="checkbox" value="${t}"><span>${t}</span></label>`).join("");
+$("hookp").onchange = () => $("hookx").classList.toggle("hide", !$("hookp").querySelector('input[value="その他"]').checked);
+const hookText = () => [...$("hookp").querySelectorAll("input:checked")]
+  .map(i => i.value === "その他" ? $("hookx").value.trim() : i.value).filter(Boolean).join("\n");
+$("ansp").innerHTML = ANSWER_OPTS.map(t => `<label class="chip"><input type="checkbox" value="${t}"><span>${t}</span></label>`).join("");
+$("ansp").onchange = e => {                      // 選ぶと編集欄に1行入り、外すとその行を消す
+  const cb = e.target, ta = $("anst"), lines = ta.value.split("\n");
+  if (cb.checked) { if (!lines.some(l => l.startsWith(cb.value))) ta.value = (ta.value && !ta.value.endsWith("\n") ? ta.value + "\n" : ta.value) + cb.value; }
+  else ta.value = lines.filter(l => !l.startsWith(cb.value)).join("\n");
 };
-buildPicker("hookp", "hook", HOOK_OPTS, "hookx");
-buildPicker("ansp", "ans", ANSWER_OPTS, "ansx");
+const answerText = () => $("anst").value.split("\n").map(l => l.trim()).filter(Boolean).join("\n");
 const HRS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
 const LV = {
   w: { l: "0", v: 0.6, c: "#FFFFFF", r: "ほぼ0m/s" },
@@ -410,27 +412,24 @@ function logFile() {
   const o = { date: $("date").value, time: shotHM || hmOf(new Date()), spot: spotName(), wind, dir, wt: "", url: $("lurl").value, note: c };
   return { text: buildLog(o), name: `wind_log_${o.date}_${o.time}.log` };
 }
-// 保存先は Box\goma-brain\10_wingfoil\wind_forecast\logs 。ブラウザは「パスの文字」では保存先を指定できないため、
-// 初回に logs フォルダを選んでもらい、その後は覚えておいて自動で書き込む（パソコンのChrome/Edge）
-const LOG_DIR_NAME = "logs";
+// 最初に logs フォルダを選んでもらい、そのフォルダの権限を覚えておく。2回目からは選ばずに自動で保存する（パソコンのChrome/Edge）
 const idbOpen = () => new Promise((res, rej) => { const r = indexedDB.open("windapp", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
 const idbGet = async k => { const db = await idbOpen(); return new Promise((res, rej) => { const q = db.transaction("kv").objectStore("kv").get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); };
 const idbSet = async (k, v) => { const db = await idbOpen(); return new Promise((res, rej) => { const q = db.transaction("kv", "readwrite").objectStore("kv").put(v, k); q.onsuccess = () => res(); q.onerror = () => rej(q.error); }); };
-async function getLogDir(forcePick) {
+async function getLogDir() {
   let h = null;
-  if (!forcePick) { try { h = await idbGet("logdir"); } catch (e) { h = null; } }
-  if (h) {
+  try { h = await idbGet("logdir"); } catch (e) { h = null; }
+  if (h) {                                       // 覚えているフォルダ。権限が切れていたら、ここで許可を求める
     let perm = await h.queryPermission({ mode: "readwrite" });
     if (perm !== "granted") perm = await h.requestPermission({ mode: "readwrite" });
     if (perm !== "granted") throw new Error("フォルダへの書き込みが許可されませんでした");
     return h;
   }
-  h = await window.showDirectoryPicker({ id: "windlogs", mode: "readwrite" });
-  if (h.name !== LOG_DIR_NAME) throw new Error(`選んだフォルダは「${h.name}」です。「${LOG_DIR_NAME}」フォルダを選んでください`);
+  h = await window.showDirectoryPicker({ id: "windlogs", mode: "readwrite" });   // 初回: logs フォルダを選ぶ
   await idbSet("logdir", h);
   return h;
 }
-async function writeLog(dir, name, text) {   // 同じ名前があれば上書きせず _2 _3 を付ける
+async function writeLog(dir, name, text) {       // 同じ名前があれば上書きせず _2 _3 を付ける
   let n = name, i = 2;
   for (;;) {
     try { await dir.getFileHandle(n); n = name.replace(/\.log$/, `_${i++}.log`); }
@@ -440,29 +439,28 @@ async function writeLog(dir, name, text) {   // 同じ名前があれば上書�
   await w.write(text); await w.close();
   return n;
 }
-async function saveLog(forcePick) {
+async function saveLog() {
   let r;
   try { r = logFile(); } catch (e) { logMsg(e.message); return; }
-  $("pickdir").classList.add("hide");
-  if (typeof window.showDirectoryPicker !== "function") {   // iPhoneのSafariなど: 保存先を固定できないのでダウンロードにする
+  if (typeof window.showDirectoryPicker !== "function") {   // iPhoneのSafariなど: フォルダを覚えられないのでダウンロードにする
     const u = URL.createObjectURL(new Blob([r.text], { type: "text/plain;charset=utf-8" }));
     const a = document.createElement("a");
     a.href = u; a.download = r.name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(u), 10000);
-    logMsg(`このブラウザでは保存先を固定できないため、ファイルをダウンロードしました（${r.name}）。logs フォルダへ移してください。パソコンのChrome/Edgeで開くと、logs フォルダへ自動で保存できます。`);
+    logMsg(`このブラウザではフォルダを覚えられないため、ファイルをダウンロードしました（${r.name}）。logs フォルダへ移してください。パソコンのChrome/Edgeで開くと、logs フォルダへ自動で保存できます。`);
     return;
   }
   try {
-    const dir = await getLogDir(forcePick);
+    const dir = await getLogDir();
     const n = await writeLog(dir, r.name, r.text);
-    logMsg(`✅ 正常に保存されました（${n} → ${dir.name} フォルダ）`);
+    logMsg(`✅ 正常に保存されました（${n} → ${dir.name} フォルダ）` + (dir.name !== "logs" ? "　※選んだフォルダ名が「logs」ではありません" : ""));
   } catch (e) {
-    logMsg(e.name === "AbortError" ? "フォルダの選択をキャンセルしました。" : `❌ 保存できませんでした（${e.message}）。「保存場所を指定して保存」を押して、logs フォルダを選んでください。`);
-    $("pickdir").classList.remove("hide");
+    if (e.name === "AbortError") { logMsg("フォルダの選択をキャンセルしました。もう一度押して、logs フォルダを選んでください。"); return; }
+    try { await idbSet("logdir", null); } catch (e2) {}     // 覚えていたフォルダが使えないとき: 次回は最初から選び直す
+    logMsg(`❌ 保存できませんでした（${e.message}）。もう一度押すと、logs フォルダの選択から始めます。`);
   }
 }
-$("savelog").onclick = () => saveLog(false);
-$("pickdir").onclick = () => saveLog(true);
+$("savelog").onclick = saveLog;
 // 説明欄の「関連」案内（ゲスト用ページ guest.html を公開してから使う）
 const guestUrl = () => { try { return new URL("guest.html", location.href).href; } catch (e) { return ""; } };
 const relText = () => `[関連]\nこの動画の風ログは、無料アプリで記録しています。\nあなたも使ってみてください（プロフィールのリンクからも開けます）\n${guestUrl()}`;
@@ -482,27 +480,31 @@ function arrowPath(g, x, y, deg, sc) {
   g.beginPath(); ARROW.forEach(([px, py], i) => i ? g.lineTo(px, py) : g.moveTo(px, py)); g.closePath();
   g.restore();
 }
-function graphCanvas(gw, lim) {   // lim: 風の入力がある時間のうち、先頭から何個まで描くか（省略すると全部）
+function graphCanvas(gw, lim, banner) {   // banner=false: 「処理中...%」の帯なし（最後の3秒用）   // lim: 風の入力がある時間のうち、先頭から何個まで描くか（省略すると全部）
   if (!HRS.some(h => wind[h])) return null;
   const nAll = HRS.filter(h => wind[h]).length;
   const shown = new Set(HRS.filter(h => wind[h]).slice(0, lim == null ? nAll : lim));   // lim=0 は矢印なしの空のグラフ
   const pct = Math.round(shown.size / nAll * 100);
   const W = h => shown.has(h) ? wind[h] : "";
   const k = gw / 1000, c = document.createElement("canvas");
-  c.width = Math.round(gw); c.height = Math.round(630 * k);   // 上の130は「処理中...%」の帯、下の500がグラフ
+  const showB = banner !== false;
+  c.width = Math.round(gw); c.height = Math.round((showB ? 630 : 500) * k);   // 上の130は「処理中...%」の帯、下の500がグラフ
   const g = c.getContext("2d");
   g.scale(k, k);
   const L = 70, R = 860, T = 56, B = 420;
   const X = h => 100 + (h - 8) * 73, Y = v => B - (B - T) * v / 18;
   const font = (px, w) => `${w || 400} ${px}px ${FONT}`;
   g.fillStyle = "rgba(236,239,241,.86)";
-  g.beginPath(); g.roundRect ? g.roundRect(0, 0, 1000, 630, 24) : g.rect(0, 0, 1000, 630); g.fill();
+  const PH = showB ? 630 : 500;
+  g.beginPath(); g.roundRect ? g.roundRect(0, 0, 1000, PH, 24) : g.rect(0, 0, 1000, PH); g.fill();
   // 目立つ「処理中...%」の帯と進み具合の棒（サムネでも分かるように大きく）
-  g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#D8341C"; g.font = font(92, 800);
-  g.fillText(`処理中...${pct}%`, 500, 94);
-  g.fillStyle = "rgba(0,0,0,.15)"; g.fillRect(80, 106, 840, 16);
-  g.fillStyle = "#D8341C"; g.fillRect(80, 106, 840 * pct / 100, 16);
-  g.translate(0, 130);
+  if (showB) {
+    g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#D8341C"; g.font = font(92, 800);
+    g.fillText(`処理中...${pct}%`, 500, 94);
+    g.fillStyle = "rgba(0,0,0,.15)"; g.fillRect(80, 106, 840, 16);
+    g.fillStyle = "#D8341C"; g.fillRect(80, 106, 840 * pct / 100, 16);
+    g.translate(0, 130);
+  }
   g.strokeStyle = "rgba(0,0,0,.2)"; g.lineWidth = 2; g.setLineDash([8, 8]);
   [4, 6, 8, 11, 14].forEach(v => { g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(R, Y(v)); g.stroke(); });
   g.setLineDash([]); g.strokeStyle = "#555"; g.lineWidth = 3;
@@ -622,7 +624,8 @@ async function burn(dst) {
   // ---- 時間割 ----
   const total = INTRO_SEC + clips.reduce((a, c) => a + c.dur, 0) + GAP_EST * (clips.length - 1);
   const nData = HRS.filter(h => wind[h]).length;
-  const gcs = []; for (let i = 0; i <= nData; i++) gcs.push(graphCanvas(gw, i));   // gcs[i] = 矢印がi個の状態（0〜nData）。風の入力がなければ空
+  const gcs = []; for (let i = 0; i <= nData; i++) gcs.push(graphCanvas(gw, i));
+  const gDone = nData ? graphCanvas(gw, nData, false) : null;                    // 100%になったあと（最後の3秒）: 「処理中...%」なし   // gcs[i] = 矢印がi個の状態（0〜nData）。風の入力がなければ空
   const tFirst = INTRO_SEC, tLast = Math.max(tFirst, total - TAIL_SEC);          // 最後の矢印は、終わりの3秒前から表示
   const stepT = i => nData <= 1 ? tLast : tFirst + (tLast - tFirst) * (i - 1) / (nData - 1);
 
@@ -642,7 +645,11 @@ async function burn(dst) {
     if (clips.length > 1) { if (S.idx < clips.length - 1) ctx.fillText(nexts[S.idx], bx, by + r * lh); r++; }   // 3行目: 次の動画があるときだけ
     ctx.font = `700 ${fs}px ${FONT}`;
     (t < total / 2 ? hookL : ansL).forEach((s, j) => ctx.fillText(s, bx, by + (r + j) * lh));   // 4行目: 前半は「興味」、後半は「答え」
-    if (gcs[0]) { let n = 0; for (let i = 1; i <= nData; i++) if (t >= stepT(i)) n = i; ctx.drawImage(gcs[n], gx, gy); }
+    if (gcs[0]) {
+      let n = 0; for (let i = 1; i <= nData; i++) if (t >= stepT(i)) n = i;
+      if (n === nData) ctx.drawImage(gDone, gx, gy + 130 * gw / 1000);           // 100%: 帯を消す（グラフの位置は動かさない）
+      else ctx.drawImage(gcs[n], gx, gy);
+    }
   };
 
   const stream = c.captureStream(30);
@@ -663,6 +670,9 @@ async function burn(dst) {
   for (let i = 0; i < 70 && !(v.currentTime > 0.05 && v.readyState >= 2); i++) await sleep(30);
   bgDraw(still.getContext("2d"));
   v.pause(); await seekTo(v, 0);
+
+  S.mode = "still"; render(0);                           // サムネ用の画像（冒頭の「処理中...0%」の画面）
+  thumbBlob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.92));
 
   let alive = true, t0 = 0;
   const loop = () => {
@@ -709,6 +719,10 @@ function showResult() {
   const url = URL.createObjectURL(blob);
   $("out").src = url; $("out").play().catch(() => {});             // 焼き付け後の動画を再生
   fillYT();
+  if (thumbBlob) {
+    const tu = URL.createObjectURL(thumbBlob);
+    $("thumb").src = tu; $("saveThumb").href = tu; $("saveThumb").download = `thumb_${M.date.slice(0, 10).replace(/\//g, "")}.jpg`;
+  }
   $("save").href = url; $("save").download = `wind_${M.date.slice(0, 10).replace(/\//g, "")}.${ext()}`;
   $("result").hidden = false; $("result").scrollIntoView();
 }
@@ -766,9 +780,15 @@ async function upload() {
   xhr.upload.onprogress = e => $("msg").textContent = `アップロード中… ${Math.round(e.loaded / e.total * 100)}%`;
   xhr.onload = () => {
     if (xhr.status >= 300) return $("msg").textContent = "失敗: " + xhr.status + " " + xhr.responseText;
-    const st = JSON.parse(xhr.responseText).status || {};
+    const res = JSON.parse(xhr.responseText), st = res.status || {};
     $("msg").textContent = `アップロード完了。指定: ${$("priv").value} / 応答: ${st.privacyStatus}。` +
       (st.privacyStatus !== $("priv").value ? "指定と違う場合は未審査による非公開固定です。" : "") + "YouTube Studioで必ず確認してください。";
+    if (res.id && thumbBlob) {                           // サムネ画像も設定する（チャンネルの確認が必要なことがあります）
+      fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${res.id}`, {
+        method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "image/jpeg" }, body: thumbBlob
+      }).then(r => { $("msg").textContent += r.ok ? " サムネも設定しました。" : ` サムネの設定は失敗しました（${r.status}）。Studioで設定してください。`; })
+        .catch(() => { $("msg").textContent += " サムネの設定は失敗しました。Studioで設定してください。"; });
+    }
   };
   xhr.onerror = () => $("msg").textContent = "通信エラー";
   xhr.send(blob);
