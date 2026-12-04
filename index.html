@@ -65,35 +65,22 @@ canvas,video{width:100%;border-radius:8px;background:#000;display:block}
   <input type="text" id="other" class="hide" placeholder="場所を入力">
   <p class="mut" style="margin:8px 0 4px">日付（いちばん古い動画の撮影日が自動で入ります）</p>
   <input type="date" id="date">
-  <p class="mut" style="margin:10px 0 4px">コメント（YouTubeの説明欄と風ログに使います。動画には焼き付けません）</p>
+  <p class="mut" style="margin:10px 0 4px">コメント（動画の上のほうに焼き付けます。長いときは文字が小さくなり、入りきらない分は「…」で省略されます。YouTubeの説明欄と風ログにも使います）</p>
   <textarea id="comment" rows="5"></textarea>
 </div>
 
 <div class="card">
-  <h2>③ 前半に表示する内容（興味をそそる一言・複数選べます）</h2>
-  <p class="mut" style="margin:0 0 8px">動画の前半（全体の長さの半分まで）の4行目に、1行ずつ表示します。</p>
-  <div id="hookp" class="yoin"></div>
-  <input type="text" id="hookx" class="hide" placeholder="その他の内容を入力" style="margin-top:6px">
-</div>
-
-<div class="card">
-  <h2>④ 後半に表示する内容（その答え・複数選べます）</h2>
-  <p class="mut" style="margin:0 0 8px">選ぶと下の欄に入ります。欄は自由に編集できます（例: 「ベストな時間帯は、13〜15時」）。動画の後半の4行目に、1行ずつ表示します。</p>
-  <div id="ansp" class="yoin"></div>
-  <textarea id="anst" rows="4" placeholder="ここに後半の内容が入ります。直接書くこともできます。" style="margin-top:6px"></textarea>
-</div>
-
-<div class="card">
-  <h2>⑤ 時間別の風（8〜18時・風速 m/s と風向き）</h2>
-  <p class="mut" style="margin:0 0 8px">時間ごとに、上の段で風速（m/s）、下の段で風向きをタップして選びます。選ばない時間は出ません（—）。グラフには、風速を矢印の色、風向きを矢印の向きで焼き付けます。風向きは「風が吹いてくる方向」です（北西＝北西から吹く）。矢印は風が吹いていく向きで、上が北です。風向きを選ばない時間は、矢印の代わりに丸になります。動画では、グラフは最初「処理中...0%」と矢印なしで表示され、矢印を1つずつ出しながら%が増えます。最後の矢印は、動画が終わる3秒前に出ます。</p>
+  <h2>③ 時間別の風（8〜18時・風速 m/s と風向き）</h2>
+  <p class="mut" style="margin:0 0 8px">時間ごとに、上の段で風速（m/s）、下の段で風向きをタップして選びます。選ばない時間は出ません（—）。グラフには、風速を矢印の色、風向きを矢印の向きで焼き付けます。風向きは「風が吹いてくる方向」です（北西＝北西から吹く）。矢印は風が吹いていく向きで、上が北です。風向きを選ばない時間は、矢印の代わりに丸になります。動画では、グラフは最初「0% Played」と矢印なしで表示され、矢印を1つずつ出しながら%が増えます。最後の矢印は、動画が終わる3秒前に出ます。</p>
   <div id="winds"></div>
   <div id="chart"></div>
   <div id="logbox">
     <p class="mut" style="margin:16px 0 4px">風ログ（年間の分析用。年に数回、パソコンで集計します）</p>
     <p class="mut" style="margin:10px 0 4px">YouTubeのURL（公開後に貼る。空欄でOK）</p>
     <input type="text" id="lurl" placeholder="https://youtu.be/…">
-    <p class="mut" style="margin:6px 0 0">初回だけ、風ログを入れる「logs」フォルダを選びます。選んだフォルダは覚えておき、2回目からは自動で保存します（パソコンのChrome/Edge）。</p>
+    <p class="mut" style="margin:6px 0 0"><b>Boxに保存するには</b><br>・パソコン（Chrome/Edge）: 初回だけ、風ログを入れるフォルダを選びます。パソコンの Box Drive の中のフォルダ（例: Box の中の「logs」）を選ぶと、2回目からは自動でBoxに保存されます。<br>・iPhone/Android: 下の「Boxに送る」を押し、共有メニューから Box を選んで保存先を選びます（Boxアプリが必要です）。</p>
     <button id="savelog" class="sub">💾 風ログを保存（.log）</button>
+    <button id="boxlog" class="sub">📦 Boxに送る（共有メニューから Box を選ぶ）</button>
     <div id="lmsg" class="mut"></div>
   </div>
 </div>
@@ -109,9 +96,9 @@ canvas,video{width:100%;border-radius:8px;background:#000;display:block}
 </div>
 
 <div class="card" id="result" hidden>
-  <h2>⑥ 確認してアップロード</h2>
+  <h2>④ 確認してアップロード</h2>
   <video id="out" controls playsinline></video>
-  <p class="mut" style="margin:10px 0 4px">サムネ画像（冒頭の「答え合わせ 0%」の画面）。YouTubeは自動でサムネを選ぶので、確実に使うにはYouTube Studioでこの画像をサムネに設定してください。</p>
+  <p class="mut" style="margin:10px 0 4px">サムネ画像（冒頭の「0% Played」の画面）。YouTubeは自動でサムネを選ぶので、確実に使うにはYouTube Studioでこの画像をサムネに設定してください。</p>
   <img id="thumb" alt="サムネ画像" style="width:100%;border-radius:8px;display:block">
   <a id="saveThumb" class="btn sub" style="background:transparent;color:var(--ac);border:1px solid var(--ac)">🖼 サムネ画像を保存</a>
   <p class="mut" style="margin:10px 0 4px">YouTubeのタイトル（自動で入ります。直せます）</p>
@@ -208,6 +195,7 @@ const metaReady = (v, timeout) => new Promise((res, rej) => {
 });
 const pad2 = n => String(n).padStart(2, "0");
 const hmText = d => `${pad2(d.getHours())}時${pad2(d.getMinutes())}分`;
+const hmColon = d => `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;   // 動画に出す時刻 例: 09:12
 // 動画の長さ・大きさを調べる
 const probe = url => new Promise(res => {
   const p = document.createElement("video");
@@ -256,9 +244,9 @@ $("other").oninput = $("date").oninput = () => refreshHeader();
 
 function getMeta() {
   const sp = spotName(), date = dateStr();
-  const text = $("comment").value.trim();                      // 説明欄・風ログ用（動画には焼き付けない）
+  const text = $("comment").value.trim();                      // 説明欄・風ログ用（全文。動画にはこのうち【場所】日付 を除いた本文を焼き付ける）
   const title = `【${sp}】${date}`;                           // 動画の1行目・YouTubeのタイトル
-  return { sp, date, title, text, hook: hookText(), answer: answerText(), tags: [title, "WingFoil"] };
+  return { sp, date, title, text, tags: [title, "WingFoil"] };
 }
 
 // 折り返し（各行が元の文章の何文字目から始まるか off も持つ）
@@ -277,21 +265,6 @@ function wrapO(ctx, text, maxW) {
   return out;
 }
 
-// ★ 前半（興味をそそる一言）の選択肢（複数選べます。最後に「その他」が付きます）
-const HOOK_OPTS = ["ベストな時間帯は？","南系予報の結果は？","北系予報の結果は？","今日の勝者は？","なぜヘトヘトになった？","平均Wingサイズは？"];
-// ★ 後半の選択肢（選ぶと下の編集欄に入ります）
-const ANSWER_OPTS = ["ベストな時間帯は、","南系予報の結果は、","北系予報の結果は、","今日の勝者は、","ヘトヘトになった原因は、","平均Wingサイズは、"];
-$("hookp").innerHTML = [...HOOK_OPTS, "その他"].map(t => `<label class="chip"><input type="checkbox" value="${t}"><span>${t}</span></label>`).join("");
-$("hookp").onchange = () => $("hookx").classList.toggle("hide", !$("hookp").querySelector('input[value="その他"]').checked);
-const hookText = () => [...$("hookp").querySelectorAll("input:checked")]
-  .map(i => i.value === "その他" ? $("hookx").value.trim() : i.value).filter(Boolean).join("\n");
-$("ansp").innerHTML = ANSWER_OPTS.map(t => `<label class="chip"><input type="checkbox" value="${t}"><span>${t}</span></label>`).join("");
-$("ansp").onchange = e => {                      // 選ぶと編集欄に1行入り、外すとその行を消す
-  const cb = e.target, ta = $("anst"), lines = ta.value.split("\n");
-  if (cb.checked) { if (!lines.some(l => l.startsWith(cb.value))) ta.value = (ta.value && !ta.value.endsWith("\n") ? ta.value + "\n" : ta.value) + cb.value; }
-  else ta.value = lines.filter(l => !l.startsWith(cb.value)).join("\n");
-};
-const answerText = () => $("anst").value.split("\n").map(l => l.trim()).filter(Boolean).join("\n");
 const HRS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
 const LV = {
   w: { l: "0", v: 0.6, c: "#FFFFFF", r: "ほぼ0m/s" },
@@ -300,9 +273,11 @@ const LV = {
   "5": { l: "6-8", v: 7, c: "#F2C200", r: "6〜8m/s" },
   "4": { l: "8-11", v: 9.5, c: "#F28C1E", r: "8〜11m/s" },
   "3": { l: "11-14", v: 12.5, c: "#E24B4A", r: "11〜14m/s" },
-  "2": { l: "14+", v: 16, c: "#1A1A1A", r: "14m/s〜" }
+  "2": { l: "14-17", v: 15.5, c: "#5A5A5A", r: "14〜17m/s" },   // やや薄い黒
+  "1": { l: "18+", v: 18.5, c: "#111111", r: "18m/s〜" }          // 黒
 };
-const OPTS = [["w", "#14202b"], ["b", "#fff"], ["6", "#fff"], ["5", "#14202b"], ["4", "#14202b"], ["3", "#fff"], ["2", "#fff"]];
+const VMAX = 20;   // グラフの縦軸の上端（18+ を表示する余白のため 18 → 20）
+const OPTS = [["w", "#14202b"], ["b", "#fff"], ["6", "#fff"], ["5", "#14202b"], ["4", "#14202b"], ["3", "#fff"], ["2", "#fff"], ["1", "#fff"]];
 const wind = {}, dir = {};
 // 風向き: キー → [表示, 風が吹いてくる方位(度。北=0、東=90)]。入力画面の並び順どおり
 const DIRS = [["NW", "北西", 315], ["N", "北", 0], ["NE", "北東", 45], ["E", "東", 90],
@@ -314,7 +289,7 @@ const ARROW_NOTE = ARROW_DOWNWIND ? "矢印＝風の吹く向き（上が北）"
 const arrowDeg = k => (DIR[k].a + (ARROW_DOWNWIND ? 180 : 0)) % 360;
 // 太めの矢印の形（中心が原点・上向き・長さ54・軸の太さ16・先の幅38）
 const ARROW = [[0, -27], [19, 0], [8, 0], [8, 27], [-8, 27], [-8, 0], [-19, 0]];
-const GX = h => 48 + (h - 8) * 28.6, GY = v => 266 - 250 * v / 18;
+const GX = h => 48 + (h - 8) * 28.6, GY = v => 266 - 250 * v / VMAX;
 
 $("winds").innerHTML = HRS.map(h => `<div class="hg"><div class="hh">${h}時<small>上段: 風速 m/s ／ 下段: 風向</small></div><div class="wr wsr">` +
   OPTS.map(([k, tc]) => `<label class="wc" style="--c:${LV[k].c};--tc:${tc}"><input type="radio" name="w${h}" value="${k}"><span>${LV[k].l}</span></label>`).join("") +
@@ -332,11 +307,11 @@ function renderChart() {
   const pts = sc => ARROW.map(([px, py]) => `${f(px * sc)},${f(py * sc)}`).join(" ");
   const tx = (x, y, s, a, sz, st, w) => `<text x="${f(x)}" y="${f(y)}" text-anchor="${a}" font-size="${sz}"${w ? ' font-weight="500"' : ""} style="fill:var(--${st})">${s}</text>`;
   let o = `<svg viewBox="0 0 396 322" width="100%" role="img" aria-label="時間別の風の強さと風向きのグラフ">`;
-  [4, 6, 8, 11, 14].forEach(v => o += `<line x1="48" y1="${f(GY(v))}" x2="334" y2="${f(GY(v))}" stroke-dasharray="3 3" style="stroke:var(--bd)"/>`);
+  [4, 6, 8, 11, 14, 18].forEach(v => o += `<line x1="48" y1="${f(GY(v))}" x2="334" y2="${f(GY(v))}" stroke-dasharray="3 3" style="stroke:var(--bd)"/>`);
   o += `<path d="M48 16V266H334" fill="none" style="stroke:var(--mut)"/>`;
   [0, 4, 6, 8, 11, 14, 18].forEach(v => o += tx(40, GY(v) + 4, v, "end", 11, "mut"));
   o += tx(48, 10, "風速 m/s", "start", 11, "mut");
-  o += tx(394, 10, ARROW_NOTE, "end", 10, "mut");
+  o += tx(394, 316, ARROW_NOTE, "end", 10, "mut");
   HRS.forEach(h => o += tx(GX(h), 284, h, "middle", 11, "mut"));
   o += tx(191, 302, "時", "middle", 11, "mut");
   let run = [];
@@ -355,7 +330,7 @@ function renderChart() {
       o += `<circle cx="${f(x)}" cy="${f(y)}" r="9" fill="${L.c}" stroke="#888780"/>` + tx(x, y - 14, L.l, "middle", 10, "fg", 1);
     }
   });
-  ["2", "3", "4", "5", "6", "b", "w"].forEach(k => {   // 凡例（色=風の強さ）
+  ["1", "2", "3", "4", "5", "6", "b", "w"].forEach(k => {   // 凡例（色=風の強さ）
     const L = LV[k], y = GY(L.v);
     o += `<polygon points="${pts(0.26)}" transform="translate(357 ${f(y)})" fill="${L.c}" stroke="#888780" stroke-width="1" stroke-linejoin="round"/>` + tx(366, y + 4, L.l, "start", 10, "mut");
   });
@@ -371,9 +346,10 @@ function archiveText() {
   const times = clips.length ? `\n\n[映像の時刻]\n${clips.map(c => hmText(c.t) + "の様子").join("\n")}` : "";
   return `日付: ${m.date}\n場所: ${m.sp || "（未入力）"}\n\n[コメント]\n${m.text || "（なし）"}${times}\n\n[風（時間別）]\n${rows.join("\n")}`;
 }
-// ==== 風ログ（純粋関数）begin ==== 形式の仕様: 40_projects/wind_forecast/wind_log_spec.md（wl1）
-const LOG_VER = "wl1";
-const LV_CODE = { w: 0, b: 1, "6": 2, "5": 3, "4": 4, "3": 5, "2": 6 };   // 風の強さ → 0〜6（大きいほど強い）
+// ==== 風ログ（純粋関数）begin ==== 形式の仕様: 40_projects/wind_forecast/wind_log_spec.md
+// wl2: 風の強さを 0〜7 にした（6=14〜17m/s、7=18m/s以上）。wl1 の 6 は「14m/s以上」だった
+const LOG_VER = "wl2";
+const LV_CODE = { w: 0, b: 1, "6": 2, "5": 3, "4": 4, "3": 5, "2": 6, "1": 7 };   // 風の強さ → 0〜7（大きいほど強い）
 const WT_OPTS = ["lt60", "60-70", "70-80", "ge80"];                      // 体重帯（任意）
 const YT_URL = /^https:\/\/(youtu\.be\/|www\.youtube\.com\/|youtube\.com\/|m\.youtube\.com\/)[A-Za-z0-9_\-.\/?=&%]+$/;
 // タブ・改行・制御文字は空白にする（1行が崩れたり、偽の項目を作られたりしないため）
@@ -405,6 +381,12 @@ function buildLog(o) {   // o = { date:"YYYY-MM-DD", time:"HHMM", spot, wind:{9:
 
 // ---- 風ログ: 画面とのつなぎ ----
 let shotHM = "";                                   // 撮影時刻 HHMM（動画を選んだとき）
+// 動画に焼き付けるコメント: 【場所】日付 は1行目に出すので除く
+const commentBody = () => {
+  let c = $("comment").value;
+  if (lastHeader && c.startsWith(lastHeader)) c = c.slice(lastHeader.length);
+  return c.split("\n").map(l => l.trim()).filter(Boolean).join("\n");
+};
 const hmOf = d => String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0");
 const logMsg = t => { $("lmsg").textContent = t; $("msg").textContent = t; };
 function logFile() {
@@ -440,15 +422,18 @@ async function writeLog(dir, name, text) {       // 同じ名前があれば上�
   await w.write(text); await w.close();
   return n;
 }
+function downloadLog(r) {
+  const u = URL.createObjectURL(new Blob([r.text], { type: "text/plain;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = u; a.download = r.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 10000);
+}
 async function saveLog() {
   let r;
   try { r = logFile(); } catch (e) { logMsg(e.message); return; }
   if (typeof window.showDirectoryPicker !== "function") {   // iPhoneのSafariなど: フォルダを覚えられないのでダウンロードにする
-    const u = URL.createObjectURL(new Blob([r.text], { type: "text/plain;charset=utf-8" }));
-    const a = document.createElement("a");
-    a.href = u; a.download = r.name; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(u), 10000);
-    logMsg(`このブラウザではフォルダを覚えられないため、ファイルをダウンロードしました（${r.name}）。logs フォルダへ移してください。パソコンのChrome/Edgeで開くと、logs フォルダへ自動で保存できます。`);
+    downloadLog(r);
+    logMsg(`このブラウザではフォルダを覚えられないため、ファイルをダウンロードしました（${r.name}）。Boxに入れるには、下の「Boxに送る」を使うか、ダウンロードしたファイルをBoxアプリで追加してください。`);
     return;
   }
   try {
@@ -462,6 +447,20 @@ async function saveLog() {
   }
 }
 $("savelog").onclick = saveLog;
+// Boxへ送る: 端末の共有メニューを開き、Boxアプリを選んで保存する（Box側の登録や鍵は不要）。共有できない端末ではダウンロードにする
+async function shareLogToBox() {
+  let r;
+  try { r = logFile(); } catch (e) { logMsg(e.message); return; }
+  const f = new File([r.text], r.name, { type: "text/plain" });
+  if (navigator.canShare && navigator.canShare({ files: [f] })) {   // ボタンを押した直後に呼ぶ（iPhoneは待つと失敗する）
+    try { await navigator.share({ files: [f], title: r.name }); logMsg("共有しました。Boxを選んで保存した場合は、Boxアプリで保存先を確認してください。"); }
+    catch (e) { logMsg(e.name === "AbortError" ? "共有をキャンセルしました。" : `共有できませんでした（${e.message}）。`); }
+    return;
+  }
+  downloadLog(r);
+  logMsg(`この端末では共有メニューを開けないため、ファイルをダウンロードしました（${r.name}）。BoxアプリまたはBoxのWebサイトでアップロードしてください。パソコンのChrome/Edgeでは、「風ログを保存」でBox Driveの中のフォルダを選ぶと、自動でBoxに入ります。`);
+}
+$("boxlog").onclick = shareLogToBox;
 // 説明欄の「関連」案内（ゲスト用ページ guest.html を公開してから使う）
 const guestUrl = () => { try { return new URL("guest.html", location.href).href; } catch (e) { return ""; } };
 const relText = () => `[関連]\nこの動画の風ログは、無料アプリで記録しています。\nあなたも使ってみてください（プロフィールのリンクからも開けます）\n${guestUrl()}`;
@@ -481,7 +480,7 @@ function arrowPath(g, x, y, deg, sc) {
   g.beginPath(); ARROW.forEach(([px, py], i) => i ? g.lineTo(px, py) : g.moveTo(px, py)); g.closePath();
   g.restore();
 }
-function graphCanvas(gw, lim, banner) {   // banner=false: 「答え合わせ %」の帯なし（最後の3秒用）   // lim: 風の入力がある時間のうち、先頭から何個まで描くか（省略すると全部）
+function graphCanvas(gw, lim, banner) {   // banner=false: 「% Played」の帯なし（最後の3秒用）   // lim: 風の入力がある時間のうち、先頭から何個まで描くか（省略すると全部）
   if (!HRS.some(h => wind[h])) return null;
   const nAll = HRS.filter(h => wind[h]).length;
   const shown = new Set(HRS.filter(h => wind[h]).slice(0, lim == null ? nAll : lim));   // lim=0 は矢印なしの空のグラフ
@@ -489,31 +488,31 @@ function graphCanvas(gw, lim, banner) {   // banner=false: 「答え合わせ %�
   const W = h => shown.has(h) ? wind[h] : "";
   const k = gw / 1000, c = document.createElement("canvas");
   const showB = banner !== false;
-  c.width = Math.round(gw); c.height = Math.round((showB ? 630 : 500) * k);   // 上の130は「答え合わせ %」の帯、下の500がグラフ
+  c.width = Math.round(gw); c.height = Math.round((showB ? 500 + BANNER_H : 500) * k);   // 上のBANNER_Hは「% Played」の帯、下の500がグラフ
   const g = c.getContext("2d");
   g.scale(k, k);
   const L = 70, R = 860, T = 56, B = 420;
-  const X = h => 100 + (h - 8) * 73, Y = v => B - (B - T) * v / 18;
+  const X = h => 100 + (h - 8) * 73, Y = v => B - (B - T) * v / VMAX;
   const font = (px, w) => `${w || 400} ${px}px ${FONT}`;
   g.fillStyle = "rgba(236,239,241,.86)";
-  const PH = showB ? 630 : 500;
+  const PH = showB ? 500 + BANNER_H : 500;
   g.beginPath(); g.roundRect ? g.roundRect(0, 0, 1000, PH, 24) : g.rect(0, 0, 1000, PH); g.fill();
-  // 目立つ「答え合わせ %」の帯と進み具合の棒（サムネでも分かるように大きく）
+  // 「% Played」の帯と進み具合の棒（黒）
   if (showB) {
-    g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#D8341C"; g.font = font(92, 800);
-    g.fillText(`答え合わせ ${pct}%`, 500, 94);
-    g.fillStyle = "rgba(0,0,0,.15)"; g.fillRect(80, 106, 840, 16);
-    g.fillStyle = "#D8341C"; g.fillRect(80, 106, 840 * pct / 100, 16);
-    g.translate(0, 130);
+    g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#111"; g.font = font(44, 700);
+    g.fillText(`${pct}% Played`, 500, 52);
+    g.fillStyle = "rgba(0,0,0,.15)"; g.fillRect(80, 64, 840, 10);
+    g.fillStyle = "#111"; g.fillRect(80, 64, 840 * pct / 100, 10);
+    g.translate(0, BANNER_H);
   }
   g.strokeStyle = "rgba(0,0,0,.2)"; g.lineWidth = 2; g.setLineDash([8, 8]);
-  [4, 6, 8, 11, 14].forEach(v => { g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(R, Y(v)); g.stroke(); });
+  [4, 6, 8, 11, 14, 18].forEach(v => { g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(R, Y(v)); g.stroke(); });
   g.setLineDash([]); g.strokeStyle = "#555"; g.lineWidth = 3;
   g.beginPath(); g.moveTo(L, T - 10); g.lineTo(L, B); g.lineTo(R, B); g.stroke();
   g.fillStyle = "#333"; g.font = font(24); g.textBaseline = "alphabetic";
   g.textAlign = "right"; [0, 4, 6, 8, 11, 14, 18].forEach(v => g.fillText(v, L - 10, Y(v) + 8));
   g.textAlign = "left"; g.fillText("風速 m/s", L, 30);
-  g.textAlign = "right"; g.font = font(22); g.fillText(ARROW_NOTE, 985, 30);
+  g.textAlign = "right"; g.font = font(22); g.fillText(ARROW_NOTE, 985, 488);
   g.textAlign = "center"; g.font = font(26);
   HRS.forEach(h => g.fillText(h, X(h), B + 38)); g.fillText("時", R + 6, B + 38);
   g.strokeStyle = "#666"; g.lineWidth = 3; g.lineJoin = "round";
@@ -537,7 +536,7 @@ function graphCanvas(gw, lim, banner) {   // banner=false: 「答え合わせ %�
     }
     g.fillStyle = "#111"; g.font = font(24, 700); g.textAlign = "center"; g.fillText(l.l, x, y - (d ? 38 : 30));
   });
-  ["2", "3", "4", "5", "6", "b", "w"].forEach(kk => {   // 凡例（色=風の強さ）
+  ["1", "2", "3", "4", "5", "6", "b", "w"].forEach(kk => {   // 凡例（色=風の強さ）
     const l = LV[kk];
     arrowPath(g, 905, Y(l.v), 0, 0.5);
     g.fillStyle = l.c; g.fill();
@@ -571,6 +570,9 @@ $("ok").onclick = async () => {
   showResult();
 };
 
+const HILITE = "#E8590C";                               // 再生中の動画の時刻の文字色（太字）
+const TRANS_MS = 500;                                   // 動画が切り替わるスライドインの長さ(ms)
+const BANNER_H = 84;                                    // グラフ上の「% Played」の帯の高さ（グラフ論理サイズ1000x500の上に足す）
 const INTRO_SEC = 3, TAIL_SEC = 3, GAP_EST = 0.4;   // 冒頭の静止画 / 最後の矢印は終わりの何秒前か / 動画の切り替えにかかる時間の見込み
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const loadClip = async (v, c) => { v.src = c.url; v.load(); await metaReady(v, 15000); };
@@ -597,26 +599,51 @@ async function burn(dst) {
   const still = mk(), snap = mk();                       // still=冒頭の静止画 / snap=直前の動画の最後のコマ
   const bgDraw = g => { g.fillStyle = "#000"; g.fillRect(0, 0, W, H); drawContain(g, v, v.videoWidth, v.videoHeight, W, H); };
 
-  // ---- 文字の配置（1行目=場所と日付 / 2行目=この動画の時刻 / 3行目=次の動画の案内 / 4行目=前半・後半の内容）----
-  const labels = clips.map(c => `${hmText(c.t)}の様子`);
-  const nexts = clips.slice(1).map(c => `この後、続けて${hmText(c.t)}の様子が再生されます`);
+  // ---- 文字の配置（1行目=場所と日付 / 次=動画の時刻「09:12 clip → 12:30 clip」(再生中のものを太字・色付き) / その下=コメント）----
   const pad = 12, side = 20, by = H * 0.08, maxW = W - 2 * (pad + side);
   const gwMax = Math.min(W * 0.94, H * 0.84);
-  const GR = 0.63;                                       // グラフの縦/横（帯を含む）
-  let fs, lh, hookL, ansL, rows, bw, boxBottom, gw;
-  for (let sc = 1; sc >= 0.5; sc -= 0.05) {              // 3行目までが1行に収まり、グラフも入る大きさを探す
+  const GR = (500 + BANNER_H) / 1000;                    // グラフの縦/横（帯を含む）
+  const items = clips.map((c, i) => ({ idx: i, label: `${hmColon(c.t)} clip`, sep: i < clips.length - 1 ? " → " : "" }));
+  const body = commentBody();
+  const fontN = n => `${n}px ${FONT}`, fontB = n => `700 ${n}px ${FONT}`;
+  let fs, lh, tlL, cmtL, bw, boxBottom, gw, rows, wTitle, wTl;
+  for (let sc = 1; sc >= 0.5; sc -= 0.05) {              // タイトルが1行に収まり、グラフも十分な大きさで入る文字サイズを探す
     fs = Math.round(Math.min(W, H) * 0.045 * sc); lh = fs * 1.25;
-    ctx.font = `${fs}px ${FONT}`;
-    const w1 = Math.max(...[M.title, ...labels, ...nexts].map(t => ctx.measureText(t).width));
-    ctx.font = `700 ${fs}px ${FONT}`;
-    hookL = M.hook ? wrapO(ctx, M.hook, maxW).map(l => l.s) : [];
-    ansL = M.answer ? wrapO(ctx, M.answer, maxW).map(l => l.s) : [];
-    const w4 = Math.max(0, ...hookL.concat(ansL).map(t => ctx.measureText(t).width));
-    bw = Math.min(maxW, Math.max(w1, w4));
-    rows = 2 + (clips.length > 1 ? 1 : 0) + Math.max(hookL.length, ansL.length);
+    ctx.font = fontN(fs);
+    wTitle = ctx.measureText(M.title).width;
+    cmtL = body ? wrapO(ctx, body, maxW).map(l => l.s) : [];
+    ctx.font = fontB(fs); items.forEach(it => it.wB = ctx.measureText(it.label).width);   // 幅は太字で確保（太字に変わっても位置がずれない）
+    ctx.font = fontN(fs); items.forEach(it => it.wS = ctx.measureText(it.sep).width);
+    tlL = [[]]; let x = 0;                               // 時刻の並びは、入りきらなければ折り返す
+    items.forEach(it => {
+      const w = it.wB + it.wS;
+      if (x > 0 && x + w > maxW) { tlL.push([]); x = 0; }
+      tlL[tlL.length - 1].push(it); x += w;
+    });
+    wTl = Math.max(...tlL.map(l => l.reduce((a, it) => a + it.wB + it.wS, 0)));
+    const wCm = Math.max(0, ...cmtL.map(t => ctx.measureText(t).width));
+    bw = Math.min(maxW, Math.max(wTitle, wTl, wCm));
+    rows = 1 + tlL.length + cmtL.length;
     boxBottom = by + rows * lh + pad - (lh - fs);
     gw = Math.min(gwMax, (H - boxBottom - 16 - H * 0.02) / GR);
-    if (w1 <= maxW && gw >= gwMax * 0.7) break;
+    if (wTitle <= maxW && gw >= gwMax * 0.7) break;
+  }
+  {   // コメントが長すぎてグラフが小さくなるときは、入る行数までにして最後を「…」にする
+    const roomRows = Math.floor((H * 0.98 - 16 - gwMax * 0.7 * GR - by - pad + (lh - fs)) / lh);
+    const maxCmt = Math.max(0, roomRows - 1 - tlL.length);
+    if (cmtL.length > maxCmt) {
+      ctx.font = fontN(fs);
+      cmtL = cmtL.slice(0, maxCmt);
+      if (cmtL.length) {
+        let t = cmtL[cmtL.length - 1];
+        while (t && ctx.measureText(t + "…").width > maxW) t = t.slice(0, -1);
+        cmtL[cmtL.length - 1] = t + "…";
+      }
+      bw = Math.min(maxW, Math.max(wTitle, wTl, ...cmtL.map(t => ctx.measureText(t).width)));
+      rows = 1 + tlL.length + cmtL.length;
+      boxBottom = by + rows * lh + pad - (lh - fs);
+      gw = Math.min(gwMax, (H - boxBottom - 16 - H * 0.02) / GR);
+    }
   }
   gw = Math.max(gw, 120);
   const bx = (W - bw) / 2, bh = rows * lh + 2 * pad - (lh - fs);
@@ -626,29 +653,52 @@ async function burn(dst) {
   const total = INTRO_SEC + clips.reduce((a, c) => a + c.dur, 0) + GAP_EST * (clips.length - 1);
   const nData = HRS.filter(h => wind[h]).length;
   const gcs = []; for (let i = 0; i <= nData; i++) gcs.push(graphCanvas(gw, i));
-  const gDone = nData ? graphCanvas(gw, nData, false) : null;                    // 100%になったあと（最後の3秒）: 「答え合わせ %」なし   // gcs[i] = 矢印がi個の状態（0〜nData）。風の入力がなければ空
+  const gDone = nData ? graphCanvas(gw, nData, false) : null;                    // 100%になったあと（最後の3秒）: 「% Played」の帯なし   // gcs[i] = 矢印がi個の状態（0〜nData）。風の入力がなければ空
   const tFirst = INTRO_SEC, tLast = Math.max(tFirst, total - TAIL_SEC);          // 最後の矢印は、終わりの3秒前から表示
   const stepT = i => nData <= 1 ? tLast : tFirst + (tLast - tFirst) * (i - 1) / (nData - 1);
 
-  const S = { mode: "still", idx: 0 };
+  const S = { mode: "still", idx: 0, trans: 0 };   // trans: 次の動画がスライドインを始めた時刻（0=なし）
+  // 動画の切り替え: 前の動画の最後のコマを少し暗くして、次の動画が右からスライドインする
+  const drawSlide = p => {
+    const e = 1 - Math.pow(1 - p, 3), x = Math.round(W * (1 - e));
+    ctx.drawImage(snap, 0, 0);
+    ctx.fillStyle = `rgba(0,0,0,${0.5 * e})`; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate(x, 0);
+    ctx.shadowColor = "rgba(0,0,0,.7)"; ctx.shadowBlur = Math.round(W * 0.03); ctx.shadowOffsetX = -Math.round(W * 0.01);
+    ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);   // 影は黒い板に付ける
+    ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetX = 0;
+    bgDraw(ctx);
+    ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fillRect(0, 0, Math.max(3, Math.round(W * 0.005)), H);   // 先頭の白い縁
+    ctx.restore();
+  };
   const render = t => {
     if (S.mode === "still") ctx.drawImage(still, 0, 0);
-    else if (S.mode === "video" && v.readyState >= 2) bgDraw(ctx);
+    else if (S.mode === "video" && v.readyState >= 2) {
+      const p = S.trans ? (performance.now() - S.trans) / TRANS_MS : 1;
+      if (p >= 1) { S.trans = 0; bgDraw(ctx); } else drawSlide(p);
+    }
     else ctx.drawImage(snap, 0, 0);
     ctx.textAlign = "left"; ctx.textBaseline = "top";
     ctx.fillStyle = "rgba(236,239,241,.72)";             // 薄いグレーの半透明（文字は濃いグレー）
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx - pad, by - pad, bw + 2 * pad, bh, 12) : ctx.rect(bx - pad, by - pad, bw + 2 * pad, bh); ctx.fill();
-    ctx.fillStyle = "#111";
     let r = 0;
-    ctx.font = `${fs}px ${FONT}`;
+    ctx.font = fontN(fs); ctx.fillStyle = "#111";
     ctx.fillText(M.title, bx, by + r++ * lh);                                   // 1行目: どの動画でも常に表示
-    ctx.fillText(labels[S.idx], bx, by + r++ * lh);                             // 2行目: 今流れている動画の時刻
-    if (clips.length > 1) { if (S.idx < clips.length - 1) ctx.fillText(nexts[S.idx], bx, by + r * lh); r++; }   // 3行目: 次の動画があるときだけ
-    ctx.font = `700 ${fs}px ${FONT}`;
-    (t < total / 2 ? hookL : ansL).forEach((s, j) => ctx.fillText(s, bx, by + (r + j) * lh));   // 4行目: 前半は「興味」、後半は「答え」
+    tlL.forEach(line => {                                                       // 動画の時刻: 再生中のものだけ太字・色付き
+      let x = bx; const y = by + r++ * lh;
+      line.forEach(it => {
+        const cur = it.idx === S.idx;
+        ctx.font = cur ? fontB(fs) : fontN(fs); ctx.fillStyle = cur ? HILITE : "#555";
+        ctx.fillText(it.label, x, y); x += it.wB;
+        ctx.font = fontN(fs); ctx.fillStyle = "#555";
+        ctx.fillText(it.sep, x, y); x += it.wS;
+      });
+    });
+    ctx.font = fontN(fs); ctx.fillStyle = "#111";
+    cmtL.forEach(t => ctx.fillText(t, bx, by + r++ * lh));                      // コメント
     if (gcs[0]) {
       let n = 0; for (let i = 1; i <= nData; i++) if (t >= stepT(i)) n = i;
-      if (n === nData) ctx.drawImage(gDone, gx, gy + 130 * gw / 1000);           // 100%: 帯を消す（グラフの位置は動かさない）
+      if (n === nData) ctx.drawImage(gDone, gx, gy + BANNER_H * gw / 1000);       // 100%: 帯を消す（グラフの位置は動かさない）
       else ctx.drawImage(gcs[n], gx, gy);
     }
   };
@@ -672,7 +722,7 @@ async function burn(dst) {
   bgDraw(still.getContext("2d"));
   v.pause(); await seekTo(v, 0);
 
-  S.mode = "still"; render(0);                           // サムネ用の画像（冒頭の「答え合わせ 0%」の画面）
+  S.mode = "still"; render(0);                           // サムネ用の画像（冒頭の「0% Played」の画面）
   thumbBlob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.92));
 
   let alive = true, t0 = 0;
@@ -688,11 +738,13 @@ async function burn(dst) {
   await sleep(INTRO_SEC * 1000);                         // 冒頭の静止画（3秒）
   for (let i = 0; i < clips.length; i++) {
     if (i > 0) { S.mode = "snap"; await loadClip(v, clips[i]); }
-    S.idx = i;
     let ended = false; v.onended = () => ended = true;
     v.muted = false;
     // iPhoneで音あり再生が止められた場合は、音なしで再生し直す（映像とグラフは焼き付けられる）
     try { await v.play(); } catch (e) { v.muted = true; await v.play(); }
+    if (i > 0) for (let n = 0; n < 70 && !(v.readyState >= 2 && v.currentTime > 0.03); n++) await sleep(30);   // 次の動画の最初のコマが出るまで少し待つ
+    S.idx = i;                                           // 時刻の太字は、スライドインの開始と同時に切り替える
+    S.trans = i > 0 ? performance.now() : 0;
     S.mode = "video";
     let lastT = -1, lastMove = performance.now();
     await new Promise(res => {
@@ -707,7 +759,7 @@ async function burn(dst) {
     S.mode = "snap";
   }
   alive = false; v.onended = null; v.pause();
-  render(Infinity);                                      // 最後のコマ: 後半の文字・矢印がすべて出た状態
+  render(Infinity);                                      // 最後のコマ: 矢印がすべて出た状態
   await sleep(200);
   rec.stop(); await stopped;
   try { if (wl) wl.release(); } catch (e) {}
