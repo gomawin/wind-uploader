@@ -572,10 +572,10 @@ let stabSmoothX = 0, stabSmoothY = 0;
 let lastFaces = [];
 let faceDetector = null;
 try { if ("FaceDetector" in window) faceDetector = new FaceDetector({ maxDetectedFaces: 8, fastMode: true }); } catch (e) {}
-const STAB_MARGIN_RATIO = 0.08;
+const STAB_MARGIN_RATIO = 0.10;
 const STAB_W = 64, STAB_H = 64;
-const STAB_SEARCH = 6;
-const STAB_SMOOTH = 0.08;
+const STAB_SEARCH = 8;
+const STAB_SMOOTH = 0.06;
 function stabReset() {
   stabPrevGray = null;
   stabGlobalX = 0; stabGlobalY = 0;
@@ -596,10 +596,20 @@ function stabCompute(v) {
   }
   let dx = 0, dy = 0;
   if (stabPrevGray) {
-    let bestDx = 0, bestDy = 0, bestErr = Infinity;
     const srch = STAB_SEARCH;
+    // (0,0) の誤差をベースにして、有意な改善があったときだけ動きを採用（ノイズ防止）
+    let err0 = 0;
+    for (let y = srch; y < STAB_H - srch; y += 2) {
+      const co = y * STAB_W;
+      for (let x = srch; x < STAB_W - srch; x += 2) {
+        const d = gray[co+x] - stabPrevGray[co+x];
+        err0 += d*d;
+      }
+    }
+    let bestDx = 0, bestDy = 0, bestErr = err0;
     for (let yy = -srch; yy <= srch; yy++) {
       for (let xx = -srch; xx <= srch; xx++) {
+        if (xx === 0 && yy === 0) continue;
         let err = 0;
         for (let y = srch; y < STAB_H - srch; y += 2) {
           const ro = (y+yy)*STAB_W, co = y*STAB_W;
@@ -611,13 +621,16 @@ function stabCompute(v) {
         if (err < bestErr) { bestErr = err; bestDx = xx; bestDy = yy; }
       }
     }
-    dx = bestDx; dy = bestDy;
+    // (0,0) より30%以上誤差が小さければ動きありとみなす
+    if (err0 > 0 && bestErr < err0 * 0.7) { dx = bestDx; dy = bestDy; }
   }
   stabPrevGray = gray;
+  // globalX/Y はカメラの累積移動量。smoothX/Y はその低周波成分（意図したゆっくり動き）。
+  // 補正 = global - smooth = 高周波のブレ分。これを逆方向に映像をずらして打ち消す。
   stabGlobalX += dx; stabGlobalY += dy;
   stabSmoothX += (stabGlobalX - stabSmoothX) * STAB_SMOOTH;
   stabSmoothY += (stabGlobalY - stabSmoothY) * STAB_SMOOTH;
-  return { cx: stabSmoothX - stabGlobalX, cy: stabSmoothY - stabGlobalY };
+  return { cx: stabGlobalX - stabSmoothX, cy: stabGlobalY - stabSmoothY };
 }
 let faceUpdateInterval = null;
 function startFaceDetection(v) {
@@ -776,17 +789,23 @@ async function burn(dst) {
   // 手ブレ補正＋顔ぼかし描画
   const stabDraw = g => {
     if (!v.videoWidth || !v.videoHeight) { bgDraw(g); return; }
-    const margin = Math.round(Math.min(W, H) * STAB_MARGIN_RATIO);
-    const availW = W - 2*margin, availH = H - 2*margin;
-    const sc = Math.min(availW / v.videoWidth, availH / v.videoHeight);
+    // カバー描画: 動画をキャンバスより一回り大きく描画し、
+    // その余剰分の範囲でずらす。黒枠は出ない（代わりに周辺10%が切れる）。
+    const coverScale = Math.max(W / v.videoWidth, H / v.videoHeight);
+    const sc = coverScale * (1 + STAB_MARGIN_RATIO);
     const dw = v.videoWidth * sc, dh = v.videoHeight * sc;
+    const maxShiftX = (dw - W) / 2;
+    const maxShiftY = (dh - H) / 2;
     const stab = stabCompute(v);
-    const offX = Math.max(-margin, Math.min(margin, stab.cx * (v.videoWidth / STAB_W) * sc));
-    const offY = Math.max(-margin, Math.min(margin, stab.cy * (v.videoHeight / STAB_H) * sc));
+    // 補正量（downscaled px）→ canvas px。カメラのブレを打ち消す方向へ映像をずらす。
+    const pxToCanvas = (v.videoWidth / STAB_W) * sc;
+    const pyToCanvas = (v.videoHeight / STAB_H) * sc;
+    const offX = Math.max(-maxShiftX, Math.min(maxShiftX, stab.cx * pxToCanvas));
+    const offY = Math.max(-maxShiftY, Math.min(maxShiftY, stab.cy * pyToCanvas));
     const baseX = (W - dw) / 2 + offX, baseY = (H - dh) / 2 + offY;
     g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
     g.drawImage(v, baseX, baseY, dw, dh);
-    // 顔ぼかし（ピクセル化）
+    // 顔ぼかし（ピクセル化）。顔座標も同じ baseX/baseY/sc で合わせる。
     if (faceDetector && lastFaces && lastFaces.length) {
       if (!blurTmpCanvas) blurTmpCanvas = document.createElement("canvas");
       for (const face of lastFaces) {
@@ -879,30 +898,40 @@ async function burn(dst) {
     ctx.restore();
   };
   const drawWingInfo = () => {
-    const wingY = gy + gw * GR + 8;
-    const wingH = H - wingY - 8;
-    if (wingH < 50) return;
     const wingX = gx, wingW = gw;
-    const lineH = wingH / WING_INFO.length;
-    let fontSz = lineH * 0.72;
+    // 改行だけのシングル行間隔。パネルは文字が入る最小サイズ。
+    let fontSz = Math.min(fs * 0.5, wingW / 26);
     ctx.font = `${fontSz}px ${FONT}`;
     const maxTextW = Math.max(...WING_INFO.map(s => ctx.measureText(s).width));
     if (maxTextW > wingW - 32) {
       fontSz = fontSz * (wingW - 32) / maxTextW;
       ctx.font = `${fontSz}px ${FONT}`;
     }
+    const lineH = fontSz * 1.3;
+    const padY = fontSz * 0.45;
+    let totalH = lineH * WING_INFO.length + padY * 2;
+    const wingY0 = gy + gw * GR + 8;
+    // 入りきらないときはフォントを縮小
+    if (wingY0 + totalH > H - 8) {
+      const availH = H - 8 - wingY0;
+      if (availH < fontSz * 2) return;
+      fontSz = (availH - padY * 2) / (WING_INFO.length * 1.3);
+      ctx.font = `${fontSz}px ${FONT}`;
+      lineH = fontSz * 1.3;
+      totalH = lineH * WING_INFO.length + padY * 2;
+    }
     ctx.fillStyle = "rgba(236,239,241,.86)";
     ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(wingX, wingY, wingW, wingH, 12);
-    else ctx.rect(wingX, wingY, wingW, wingH);
+    if (ctx.roundRect) ctx.roundRect(wingX, wingY0, wingW, totalH, 12);
+    else ctx.rect(wingX, wingY0, wingW, totalH);
     ctx.fill();
     ctx.fillStyle = "#111";
     ctx.font = `${fontSz}px ${FONT}`;
     ctx.textAlign = "left"; ctx.textBaseline = "middle";
     const startX = wingX + 16;
-    WING_INFO.forEach((line, i) => {
-      ctx.fillText(line, startX, wingY + lineH * (i + 0.5));
-    });
+    for (let i = 0; i < WING_INFO.length; i++) {
+      ctx.fillText(WING_INFO[i], startX, wingY0 + padY + lineH * (i + 0.5));
+    }
   };
   const render = t => {
     if (S.mode === "still") ctx.drawImage(still, 0, 0);
