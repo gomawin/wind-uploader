@@ -8,7 +8,10 @@
 :root{--bg:#f4f6f8;--fg:#14202b;--card:#fff;--ac:#0a7ea4;--bd:#cfd8dc;--mut:#5b6b77}
 @media(prefers-color-scheme:dark){:root{--bg:#10161c;--fg:#e8eef2;--card:#1a232b;--ac:#4cc3e8;--bd:#33424d;--mut:#9fb0bb}}
 *{box-sizing:border-box}
-body{margin:0;padding:12px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:max(12px,env(safe-area-inset-bottom));background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;max-width:560px;margin-inline:auto;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;padding:12px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:max(12px,env(safe-area-inset-bottom));background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;max-width:560px;margin-inline:auto;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:contain}
+/* スマホでタップ遅延・ダブルタップズームの干渉を防ぎ、ボタン/タイルを確実に反応させる */
+button,.btn,label.wc,label.chip,label.opt{touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
 h1{font-size:1.2rem;margin:4px 0 12px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
 .card h2{font-size:.95rem;margin:0 0 8px;color:var(--mut)}
@@ -20,14 +23,14 @@ input[type=text],input[type=date],textarea,select{width:100%;padding:10px;font:i
 button,.btn{-webkit-appearance:none;appearance:none;display:block;width:100%;padding:14px;margin-top:8px;font:inherit;font-weight:600;border:0;border-radius:10px;background:var(--ac);color:#fff;text-align:center;text-decoration:none}
 button.sub{background:transparent;color:var(--ac);border:1px solid var(--ac)}
 button:disabled{opacity:.5}
-.wr{display:flex;align-items:center;gap:3px;margin-bottom:4px}
-.wr>span{width:34px;flex:none;font-weight:500;font-size:14px}
+.wr{display:flex;align-items:stretch;gap:3px;margin-bottom:4px}
+.wr>span{width:34px;flex:none;font-weight:500;font-size:14px;display:flex;align-items:center;justify-content:center}
 .wc{flex:1;min-width:0}
 .wc input{display:none}
-.wc span{display:block;padding:9px 0;text-align:center;font-size:13px;border:1px solid var(--bd);border-radius:8px;white-space:nowrap}
+.wc span{display:block;padding:9px 0;text-align:center;font-size:13px;border:1px solid var(--bd);border-radius:8px;white-space:nowrap;min-height:44px;display:flex;align-items:center;justify-content:center}
 .wc input:checked+span{background:var(--c);color:var(--tc);border-color:#888780;font-weight:600}
 .dr{margin-bottom:0}
-.dr .wc span{padding:7px 0;font-size:12px}
+.dr .wc span{padding:7px 0;font-size:12px;min-height:40px}
 .dl{font-size:11px!important;color:var(--mut)}
 .dc input:checked+span{background:var(--ac);color:#fff;border-color:var(--ac)}
 .hg{padding-bottom:8px;margin-bottom:8px;border-bottom:1px dashed var(--bd)}
@@ -63,8 +66,8 @@ label.opt input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
 
 <div class="card">
   <h2>① 動画を選ぶ（複数選べます。撮影時刻の古い順に自動でつなぎます）</h2>
-  <input type="file" id="file" accept="video/*" multiple class="hide">
-  <button id="pick">📂 動画の一覧から選ぶ（複数OK）</button>
+  <input type="file" id="file" accept="video/*" multiple style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0" aria-hidden="true">
+  <label for="file" class="btn" id="pick" style="margin-top:0;cursor:pointer">📂 動画の一覧から選ぶ（複数OK）</label>
   <div id="fname" class="mut" style="white-space:pre-wrap"></div>
   <label class="opt"><input type="checkbox" id="stab" checked>手ブレ補正する<span class="mut">（画面の端が約4%ずつ切れます）</span></label>
   <label class="opt"><input type="checkbox" id="blurface" checked>人の顔をぼかす<span class="mut">（ネット接続が必要です。小さい顔も探すので、時間がかかります。横顔・後ろ向き・とても小さい顔は見つからないことがあります）</span></label>
@@ -162,7 +165,6 @@ if (CLIENT_ID) {   // 直接アップロード(API)を使うときだけ、Googl
   const gs = document.createElement("script"); gs.src = "https://accounts.google.com/gsi/client"; gs.async = true; document.head.appendChild(gs);
 }
 
-$("pick").onclick = () => $("file").click();
 let lastHeader = "";
 // ---- スポット選択（前回選択 → 主要スポット → すべて表示）----
 const SPOTS = [
