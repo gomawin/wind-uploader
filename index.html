@@ -74,7 +74,7 @@ label.opt input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
   <input type="file" id="file" accept="video/*" multiple style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0" aria-hidden="true">
   <label for="file" class="btn" id="pick" style="margin-top:0;cursor:pointer">📂 動画の一覧から選ぶ（複数OK）</label>
   <div id="fname" class="mut" style="white-space:pre-wrap"></div>
-  <label class="opt"><input type="checkbox" id="stab" checked>手ブレ補正する<span class="mut">（画面の端が約4%ずつ切れます）</span></label>
+  <label class="opt"><input type="checkbox" id="stab" checked>手ブレ補正する<span class="mut">（画面の端が約9%ずつ切れます）</span></label>
   <label class="opt"><input type="checkbox" id="blurface" checked>人の顔をぼかす<span class="mut">（ネット接続が必要です。小さい顔も探すので、時間がかかります。横顔・後ろ向き・とても小さい顔は見つからないことがあります）</span></label>
   <div id="faceStatus" class="mut"></div>
 </div>
@@ -105,10 +105,8 @@ label.opt input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
   </div>
   <p class="mut" style="margin:8px 0 4px">日付（いちばん古い動画の撮影日が自動で入ります）</p>
   <input type="date" id="date">
-  <p class="mut" style="margin:10px 0 4px">コメント（動画の上のほうに焼き付けます。長いときは文字が小さくなり、入りきらない分は「…」で省略されます。風ログにも使います）</p>
-  <textarea id="comment" rows="5"></textarea>
-  <label class="opt"><input type="checkbox" id="perclip">動画ごとにコメントを入れる<span class="mut">（チェックすると、動画ごとに欄が出ます。そのときは、上のコメントは動画に出さず、風ログの備考だけに使います）</span></label>
-  <div id="perclipBox" class="hide"></div>
+  <p class="mut" style="margin:10px 0 4px">スポット名と日付は動画の上のほうに焼き付けます</p>
+  <div id="perclipBox"></div>
 </div>
 
 <div class="card">
@@ -174,28 +172,26 @@ const $ = id => document.getElementById(id);
 let blob, M, clips = [];
 let clipCmts = [];   // 動画ごとのコメント（撮影順）
 let faceScan = null, diag = {};   // 顔の先読みの集計 / 手ブレ補正・顔のぼかしが実際に働いた量（書き出し後に画面へ出す）
-const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;   // どの端末でも同じ形式になるよう自前で作る
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
-if (CLIENT_ID) {   // 直接アップロード(API)を使うときだけ、Googleの部品を読み込む
+if (CLIENT_ID) {
   $("api").classList.remove("hide"); $("priv").classList.remove("hide");
   const gs = document.createElement("script"); gs.src = "https://accounts.google.com/gsi/client"; gs.async = true; document.head.appendChild(gs);
 }
 
-let lastHeader = "";
 // ---- スポット選択（spots.json のみ選択可能。多言語・表記ゆれ検索対応）----
 let SPOTS = [];
 let MAIN_SPOTS = [];
-let SPOT_META = new Map();                          // name -> { sub: 補助表示(英語/現地名など), norm: 検索用正規化文字列 }
-const MAX_RENDER_ITEMS = 80;                        // 300件以上でも描画が重くならないよう1回の表示上限を設ける
+let SPOT_META = new Map();                          // name -> { sub, en, local, norm }
+const MAX_RENDER_ITEMS = 80;
 const LS_SPOT = "wl_spot_last";
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 保存できない環境では何もしない */ } };
-let curSpot = "";                                   // いま選んでいるスポット名（必ず SPOTS 内のもののみ）
-let lastAtLoad = "";                                // 起動時点の「前回選択」（SPOTS 内に存在するもののみ）
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+let curSpot = "";
+let lastAtLoad = "";
 const isAllowedSpot = name => typeof name === "string" && name.length > 0 && SPOTS.includes(name);
 const spotName = () => isAllowedSpot(curSpot) ? curSpot : "";
 
-// 日本語（カタカナ→ひらがな、全角→半角）と各国語（アクセント記号除去、小文字化）を統一して検索しやすくする
 function normalizeSearchText(str) {
   return String(str || "")
     .normalize("NFKC")
@@ -223,6 +219,15 @@ function collectStrings(val, out) {
   }
 }
 
+function pickFirstString(obj, keys) {
+  if (!obj || typeof obj !== "object") return "";
+  for (const k of keys) {
+    const v = obj[k];
+    if (typeof v === "string" && v.trim()) return v.trim();
+  }
+  return "";
+}
+
 function parseSportsJson(raw) {
   let data = raw;
   if (typeof raw === "string") data = JSON.parse(raw);
@@ -242,6 +247,8 @@ function parseSportsJson(raw) {
     let name = "";
     let isMain = false;
     let subLabel = "";
+    let enLabel = "";
+    let localLabel = "";
     const searchTokens = [];
 
     if (typeof item === "string") {
@@ -250,8 +257,10 @@ function parseSportsJson(raw) {
     } else if (item && typeof item === "object") {
       name = String(item.name ?? item.spot ?? item.label ?? item.title ?? item.ja ?? "").trim();
       isMain = Boolean(item.main ?? item.isMain ?? item.featured ?? false);
-      const alt = item.name_en ?? item.en ?? item.english ?? item.local ?? item.name_local ?? item.region ?? item.country ?? "";
-      if (alt && String(alt).trim() !== name) subLabel = String(alt).trim();
+      enLabel = pickFirstString(item, ["name_en", "en", "english", "nameEn", "English"]);
+      localLabel = pickFirstString(item, ["local", "name_local", "local_name", "native", "nameLocal", "現地語"]);
+      const alt = enLabel || localLabel || pickFirstString(item, ["region", "country"]);
+      if (alt && alt !== name) subLabel = alt;
       collectStrings(item, searchTokens);
     }
     if (!name || seen.has(name)) continue;
@@ -260,6 +269,8 @@ function parseSportsJson(raw) {
     if (isMain) main.push(name);
     metaMap.set(name, {
       sub: subLabel,
+      en: enLabel,
+      local: localLabel,
       norm: normalizeSearchText(searchTokens.join(" "))
     });
   }
@@ -368,10 +379,10 @@ function renderSpots() {
 }
 
 function chooseSpot(name) {
-  if (!isAllowedSpot(name)) return;                 // spots.json にないスポットは選択不可
+  if (!isAllowedSpot(name)) return;
   curSpot = name;
   lsSet(LS_SPOT, name);
-  renderSpots(); refreshHeader(); saveSessSoon();
+  renderSpots(); saveSessSoon();
 }
 
 $("spotSearch").addEventListener("input", renderSpots);
@@ -383,16 +394,7 @@ const dateStr = () => {
   const [y, m, d] = $("date").value.split("-").map(Number);
   return `${y}/${String(m).padStart(2, "0")}/${String(d).padStart(2, "0")}(${WD[new Date(y, m - 1, d).getDay()]})`;
 };
-// 【場所】日付(曜) を既定で入れる。ユーザーが消していたら、場所や日付を変えても入れ直さない
-function refreshHeader(reset) {
-  if (!$("date").value) return;
-  const h = `【${spotName() || " "}】${dateStr()}`;
-  const c = $("comment");
-  if (reset) c.value = h + " ";
-  else if (lastHeader && c.value.startsWith(lastHeader)) c.value = h + c.value.slice(lastHeader.length);
-  lastHeader = h;
-}
-// 撮影日時: ①動画の中に記録された作成日時(MP4/MOV) → ②ファイルの日時 の順に使う
+
 async function shotTime(f) {
   try {
     let off = 0;
@@ -402,14 +404,12 @@ async function shotTime(f) {
       const type = String.fromCharCode(hd.getUint8(4), hd.getUint8(5), hd.getUint8(6), hd.getUint8(7));
       if (size === 1) { size = Number(hd.getBigUint64(8)); hl = 16; } else if (size === 0) size = f.size - off;
       if (type === "moov") {
-        // ① 撮影した場所の現地時刻（iPhoneなどが記録。例 2026-12-01T13:05:12+0900）をそのまま使う
         try {
           const txt = new TextDecoder("latin1").decode(new Uint8Array(await f.slice(off, off + Math.min(size, 8 << 20)).arrayBuffer()));
           const i = txt.indexOf("com.apple.quicktime.creationdate");
           const m = i >= 0 && txt.slice(i, i + 600).match(/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})/);
           if (m && +m[1] >= 2000) return { t: new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]), src: "動画の撮影日時" };
         } catch (e) {}
-        // ② 動画に記録された作成日時（世界標準時なので、この端末の時刻に直す）
         const b = new DataView(await f.slice(off + hl, off + hl + 32).arrayBuffer());
         const secs = b.getUint8(8) === 1 ? Number(b.getBigUint64(12)) : b.getUint32(12);
         const t = new Date((secs - 2082844800) * 1000);
@@ -423,7 +423,6 @@ async function shotTime(f) {
   if (f.lastModified > 946684800000) return { t: new Date(f.lastModified), src: "ファイルの日時" };
   return null;
 }
-// 動画の情報（長さ・サイズ）が読めるまで待つ。timeout(ms)を過ぎたら失敗として返す
 const metaReady = (v, timeout) => new Promise((res, rej) => {
   if (v.readyState >= 1) return res();
   const t = setTimeout(() => rej(new Error("動画を読み込めません")), timeout);
@@ -432,8 +431,7 @@ const metaReady = (v, timeout) => new Promise((res, rej) => {
 });
 const pad2 = n => String(n).padStart(2, "0");
 const hmText = d => `${pad2(d.getHours())}時${pad2(d.getMinutes())}分`;
-const hmColon = d => `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;   // 動画に出す時刻 例: 09:12
-// 動画の長さ・大きさを調べる
+const hmColon = d => `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
 const probe = url => new Promise(res => {
   const p = document.createElement("video");
   p.preload = "metadata"; p.muted = true; p.playsInline = true;
@@ -446,7 +444,7 @@ const probe = url => new Promise(res => {
 $("file").onchange = async e => {
   const files = [...e.target.files];
   if (!files.length) return;
-  e.target.value = "";                      // 同じ動画をもう一度選んでも反応するように
+  e.target.value = "";
   $("ok").disabled = true; $("fname").textContent = "読み込み中…";
   clips.forEach(c => URL.revokeObjectURL(c.url)); clips = [];
   const arr = [], bad = [];
@@ -457,7 +455,7 @@ $("file").onchange = async e => {
     if (!m) { URL.revokeObjectURL(url); bad.push(f.name); continue; }
     arr.push({ file: f, t: r ? r.t : new Date(f.lastModified || Date.now()), src: r ? r.src : "日時を取得できず", url, dur: m.dur, w: m.w, h: m.h });
   }
-  arr.sort((a, b) => a.t - b.t);            // 撮影時刻の古い順（時系列）
+  arr.sort((a, b) => a.t - b.t);
   clips = arr;
   if (!clips.length) { $("fname").textContent = "動画を読み込めませんでした。" + bad.join(", "); return; }
   const first = clips[0].t;
@@ -468,24 +466,20 @@ $("file").onchange = async e => {
   if (new Set(clips.map(c => ymd(c.t))).size > 1) txt += "\n※日付が違う動画が混ざっています。日付は一番古い動画のものを使います。";
   if (bad.length) txt += "\n※読み込めなかった動画: " + bad.join(", ");
   $("fname").textContent = txt;
-  if (clipCmts.length !== clips.length) clipCmts = clips.map(() => "");   // 動画を選び直したら、動画ごとのコメントは空にする（枚数が同じなら、復元した内容を残す）
+  if (clipCmts.length !== clips.length) clipCmts = clips.map(() => "");
   renderClipCmts();
   $("date").value = ymd(first);
   shotHM = hmOf(first);
-  refreshHeader(!keepComment); keepComment = false;     // 復元した直後は、入れてあったコメントを消さない
   $("ok").disabled = false;
   prepFace(); saveSessSoon();
 };
-$("date").oninput = () => refreshHeader();
 
 function getMeta() {
   const sp = spotName(), date = dateStr();
-  const text = $("comment").value.trim();                      // 説明欄・風ログ用（全文。動画にはこのうち【場所】日付 を除いた本文を焼き付ける）
-  const title = `【${sp}】${date}`;                           // 動画の1行目・YouTubeのタイトル
-  return { sp, date, title, text, tags: [title, "WingFoil"] };
+  const title = `【${sp}】${date}`;
+  return { sp, date, title, tags: [title, "WingFoil"] };
 }
 
-// 折り返し（各行が元の文章の何文字目から始まるか off も持つ）
 function wrapO(ctx, text, maxW) {
   const out = []; let pos = 0;
   for (const para of text.split("\n")) {
@@ -509,21 +503,18 @@ const LV = {
   "5": { l: "6-8", v: 7, c: "#F2C200", r: "6〜8m/s" },
   "4": { l: "8-11", v: 9.5, c: "#F28C1E", r: "8〜11m/s" },
   "3": { l: "11-14", v: 12.5, c: "#E24B4A", r: "11〜14m/s" },
-  "2": { l: "14-17", v: 15.5, c: "#5A5A5A", r: "14〜17m/s" },   // やや薄い黒
-  "1": { l: "18+", v: 18.5, c: "#111111", r: "18m/s〜" }          // 黒
+  "2": { l: "14-17", v: 15.5, c: "#5A5A5A", r: "14〜17m/s" },
+  "1": { l: "18+", v: 18.5, c: "#111111", r: "18m/s〜" }
 };
-const VMAX = 20;   // グラフの縦軸の上端（18+ を表示する余白のため 18 → 20）
+const VMAX = 20;
 const OPTS = [["w", "#14202b"], ["b", "#fff"], ["6", "#fff"], ["5", "#14202b"], ["4", "#14202b"], ["3", "#fff"], ["2", "#fff"], ["1", "#fff"]];
 const wind = {}, dir = {};
-// 風向き: キー → [表示, 風が吹いてくる方位(度。北=0、東=90)]。入力画面の並び順どおり
 const DIRS = [["NW", "北西", 315], ["N", "北", 0], ["NE", "北東", 45], ["E", "東", 90],
               ["SE", "南東", 135], ["S", "南", 180], ["SW", "南西", 225], ["W", "西", 270]];
 const DIR = Object.fromEntries(DIRS.map(([k, l, a]) => [k, { l, a }]));
-// true: 矢印は「風が吹いていく向き」（北西の風 → 矢印は南東向き）。false: 「風が吹いてくる向き」に反転
 const ARROW_DOWNWIND = true;
 const ARROW_NOTE = ARROW_DOWNWIND ? "矢印＝風の吹く向き（上が北）" : "矢印＝風の来る向き（上が北）";
 const arrowDeg = k => (DIR[k].a + (ARROW_DOWNWIND ? 180 : 0)) % 360;
-// 太めの矢印の形（中心が原点・上向き・長さ54・軸の太さ16・先の幅38）
 const ARROW = [[0, -27], [19, 0], [8, 0], [8, 27], [-8, 27], [-8, 0], [-19, 0]];
 const GX = h => 48 + (h - 8) * 28.6, GY = v => 266 - 250 * v / VMAX;
 
@@ -560,13 +551,13 @@ function renderChart() {
   HRS.forEach(h => {
     const k = wind[h]; if (!k) return;
     const L = LV[k], x = GX(h), y = GY(L.v), d = dir[h];
-    if (d) {   // 風向きあり: 矢印（色=風の強さ、向き=風向き）
+    if (d) {
       o += `<polygon points="${pts(0.5)}" transform="translate(${f(x)} ${f(y)}) rotate(${arrowDeg(d)})" fill="${L.c}" stroke="#888780" stroke-width="1.5" stroke-linejoin="round"/>` + tx(x, y - 20, L.l, "middle", 10, "fg", 1);
-    } else {   // 風向きなし: 従来どおり丸
+    } else {
       o += `<circle cx="${f(x)}" cy="${f(y)}" r="9" fill="${L.c}" stroke="#888780"/>` + tx(x, y - 14, L.l, "middle", 10, "fg", 1);
     }
   });
-  ["1", "2", "3", "4", "5", "6", "b", "w"].forEach(k => {   // 凡例（色=風の強さ）
+  ["1", "2", "3", "4", "5", "6", "b", "w"].forEach(k => {
     const L = LV[k], y = GY(L.v);
     o += `<polygon points="${pts(0.26)}" transform="translate(357 ${f(y)})" fill="${L.c}" stroke="#888780" stroke-width="1" stroke-linejoin="round"/>` + tx(366, y + 4, L.l, "start", 10, "mut");
   });
@@ -574,24 +565,28 @@ function renderChart() {
 }
 renderChart();
 
-// 日付・場所・コメント・時間別の風を、1つの文章にする（YouTubeの説明欄用）
+function activeClipCmtsText() {
+  return clips.map((c, i) => {
+    const t = (clipCmts[i] || "").split("\n").map(l => l.trim()).filter(Boolean).join(" / ");
+    return t ? `${hmColon(c.t)} clip: ${t}` : "";
+  }).filter(Boolean).join("\n");
+}
+
 function archiveText() {
   const m = getMeta();
   const rows = HRS.map(h => `${h}時 ${wind[h] ? LV[wind[h]].r : "-"}${dir[h] ? ` 風向:${DIR[dir[h]].l}` : ""}`);
   if (HRS.some(h => dir[h])) rows.push("※風向は、風が吹いてくる方向");
+  const cmtBlock = activeClipCmtsText();
   const times = clips.length ? `\n\n[映像の時刻]\n${clips.map(c => hmText(c.t) + "の様子").join("\n")}` : "";
-  return `日付: ${m.date}\n場所: ${m.sp || "（未入力）"}\n\n[コメント]\n${m.text || "（なし）"}${times}\n\n[風（時間別）]\n${rows.join("\n")}`;
+  return `日付: ${m.date}\n場所: ${m.sp || "（未入力）"}\n\n[コメント]\n${cmtBlock || "（なし）"}${times}\n\n[風（時間別）]\n${rows.join("\n")}`;
 }
-// ==== 風ログ（純粋関数）begin ==== 形式の仕様: 40_projects/wind_forecast/wind_log_spec.md
-// wl2: 風の強さを 0〜7 にした（6=14〜17m/s、7=18m/s以上）。wl1 の 6 は「14m/s以上」だった
+
 const LOG_VER = "wl2";
-const LV_CODE = { w: 0, b: 1, "6": 2, "5": 3, "4": 4, "3": 5, "2": 6, "1": 7 };   // 風の強さ → 0〜7（大きいほど強い）
-const WT_OPTS = ["lt60", "60-70", "70-80", "ge80"];                      // 体重帯（任意）
-// 公開URL: YouTube・Facebook・Instagram・X など、https で始まる公開ページのURL
+const LV_CODE = { w: 0, b: 1, "6": 2, "5": 3, "4": 4, "3": 5, "2": 6, "1": 7 };
+const WT_OPTS = ["lt60", "60-70", "70-80", "ge80"];
 const isPublicUrl = u => { try { const x = new URL(u); return x.protocol === "https:" && x.hostname.includes(".") && !/\s/.test(u); } catch (e) { return false; } };
-// タブ・改行・制御文字は空白にする（1行が崩れたり、偽の項目を作られたりしないため）
 const logClean = (s, max) => String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
-function buildLog(o) {   // o = { date:"YYYY-MM-DD", time:"HHMM", spot, wind:{9:"5",…}, dir:{9:"NE",…}, wt, url, note }
+function buildLog(o) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date || "")) throw new Error("日付を入れてください。");
   const spot = logClean(o.spot, 40);
   if (!spot || !isAllowedSpot(spot)) throw new Error("spots.json から場所を選んでください。");
@@ -614,42 +609,32 @@ function buildLog(o) {   // o = { date:"YYYY-MM-DD", time:"HHMM", spot, wind:{9:
   if (note) f.push("note=" + note);
   return f.join("\t") + "\n";
 }
-// ==== 風ログ（純粋関数）end ====
 
-// ---- 風ログ: 画面とのつなぎ ----
-let shotHM = "";                                   // 撮影時刻 HHMM（動画を選んだとき）
-// 動画に焼き付けるコメント: 【場所】日付 は1行目に出すので除く
-const commentBody = () => {
-  let c = $("comment").value;
-  if (lastHeader && c.startsWith(lastHeader)) c = c.slice(lastHeader.length);
-  return c.split("\n").map(l => l.trim()).filter(Boolean).join("\n");
-};
+let shotHM = "";
 const hmOf = d => String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0");
 const logMsg = t => { $("lmsg").textContent = t; $("msg").textContent = t; };
 function logFile() {
-  let c = $("comment").value;
-  if (lastHeader && c.startsWith(lastHeader)) c = c.slice(lastHeader.length);   // 【場所】日付 は項目に分けて持つので除く
-  const o = { date: $("date").value, time: shotHM || hmOf(new Date()), spot: spotName(), wind, dir, wt: "", url: $("lurl").value, note: c };
+  const o = { date: $("date").value, time: shotHM || hmOf(new Date()), spot: spotName(), wind, dir, wt: "", url: $("lurl").value, note: activeClipCmtsText() };
   return { text: buildLog(o), name: `wind_log_${o.date}_${o.time}.log` };
 }
-// 最初に logs フォルダを選んでもらい、そのフォルダの権限を覚えておく。2回目からは選ばずに自動で保存する（パソコンのChrome/Edge）
+
 const idbOpen = () => new Promise((res, rej) => { const r = indexedDB.open("windapp", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
 const idbGet = async k => { const db = await idbOpen(); return new Promise((res, rej) => { const q = db.transaction("kv").objectStore("kv").get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); };
 const idbSet = async (k, v) => { const db = await idbOpen(); return new Promise((res, rej) => { const q = db.transaction("kv", "readwrite").objectStore("kv").put(v, k); q.onsuccess = () => res(); q.onerror = () => rej(q.error); }); };
 async function getLogDir() {
   let h = null;
   try { h = await idbGet("logdir"); } catch (e) { h = null; }
-  if (h) {                                       // 覚えているフォルダ。権限が切れていたら、ここで許可を求める
+  if (h) {
     let perm = await h.queryPermission({ mode: "readwrite" });
     if (perm !== "granted") perm = await h.requestPermission({ mode: "readwrite" });
     if (perm !== "granted") throw new Error("フォルダへの書き込みが許可されませんでした");
     return h;
   }
-  h = await window.showDirectoryPicker({ id: "windlogs", mode: "readwrite" });   // 初回: logs フォルダを選ぶ
+  h = await window.showDirectoryPicker({ id: "windlogs", mode: "readwrite" });
   await idbSet("logdir", h);
   return h;
 }
-async function writeLog(dir, name, text) {       // 同じ名前があれば上書きせず _2 _3 を付ける
+async function writeLog(dir, name, text) {
   let n = name, i = 2;
   for (;;) {
     try { await dir.getFileHandle(n); n = name.replace(/\.log$/, `_${i++}.log`); }
@@ -666,7 +651,7 @@ function downloadLog(r) {
   setTimeout(() => URL.revokeObjectURL(u), 10000);
 }
 async function doSaveLog(r) {
-  if (typeof window.showDirectoryPicker !== "function") {   // iPhoneのSafariなど: フォルダを覚えられないのでファイルとして保存する
+  if (typeof window.showDirectoryPicker !== "function") {
     downloadLog(r);
     logMsg(`ファイルを保存しました（${r.name}）。Boxに入れるには、保存されたファイルを開いて、共有ボタンから Box のアプリを選んでください。`);
     return;
@@ -677,15 +662,14 @@ async function doSaveLog(r) {
     logMsg(`✅ 正常に保存されました（${n} → ${dir.name} フォルダ）` + (dir.name !== "logs" ? " ※選んだフォルダ名が「logs」ではありません" : ""));
   } catch (e) {
     if (e.name === "AbortError") { logMsg("フォルダの選択をキャンセルしました。もう一度押して、保存先のフォルダを選んでください。"); return; }
-    try { await idbSet("logdir", null); } catch (e2) {}     // 覚えていたフォルダが使えないとき: 次回は最初から選び直す
+    try { await idbSet("logdir", null); } catch (e2) {}
     logMsg(`❌ 保存できませんでした（${e.message}）。もう一度押すと、保存先フォルダの選択から始めます。`);
   }
 }
-// 公開URLが空のときは、いきなり保存せず「指定してください」を出して、保存するか戻るかを選んでもらう
 $("savelog").onclick = () => {
   $("urlAsk").classList.add("hide");
   let r;
-  try { r = logFile(); } catch (e) { logMsg(e.message); return; }   // 日付・場所・風・URLの形式を確認する
+  try { r = logFile(); } catch (e) { logMsg(e.message); return; }
   if (!$("lurl").value.trim()) { logMsg(""); $("urlAsk").classList.remove("hide"); return; }
   doSaveLog(r);
 };
@@ -697,43 +681,37 @@ $("askSave").onclick = () => {
 };
 $("askBack").onclick = () => { $("urlAsk").classList.add("hide"); $("lurl").focus(); };
 
-// ---- 5分以内に戻ってきたら、入力内容を復元する（YouTubeなどの画面から戻ったとき、最初からにならないように）----
 const SESS_KEY = "wl_sess", SESS_MS = 5 * 60 * 1000;
-let sessReady = false, noSave = false, sessTimer = 0, tagsEdited = false, tagsFor = "", keepComment = false;
+let sessReady = false, noSave = false, sessTimer = 0, tagsEdited = false, tagsFor = "";
 function renderClipCmts() {
-  const box = $("perclipBox"), on = $("perclip").checked;
-  box.classList.toggle("hide", !on);
-  if (!on) return;
+  const box = $("perclipBox");
   box.replaceChildren();
-  if (!clips.length) { const p = document.createElement("p"); p.className = "mut"; p.textContent = "動画を選ぶと、ここに動画ごとの欄が出ます。"; box.appendChild(p); return; }
+  if (!clips.length) { const p = document.createElement("p"); p.className = "mut"; p.textContent = "動画を選ぶと、ここにコメント欄が出ます。"; box.appendChild(p); return; }
   clips.forEach((c, i) => {
     const lab = document.createElement("p"); lab.className = "mut"; lab.style.margin = "10px 0 4px";
     lab.textContent = `${i + 1}. ${hmColon(c.t)} clip（${c.file.name}）`;
-    const ta = document.createElement("textarea"); ta.rows = 2; ta.placeholder = "この動画に出すコメント（空欄なら何も出しません）"; ta.value = clipCmts[i] || "";
+    const ta = document.createElement("textarea"); ta.rows = 2; ta.placeholder = "動画に出すコメント（空欄なら何も出しません）"; ta.value = clipCmts[i] || "";
     ta.addEventListener("input", () => { clipCmts[i] = ta.value; saveSessSoon(); });
     box.append(lab, ta);
   });
 }
-$("perclip").addEventListener("change", () => { renderClipCmts(); saveSessSoon(); });
 const hasInput = () => clipCmts.some(c => c.trim() !== "") || HRS.some(h => wind[h] || dir[h]) || $("lurl").value.trim() !== "" || shotHM !== "" ||
-  ($("comment").value.trim() !== "" && $("comment").value.trim() !== lastHeader.trim()) || (tagsEdited && $("h").value.trim() !== "");
+  (tagsEdited && $("h").value.trim() !== "");
 function saveSess() {
   if (!sessReady || noSave) return;
-  if (!hasInput()) { lsSet(SESS_KEY, ""); return; }           // 何も入れていないときは、覚えておく必要がない
-  lsSet(SESS_KEY, JSON.stringify({ t: Date.now(), spot: spotName(), date: $("date").value, comment: $("comment").value, header: lastHeader,
-    wind, dir, url: $("lurl").value, tags: tagsEdited ? $("h").value : "", tagsFor, shotHM, perclip: $("perclip").checked, clipCmts }));
+  if (!hasInput()) { lsSet(SESS_KEY, ""); return; }
+  lsSet(SESS_KEY, JSON.stringify({ t: Date.now(), spot: spotName(), date: $("date").value,
+    wind, dir, url: $("lurl").value, tags: tagsEdited ? $("h").value : "", tagsFor, shotHM, clipCmts }));
 }
 const saveSessSoon = () => { clearTimeout(sessTimer); sessTimer = setTimeout(saveSess, 300); };
-// 他のアプリへ移った瞬間の時刻を記録する（5分は、ここから数える）。すでに離れている間の再読み込みでは、時刻を更新しない
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveSess(); });
 addEventListener("pagehide", () => { if (document.visibilityState === "visible") saveSess(); });
 const setRadio = (name, val) => { const el = document.querySelector(`input[name="${name}"][value="${val}"]`); if (el) el.checked = true; };
 function restoreSess() {
   const raw = lsGet(SESS_KEY); if (!raw) return null;
   let s; try { s = JSON.parse(raw); } catch (e) { return null; }
-  if (!s || !(Date.now() - s.t <= SESS_MS)) return null;     // 5分を過ぎていたら、最初から
+  if (!s || !(Date.now() - s.t <= SESS_MS)) return null;
   if (/^\d{4}-\d{2}-\d{2}$/.test(s.date || "")) $("date").value = s.date;
-  if (typeof s.comment === "string") { $("comment").value = s.comment; lastHeader = typeof s.header === "string" ? s.header : ""; }
   Object.entries(s.wind || {}).forEach(([h, k]) => { if (HRS.includes(+h) && k in LV) wind[h] = k; });
   Object.entries(s.dir || {}).forEach(([h, k]) => { if (HRS.includes(+h) && k in DIR) dir[h] = k; });
   HRS.forEach(h => { setRadio("w" + h, wind[h] || ""); setRadio("d" + h, dir[h] || ""); });
@@ -742,29 +720,27 @@ function restoreSess() {
   if (s.tags) { $("h").value = s.tags; tagsEdited = true; tagsFor = s.tagsFor || ""; }
   shotHM = /^\d{4}$/.test(s.shotHM || "") ? s.shotHM : "";
   if (Array.isArray(s.clipCmts)) clipCmts = s.clipCmts.map(String);
-  $("perclip").checked = !!s.perclip; renderClipCmts();
+  renderClipCmts();
   return s;
 }
-["comment", "date", "lurl"].forEach(id => $(id).addEventListener("input", saveSessSoon));
+["date", "lurl"].forEach(id => $(id).addEventListener("input", saveSessSoon));
 $("h").addEventListener("input", () => { tagsEdited = true; tagsFor = M ? M.sp : curSpot; saveSessSoon(); });
 $("clearSess").onclick = () => { noSave = true; lsSet(SESS_KEY, ""); location.reload(); };
 
-// 動画に焼き付けるグラフ（薄いグレーの半透明パネル）。論理サイズ1000x500で描いて拡大縮小する
-// 矢印の経路をCanvasに作る（中心x,y・向きdeg・倍率sc）。塗りと縁取りは呼び出し側で行う
 function arrowPath(g, x, y, deg, sc) {
   g.save(); g.translate(x, y); g.rotate(deg * Math.PI / 180); g.scale(sc, sc);
   g.beginPath(); ARROW.forEach(([px, py], i) => i ? g.lineTo(px, py) : g.moveTo(px, py)); g.closePath();
   g.restore();
 }
-function graphCanvas(gw, lim, banner) {   // banner=false: 「% Played」の帯なし（最後の3秒用）   // lim: 風の入力がある時間のうち、先頭から何個まで描くか（省略すると全部）
+function graphCanvas(gw, lim, banner) {
   if (!HRS.some(h => wind[h])) return null;
   const nAll = HRS.filter(h => wind[h]).length;
-  const shown = new Set(HRS.filter(h => wind[h]).slice(0, lim == null ? nAll : lim));   // lim=0 は矢印なしの空のグラフ
+  const shown = new Set(HRS.filter(h => wind[h]).slice(0, lim == null ? nAll : lim));
   const pct = Math.round(shown.size / nAll * 100);
   const W = h => shown.has(h) ? wind[h] : "";
   const k = gw / 1000, c = document.createElement("canvas");
   const showB = banner !== false;
-  c.width = Math.round(gw); c.height = Math.round((showB ? 500 + BANNER_H : 500) * k);   // 上のBANNER_Hは「% Played」の帯、下の500がグラフ
+  c.width = Math.round(gw); c.height = Math.round((showB ? 500 + BANNER_H : 500) * k);
   const g = c.getContext("2d");
   g.scale(k, k);
   const L = 70, R = 860, T = 56, B = 420;
@@ -773,7 +749,6 @@ function graphCanvas(gw, lim, banner) {   // banner=false: 「% Played」の帯�
   g.fillStyle = "rgba(236,239,241,.86)";
   const PH = showB ? 500 + BANNER_H : 500;
   g.beginPath(); g.roundRect ? g.roundRect(0, 0, 1000, PH, 24) : g.rect(0, 0, 1000, PH); g.fill();
-  // 「% Played」の帯と進み具合の棒（黒）
   if (showB) {
     g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#111"; g.font = font(44, 700);
     g.fillText(`${pct}% Played`, 500, 52);
@@ -802,17 +777,17 @@ function graphCanvas(gw, lim, banner) {   // banner=false: 「% Played」の帯�
   HRS.forEach(h => {
     const kk = W(h); if (!kk) return;
     const l = LV[kk], d = dir[h], x = X(h), y = Y(l.v);
-    if (d) {   // 風向きあり: 太い矢印（色=風の強さ、向き=風向き）
+    if (d) {
       arrowPath(g, x, y, arrowDeg(d), 1);
       g.fillStyle = l.c; g.fill();
       g.strokeStyle = "#444"; g.lineWidth = 3.5; g.lineJoin = "round"; g.stroke();
-    } else {   // 風向きなし: 従来どおり丸
+    } else {
       g.beginPath(); g.arc(x, y, 22, 0, 7); g.fillStyle = l.c; g.fill();
       g.strokeStyle = "#666"; g.lineWidth = 2; g.stroke();
     }
     g.fillStyle = "#111"; g.font = font(24, 700); g.textAlign = "center"; g.fillText(l.l, x, y - (d ? 38 : 30));
   });
-  ["1", "2", "3", "4", "5", "6", "b", "w"].forEach(kk => {   // 凡例（色=風の強さ）
+  ["1", "2", "3", "4", "5", "6", "b", "w"].forEach(kk => {
     const l = LV[kk];
     arrowPath(g, 905, Y(l.v), 0, 0.5);
     g.fillStyle = l.c; g.fill();
@@ -822,13 +797,12 @@ function graphCanvas(gw, lim, banner) {   // banner=false: 「% Played」の帯�
   return c;
 }
 
-// 音声の準備。iPhoneは「ボタンを押した直後」でないと音声機能を動かせないため、onclickの先頭で呼ぶ
 let ac, an;
 function prepAudio(v) {
   try {
     if (!ac) { const AC = window.AudioContext || window.webkitAudioContext; ac = new AC(); an = ac.createMediaElementSource(v); }
     ac.resume();
-    const dst = ac.createMediaStreamDestination();   // 元の音声を、スピーカーには出さずに録音へだけ送る
+    const dst = ac.createMediaStreamDestination();
     an.disconnect(); an.connect(dst);
     return dst;
   } catch (e) { return null; }
@@ -838,7 +812,7 @@ $("ok").onclick = async () => {
   if (!clips.length) return alert("動画を選んでください");
   M = getMeta();
   if (!M.sp || !isAllowedSpot(M.sp)) return alert("spots.json から場所を選んでください");
-  const dst = prepAudio($("src"));                   // iPhoneは、ボタンを押した直後でないと音声を準備できない
+  const dst = prepAudio($("src"));
   $("ok").disabled = true; $("result").hidden = true; $("work").hidden = false;
   let fd = null;
   if ($("blurface").checked) {
@@ -857,11 +831,11 @@ $("ok").onclick = async () => {
   showResult();
 };
 
-const HILITE = "#E8590C";                               // 再生中の動画の時刻の文字色（太字）
-const TRANS_MS = 500;                                   // 動画が切り替わるスライドインの長さ(ms)
-const BANNER_H = 84;                                    // グラフ上の「% Played」の帯の高さ（グラフ論理サイズ1000x500の上に足す）
-const INTRO_SEC = 3, GAP_EST = 0.4;                    // 冒頭の静止画の秒数 / 動画の切り替えにかかる時間の見込み
-const GRAPH_SEC = 6, ARROW_STEP = 0.2, CARD_SEC = 3;   // 最後のグラフを出す秒数 / 矢印を1つ出す間隔(秒) / グラフの下の説明を出す秒数
+const HILITE = "#E8590C";
+const TRANS_MS = 500;
+const BANNER_H = 84;
+const INTRO_SEC = 3, GAP_EST = 0.4;
+const GRAPH_SEC = 6, ARROW_STEP = 0.2, CARD_SEC = 3;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const loadClip = async (v, c) => { v.src = c.url; v.load(); await metaReady(v, 15000); };
 const seekTo = (v, t) => new Promise(res => {
@@ -869,15 +843,14 @@ const seekTo = (v, t) => new Promise(res => {
   const done = () => { v.removeEventListener("seeked", done); res(); };
   v.addEventListener("seeked", done); v.currentTime = t; setTimeout(done, 1500);
 });
-const drawContain = (g, src, sw, sh, W, H) => {   // 縦横が違う動画も、はみ出さず中央に入れる
+const drawContain = (g, src, sw, sh, W, H) => {
   if (!sw || !sh) return;
   const sc = Math.min(W / sw, H / sh), w = sw * sc, h = sh * sc;
   g.drawImage(src, (W - w) / 2, (H - h) / 2, w, h);
 };
 
-// 画面全体の動き（手ブレ補正と、顔の位置の追いかけの両方で使う）
 function makeMotionEstimator() {
-  const AW = 160, R = 8;                                // 調べる画像の幅 / 1コマで調べる動きの範囲(調べる画像のpx)
+  const AW = 160, R = 8;
   const cv = document.createElement("canvas"), g = cv.getContext("2d", { willReadFrequently: true });
   let AH = 0, prev = null, vw0 = 0, vh0 = 0;
   function gray(video, vw, vh) {
@@ -887,7 +860,7 @@ function makeMotionEstimator() {
     for (let i = 0, j = 0; j < out.length; i += 4, j++) out[j] = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8;
     return out;
   }
-  const sad = (a, b, x0, y0, bw, bh, ox, oy, stop) => {   // 2つの画像の区画の「ちがいの合計」。小さいほどよく合う
+  const sad = (a, b, x0, y0, bw, bh, ox, oy, stop) => {
     let s = 0;
     for (let y = y0; y < y0 + bh; y += 2) {
       const ra = y * AW, rb = (y + oy) * AW + ox;
@@ -896,12 +869,12 @@ function makeMotionEstimator() {
     }
     return s;
   };
-  function motion(a, b) {                                 // 画面を区画に分けて、区画ごとの動きの中央値を画面全体の動きにする（動く被写体に引きずられにくい）
+  function motion(a, b) {
     const M = R + 1, nx = 4, ny = 3, bw = Math.floor((AW - 2 * M) / nx), bh = Math.floor((AH - 2 * M) / ny);
     const vx = [], vy = [];
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
       const x0 = M + i * bw, y0 = M + j * bh;
-      let tex = 0, n = 0;                                 // 模様がほとんどない区画（真っ白な空など）は使わない
+      let tex = 0, n = 0;
       for (let y = y0; y < y0 + bh - 1; y += 2) for (let x = x0; x < x0 + bw - 1; x += 2) { const p = y * AW + x; tex += Math.abs(a[p] - a[p + 1]) + Math.abs(a[p] - a[p + AW]); n++; }
       if (tex / n < 1.5) continue;
       let best = Infinity, bx = 0, by = 0, sum = 0, k = 0;
@@ -910,8 +883,8 @@ function makeMotionEstimator() {
         const sv = sad(a, b, x0, y0, bw, bh, ox, oy, Infinity); sads[k++] = sv; sum += sv;
         if (sv < best) { best = sv; bx = ox; by = oy; }
       }
-      if ((sum / k - best) / (sum / k + 1) < 0.15) continue;   // 一番合う位置が、ほかの位置とあまり変わらない区画（模様が少ない）は使わない
-      let fx = bx, fy = by;                               // 1px未満まで細かくする（放物線で近似）
+      if ((sum / k - best) / (sum / k + 1) < 0.15) continue;
+      let fx = bx, fy = by;
       if (Math.abs(bx) < R && Math.abs(by) < R) {
         const at = (ox, oy) => sads[(oy + R) * (2 * R + 1) + (ox + R)];
         const xm = at(bx - 1, by), xp = at(bx + 1, by), ym = at(bx, by - 1), yp = at(bx, by + 1);
@@ -926,7 +899,6 @@ function makeMotionEstimator() {
     return { x: med(vx), y: med(vy) };
   }
   const reset = () => { prev = null; };
-  // 動画の今のコマを渡すと、前に渡したコマからの「画面全体の動き」を、動画のpxで返す（最初のコマはnull。調べられなかったときは usable=false）
   function feed(video) {
     const vw = video.videoWidth, vh = video.videoHeight; if (!vw) return null;
     const cur = gray(video, vw, vh); let out = null;
@@ -936,30 +908,28 @@ function makeMotionEstimator() {
   return { feed, reset };
 }
 
-// ---- 手ブレ補正（上下左右のゆれを打ち消す。回転や拡大縮小は補正しない）----
-// 1コマごとに、前のコマとの「画面全体の動き」を調べて足し合わせる。ゆっくりした動き（パン）は残し、細かいゆれだけを打ち消す。
-const STAB_ZOOM = 1.08;                                 // 画面の端を約4%ずつ切って、補正で動かしても黒い縁が出ないようにする
+const STAB_ZOOM = 1.18;
 function makeStabilizer(W, H) {
-  const TAU = 0.4;                                      // なめらかさ(秒)
+  const TAU = 0.65;
   const est = makeMotionEstimator();
   const limX = (STAB_ZOOM - 1) / 2 * W, limY = (STAB_ZOOM - 1) / 2 * H;
   let lastT = null;
-  const st = { px: 0, py: 0, sx: 0, sy: 0, dx: 0, dy: 0 };   // 動きの合計 / なめらかにした動き / 画面をずらす量(px)
-  const stats = { frames: 0, usable: 0, sum: 0, max: 0 };   // 動きを調べたコマ数 / 動きを検出できたコマ数 / 補正量の合計・最大(px)
+  const st = { px: 0, py: 0, sx: 0, sy: 0, dx: 0, dy: 0 };
+  const stats = { frames: 0, usable: 0, sum: 0, max: 0 };
   const reset = () => { est.reset(); lastT = null; st.px = st.py = st.sx = st.sy = st.dx = st.dy = 0; };
   function update(video, tSec) {
     const vw = video.videoWidth, vh = video.videoHeight; if (!vw) return;
     const m = est.feed(video);
     if (m) {
       stats.frames++; if (m.usable) stats.usable++;
-      const k = Math.min(W / vw, H / vh);                 // 動画の1px = 出力画面の何px
+      const k = Math.min(W / vw, H / vh);
       if (m.usable) { st.px += m.x * k; st.py += m.y * k; }
       const dt = lastT == null ? 1 / 30 : Math.min(0.5, Math.max(0.001, tSec - lastT));
       const a = Math.exp(-dt / TAU);
       st.sx = a * st.sx + (1 - a) * st.px; st.sy = a * st.sy + (1 - a) * st.py;
-      st.sx = Math.max(st.px - limX, Math.min(st.px + limX, st.sx));   // ずらせる量には上限がある（端が見えないように）
+      st.sx = Math.max(st.px - limX, Math.min(st.px + limX, st.sx));
       st.sy = Math.max(st.py - limY, Math.min(st.py + limY, st.sy));
-      st.dx = st.sx - st.px; st.dy = st.sy - st.py;       // 内容がなめらかな位置に見えるよう、画面をずらす
+      st.dx = st.sx - st.px; st.dy = st.sy - st.py;
       const mag = Math.hypot(st.dx, st.dy); stats.sum += mag; if (mag > stats.max) stats.max = mag;
     }
     lastT = tSec;
@@ -967,15 +937,12 @@ function makeStabilizer(W, H) {
   return { st, stats, reset, update };
 }
 
-// ---- 顔のぼかし ----
-// 顔の検出は MediaPipe（Google）を、ネットから読み込んで使う。読み込めない端末では、ブラウザ内蔵の顔検出があればそれを使う。
 const MP_BASE = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
 const FACE_CONF = 0.25;
-const FACE_VERIFY = 0.6;                                 // 切り出し直して調べたときの顔らしさ（これ未満は、模様などの見間違いとして捨てる）                                  // 顔らしさのしきい値（低いほど見落としは減るが、顔でない場所もぼかす）
+const FACE_VERIFY = 0.6;
 const FACE_MODEL = "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite";
 let faceDetP = null;
 const _dw = document.createElement("canvas"), _dt = document.createElement("canvas");
-// 画面全体に加えて、画面を重ねながら区切って（1区画=短い辺の35%）拡大して調べる。モデルは画面全体を小さく縮めて調べるため、そのままでは小さい顔を見落とす
 async function detectTiled(one, video) {
   const vw = video.videoWidth, vh = video.videoHeight; if (!vw) return [];
   const k = Math.min(1, 1280 / Math.max(vw, vh)), W = Math.round(vw * k), H = Math.round(vh * k);
@@ -990,7 +957,6 @@ async function detectTiled(one, video) {
     gt.drawImage(_dw, x, y, s, s, 0, 0, TS, TS);
     add(await one(_dt), x, y, s / TS);
   }
-  // 見つかった候補を、顔が大きく写るように切り出し直して、もう一度調べる。本物の顔なら高い点数で見つかり、模様などの見間違いは見つからない
   const out = [];
   for (const c of nms(all)) { const ok = await verifyFace(one, _dw, c, k, W, H); if (ok) out.push(ok); }
   return nms(out);
@@ -1001,14 +967,14 @@ async function verifyFace(one, src, c, k, W, H) {
   const x0 = Math.max(0, sx), y0 = Math.max(0, sy), x1 = Math.min(W, sx + side), y1 = Math.min(H, sy + side);
   if (x1 - x0 < 2 || y1 - y0 < 2) return null;
   const g = _dt.getContext("2d"); _dt.width = TS; _dt.height = TS;
-  g.fillStyle = "#808080"; g.fillRect(0, 0, TS, TS);                              // 画面の外にはみ出す分は、灰色で埋める
+  g.fillStyle = "#808080"; g.fillRect(0, 0, TS, TS);
   g.drawImage(src, x0, y0, x1 - x0, y1 - y0, (x0 - sx) * sc, (y0 - sy) * sc, (x1 - x0) * sc, (y1 - y0) * sc);
   let best = null;
   (await one(_dt)).forEach(d => { if (Math.abs(d.x + d.w / 2 - TS / 2) < 70 && Math.abs(d.y + d.h / 2 - TS / 2) < 70 && (!best || d.score > best.score)) best = d; });
   if (!best || best.score < FACE_VERIFY) return null;
   return { x: (sx + best.x / sc) / k, y: (sy + best.y / sc) / k, w: best.w / sc / k, h: best.h / sc / k, score: best.score };
 }
-function nms(list) {                                     // 同じ顔が重なった区画で何度も見つかったものは1つにまとめる
+function nms(list) {
   const out = [];
   list.sort((a, b) => b.score - a.score).forEach(d => {
     const dup = out.some(o => {
@@ -1026,7 +992,7 @@ function getFaceDetector() {
     try {
       const mp = await import(`${MP_BASE}/vision_bundle.mjs`);
       const fs = await mp.FilesetResolver.forVisionTasks(`${MP_BASE}/wasm`);
-      for (const delegate of ["CPU", "GPU"]) {           // iPhoneではGPUが不安定なことがあるので、まずCPUを使う
+      for (const delegate of ["CPU", "GPU"]) {
         try {
           const det = await mp.FaceDetector.createFromOptions(fs, { baseOptions: { modelAssetPath: FACE_MODEL, delegate }, runningMode: "IMAGE", minDetectionConfidence: FACE_CONF });
           one = async c => det.detect(c).detections.map(d => ({ x: d.boundingBox.originX, y: d.boundingBox.originY, w: d.boundingBox.width, h: d.boundingBox.height, score: d.categories && d.categories[0] ? d.categories[0].score : 0.5 }));
@@ -1039,10 +1005,10 @@ function getFaceDetector() {
         const fd = new window.FaceDetector({ fastMode: false, maxDetectedFaces: 10 });
         one = async c => (await fd.detect(c)).map(r => ({ x: r.boundingBox.x, y: r.boundingBox.y, w: r.boundingBox.width, h: r.boundingBox.height, score: 0.7 }));
         kind = "ブラウザ内蔵";
-      } catch (e) { /* 使えない */ }
+      } catch (e) {}
     }
     return one ? { kind, detect: video => detectTiled(one, video) } : null;
-  })().then(d => { if (!d) faceDetP = null; return d; });   // 失敗したときは、次に押したときにもう一度試す
+  })().then(d => { if (!d) faceDetP = null; return d; });
   return faceDetP;
 }
 function prepFace() {
@@ -1051,8 +1017,6 @@ function prepFace() {
   el.textContent = "顔の検出を準備中…（初回は数十秒かかることがあります）";
   getFaceDetector().then(d => { el.textContent = !$("blurface").checked ? "" : d ? "顔のぼかし: 使えます" : "顔のぼかし: いまは使えません（ネット接続を確認してください）"; });
 }
-// 先読み: 書き出しの前に、各動画を音なしで2倍速で流して顔の位置を調べる（書き出し中に検出すると、動画がカクつくため）
-// 調べた結果は「顔ごとの通り道」にして、一瞬見落としたコマも、前後の位置からつないでぼかす
 async function scanFaces(faceDet, onProgress) {
   const v = $("src"), all = [];
   const st = { samples: 0, withFace: 0, errors: 0, lastError: "" };
@@ -1061,26 +1025,25 @@ async function scanFaces(faceDet, onProgress) {
   for (let i = 0; i < clips.length; i++) {
     await loadClip(v, clips[i]);
     v.muted = true; v.playbackRate = 2;
-    // 流しながら、コマごとの「画面全体の動き」も記録する。顔の位置は揺れを除いた位置で覚えておき、実際のコマで揺れを足し戻す（手ブレで顔がずれて見えても、ぼかしが追いつくように）
     const est = makeMotionEstimator(), ptab = [{ t: 0, x: 0, y: 0 }]; let cx = 0, cy = 0, going = true;
     const onFrame = (now, meta) => {
       if (!going) return;
       const t = meta && meta.mediaTime != null ? meta.mediaTime : v.currentTime;
-      try { const m = est.feed(v); if (m && m.usable) { cx += m.x; cy += m.y; } } catch (e) { /* 動きを調べられないコマは、動きなしとして扱う */ }
+      try { const m = est.feed(v); if (m && m.usable) { cx += m.x; cy += m.y; } } catch (e) {}
       ptab.push({ t, x: cx, y: cy });
       v.requestVideoFrameCallback(onFrame);
     };
     if (hasRVFC) v.requestVideoFrameCallback(onFrame);
     const samples = []; let last = -1, lastMove = performance.now(), lastT = -1;
-    try { await v.play(); } catch (e) { going = false; v.playbackRate = 1; all.push({ tracks: [], ptab: null }); continue; }    // 再生できない動画は飛ばす（番号がずれないよう空を入れる）
+    try { await v.play(); } catch (e) { going = false; v.playbackRate = 1; all.push({ tracks: [], ptab: null }); continue; }
     await new Promise(res => {
       const tick = async () => {
         if (v.ended || v.currentTime >= v.duration - 0.03) return res();
         if (v.currentTime !== lastT) { lastT = v.currentTime; lastMove = performance.now(); }
-        else if (performance.now() - lastMove > 8000) return res();             // 8秒止まったら次へ
-        if (v.readyState >= 2 && v.currentTime - last >= 0.2) {                   // 動画の時間で0.2秒ごとに検出する
+        else if (performance.now() - lastMove > 8000) return res();
+        if (v.readyState >= 2 && v.currentTime - last >= 0.2) {
           const t = v.currentTime; last = t;
-          v.pause();                                                              // 検出している間は動画を止める（検出に時間がかかっても、その間のコマを飛ばさないため）
+          v.pause();
           try { const dets = await faceDet.detect(v); samples.push({ t, dets, p: pAt(ptab, t) }); st.samples++; if (dets.length) st.withFace++; }
           catch (e) { st.errors++; st.lastError = String(e && e.message || e); }
           onProgress && onProgress(Math.min(1, (done + t) / total));
@@ -1098,7 +1061,7 @@ async function scanFaces(faceDet, onProgress) {
   st.tracks = all.reduce((a, c) => a + c.tracks.length, 0);
   return { tracks: all, stats: st };
 }
-function pAt(tab, t) {                                                              // 時刻tまでの「画面全体の動き」の合計（動画のpx）
+function pAt(tab, t) {
   if (!tab || !tab.length) return { x: 0, y: 0 };
   const n = tab.length - 1;
   if (t <= tab[0].t) return { x: tab[0].x, y: tab[0].y };
@@ -1117,41 +1080,41 @@ function buildTracks(samples) {
       tracks.forEach(tr => {
         const o = tr.obs[tr.obs.length - 1];
         if (used.has(tr) || s.t - o.t > 1.0) return;
-        const dd = Math.hypot((d.x - s.p.x) + d.w / 2 - ((o.x - o.px) + o.w / 2), (d.y - s.p.y) + d.h / 2 - ((o.y - o.py) + o.h / 2));   // 揺れを除いた位置で比べる
+        const dd = Math.hypot((d.x - s.p.x) + d.w / 2 - ((o.x - o.px) + o.w / 2), (d.y - s.p.y) + d.h / 2 - ((o.y - o.py) + o.h / 2));
         if (dd < Math.max(o.w, d.w) * 1.2 && dd < bd) { bd = dd; best = tr; }
       });
       const ob = { t: s.t, x: d.x, y: d.y, w: d.w, h: d.h, score: d.score, px: s.p.x, py: s.p.y };
       if (best) { best.obs.push(ob); used.add(best); } else { const tr = { obs: [ob] }; tracks.push(tr); used.add(tr); }
     });
   });
-  return tracks.filter(tr => tr.obs.length >= 2 || tr.obs[0].score >= 0.6);       // 1回しか見つからなかった自信の低い検出は、顔として扱わない
+  return tracks.filter(tr => tr.obs.length >= 2 || tr.obs[0].score >= 0.6);
 }
-function facesAt(cd, t) {                                                           // 時刻tの顔の位置（前後の検出から間をつなぎ、そのコマの揺れを足し戻す）
+function facesAt(cd, t) {
   const out = [], P = pAt(cd.ptab, t);
   cd.tracks.forEach(tr => {
     const o = tr.obs; let i = 0;
     while (i < o.length && o[i].t <= t) i++;
     const a = o[i - 1], b = o[i];
-    const fix = (q, w, h) => ({ x: q.x - q.px + P.x, y: q.y - q.py + P.y, w, h });  // 揺れを除いた位置 + このコマの揺れ
+    const fix = (q, w, h) => ({ x: q.x - q.px + P.x, y: q.y - q.py + P.y, w, h });
     if (a && b && b.t - a.t <= 2.0) {
       const u = (t - a.t) / ((b.t - a.t) || 1);
       const ax = a.x - a.px, ay = a.y - a.py, bx = b.x - b.px, by = b.y - b.py;
       out.push({ x: ax + (bx - ax) * u + P.x, y: ay + (by - ay) * u + P.y, w: a.w + (b.w - a.w) * u, h: a.h + (b.h - a.h) * u });
     }
-    else if (a && t - a.t <= 1.0) out.push(fix(a, a.w, a.h));                       // 途切れたら、少しの間は同じ場所をぼかし続ける
+    else if (a && t - a.t <= 1.0) out.push(fix(a, a.w, a.h));
     else if (b && b.t - t <= 0.5) out.push(fix(b, b.w, b.h));
   });
   return out;
 }
 const _fb1 = document.createElement("canvas"), _fb2 = document.createElement("canvas");
-function blurFace(g, x, y, w, h) {                       // 画面の座標で、顔のまわりを楕円でぼかす（髪やあごも含めて、少し大きめ）
+function blurFace(g, x, y, w, h) {
   const cx = x + w / 2, cy = y + h / 2 - h * 0.05, rw = w * 1.7, rh = h * 1.9;
   const CW = g.canvas.width, CH = g.canvas.height;
   const rx = Math.max(0, Math.floor(cx - rw / 2)), ry = Math.max(0, Math.floor(cy - rh / 2));
   const bw = Math.min(CW, Math.ceil(cx + rw / 2)) - rx, bh = Math.min(CH, Math.ceil(cy + rh / 2)) - ry;
   if (bw < 4 || bh < 4) return;
-  const w1 = Math.max(4, Math.round(bw / 4)), h1 = Math.max(4, Math.round(bh / 4));
-  const w2 = Math.max(3, Math.round(bw / 14)), h2 = Math.max(3, Math.round(bh / 14));   // 顔が横に十数マスほどの細かさになるまで縮めてから戻す
+  const w1 = Math.max(4, Math.min(18, Math.round(bw / 8))), h1 = Math.max(4, Math.min(20, Math.round(bh / 8)));
+  const w2 = Math.max(3, Math.min(5, Math.round(bw / 32))), h2 = Math.max(3, Math.min(6, Math.round(bh / 32)));
   _fb1.width = w1; _fb1.height = h1; const g1 = _fb1.getContext("2d"); g1.imageSmoothingEnabled = true; g1.drawImage(g.canvas, rx, ry, bw, bh, 0, 0, w1, h1);
   _fb2.width = w2; _fb2.height = h2; const g2 = _fb2.getContext("2d"); g2.imageSmoothingEnabled = true; g2.drawImage(_fb1, 0, 0, w2, h2);
   g.save(); g.beginPath(); g.ellipse(cx, cy, rw / 2, rh / 2, 0, 0, Math.PI * 2); g.clip();
@@ -1159,15 +1122,14 @@ function blurFace(g, x, y, w, h) {                       // 画面の座標で�
   g.restore();
 }
 
-// ---- 最後の説明（グラフの下に3秒）----
 const WING_NOTES = ["風速は個人的な感覚です。", "また、個人的感覚でWingサイズの場合こんな感じです。"];
 const WING_TIERS = [["4m/s未満", "✕", "b"], ["4-6m/s", "最大セット", "6"], ["6-8m/s", "5㎡", "5"], ["8-11m/s", "4㎡", "4"],
                     ["11-14m/s", "3㎡", "3"], ["14-17m/s", "2.5㎡", "2"], ["18m/s以上", "2.0㎡", "1"]];
 function makeEndCard(W, H, cw) {
-  const two = W > H * 1.05;                              // 横長の動画は、サイズの表を2列にして高さを抑える
+  const two = W > H * 1.05;
   const mc = document.createElement("canvas").getContext("2d");
   let fs = Math.max(13, Math.round(Math.min(W, H) * 0.031)), lh, pad, colW, labW;
-  for (; ; fs--) {                                       // 幅に入る大きさまで文字を小さくする
+  for (; ; fs--) {
     pad = Math.round(fs * 0.7); lh = Math.round(fs * 1.4);
     mc.font = `700 ${fs}px ${FONT}`;
     labW = Math.max(...WING_TIERS.map(t => mc.measureText(t[0]).width));
@@ -1204,18 +1166,17 @@ async function burn(dst, faceTracks) {
   if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream)
     throw new Error("このブラウザは動画の書き出しに対応していません（iPhoneは新しいiOS（目安: 14.5以降）のSafariが必要です）");
   const v = $("src");
-  const k = Math.min(1, 1080 / Math.min(clips[0].w, clips[0].h));   // 最初の動画の大きさ（短辺1080pxまで縮小）に合わせる
+  const k = Math.min(1, 1080 / Math.min(clips[0].w, clips[0].h));
   const W = Math.round(clips[0].w * k / 2) * 2, H = Math.round(clips[0].h * k / 2) * 2;
   const c = $("cv"); c.width = W; c.height = H;
   const ctx = c.getContext("2d");
   const mk = () => { const x = document.createElement("canvas"); x.width = W; x.height = H; return x; };
-  const still = mk(), snap = mk(), vf = mk();            // still=冒頭の静止画 / snap=直前の動画の最後のコマ / vf=いま映す動画のコマ（補正・ぼかし済み）
+  const still = mk(), snap = mk(), vf = mk();
   const vfg = vf.getContext("2d");
 
-  // ---- 動画のコマの作成: 手ブレ補正 → 顔のぼかし ----
   const stab = $("stab").checked ? makeStabilizer(W, H) : null;
   const faceOn = !!faceTracks;
-  let ci = 0, lastKey = -1;                              // ci: いま映している動画の番号
+  let ci = 0, lastKey = -1;
   const fcount = { frames: 0, blurred: 0 };
   const composeFrame = () => {
     vfg.fillStyle = "#000"; vfg.fillRect(0, 0, W, H);
@@ -1231,45 +1192,42 @@ async function burn(dst, faceTracks) {
       faces.forEach(f => blurFace(vfg, W / 2 + sx + (ox + f.x * cs - W / 2) * z, H / 2 + sy + (oy + f.y * cs - H / 2) * z, f.w * cs * z, f.h * cs * z));
     }
   };
-  const updateFrame = () => {                            // 新しい動画のコマが来たときだけ、補正・顔の検出・コマの作成をする
+  const updateFrame = () => {
     if (v.readyState < 2 || v.currentTime === lastKey) return;
     lastKey = v.currentTime;
     if (stab) stab.update(v, v.currentTime);
     composeFrame();
   };
 
-  // ---- 文字の配置 ----
-  // 動画を流している間: 最初の動画だけ「【場所】日付」を出す / 動画の時刻「09:12 clip → 12:30 clip」（再生中のものを太字・色付き）/ その動画のコメント
-  // 最後の動画が終わったあと: 動画は止まったまま、グラフを6秒出す（文字の枠は出さない）
+  // ---- 文字の配置（スポット名と日付はすべての動画再生中・静止中に表示）----
   const pad = 12, side = 20, by = H * 0.08, maxW = W - 2 * (pad + side);
-  const perClip = $("perclip").checked;
-  const cmts = clips.map((c, i) => perClip ? (clipCmts[i] || "").split("\n").map(l => l.trim()).filter(Boolean).join("\n") : commentBody());   // 動画ごとのコメント（指定しないときは、全部の動画に同じコメント）
+  const cmts = clips.map((c, i) => (clipCmts[i] || "").split("\n").map(l => l.trim()).filter(Boolean).join("\n"));
   const items = clips.map((c, i) => ({ idx: i, label: `${hmColon(c.t)} clip`, sep: i < clips.length - 1 ? " → " : "" }));
   const fontN = n => `${n}px ${FONT}`, fontB = n => `700 ${n}px ${FONT}`;
-  const panelMax = H * 0.5;                              // 文字の枠の下端は、画面の半分まで
+  const panelMax = H * 0.5;
   let fs, lh, tlL, cmtLs, bw, wTitle, wTl;
-  for (let sc = 1; sc >= 0.5; sc -= 0.05) {              // 場所と日付が1行に収まり、枠が画面の半分に収まる文字サイズを探す
+  for (let sc = 1; sc >= 0.5; sc -= 0.05) {
     fs = Math.round(Math.min(W, H) * 0.045 * sc); lh = fs * 1.25;
     ctx.font = fontN(fs);
     wTitle = ctx.measureText(M.title).width;
     cmtLs = cmts.map(c => c ? wrapO(ctx, c, maxW).map(l => l.s) : []);
-    ctx.font = fontB(fs); items.forEach(it => it.wB = ctx.measureText(it.label).width);   // 幅は太字で確保（太字に変わっても位置がずれない）
+    ctx.font = fontB(fs); items.forEach(it => it.wB = ctx.measureText(it.label).width);
     ctx.font = fontN(fs); items.forEach(it => it.wS = ctx.measureText(it.sep).width);
-    tlL = [[]]; let x = 0;                               // 時刻の並びは、入りきらなければ折り返す
+    tlL = [[]]; let x = 0;
     items.forEach(it => {
       const w = it.wB + it.wS;
       if (x > 0 && x + w > maxW) { tlL.push([]); x = 0; }
       tlL[tlL.length - 1].push(it); x += w;
     });
     wTl = Math.max(...tlL.map(l => l.reduce((a, it) => a + it.wB + it.wS, 0)));
-    const maxRows = Math.max(...cmtLs.map((c, i) => (i === 0 ? 1 : 0) + tlL.length + c.length));
+    const maxRows = Math.max(...cmtLs.map(c => 1 + tlL.length + c.length));
     if (wTitle <= maxW && by + maxRows * lh + pad - (lh - fs) <= panelMax) break;
   }
-  {   // コメントが長すぎて枠が大きくなるときは、入る行数までにして最後を「…」にする
+  {
     ctx.font = fontN(fs);
     const allowed = Math.floor((panelMax - by - pad + (lh - fs)) / lh);
-    cmtLs = cmtLs.map((c, i) => {
-      const room = Math.max(0, allowed - (i === 0 ? 1 : 0) - tlL.length);
+    cmtLs = cmtLs.map(c => {
+      const room = Math.max(0, allowed - 1 - tlL.length);
       if (c.length <= room) return c;
       const cut = c.slice(0, room);
       if (cut.length) { let t = cut[cut.length - 1]; while (t && ctx.measureText(t + "…").width > maxW) t = t.slice(0, -1); cut[cut.length - 1] = t + "…"; }
@@ -1278,41 +1236,40 @@ async function burn(dst, faceTracks) {
   }
   bw = Math.min(maxW, Math.max(wTitle, wTl, ...cmtLs.flat().map(t => ctx.measureText(t).width)));
   const bx = (W - bw) / 2;
-  const rowsOf = i => (i === 0 ? 1 : 0) + tlL.length + cmtLs[i].length;
+  const rowsOf = i => 1 + tlL.length + cmtLs[i].length;
   const bhOf = i => rowsOf(i) * lh + 2 * pad - (lh - fs);
 
-  // ---- グラフ（最後に出す）の大きさ・位置 ----
+  const hasWind = HRS.some(h => wind[h]);
+  const titleBadgeH = hasWind ? Math.round(lh + pad * 1.2) : 0;
   const gwMax = Math.min(W * 0.94, H * 0.84);
-  const GR = (500 + BANNER_H) / 1000;                    // グラフの縦/横（帯を含む）
-  const ec = HRS.some(h => wind[h]) ? makeEndCard(W, H, Math.round(Math.min(W * 0.94, gwMax))) : null;   // グラフの下の説明
+  const GR = (500 + BANNER_H) / 1000;
+  const ec = hasWind ? makeEndCard(W, H, Math.round(Math.min(W * 0.94, gwMax))) : null;
   const ecH = ec ? ec.h + 12 : 0;
-  const gy = by;
+  const gy = by + titleBadgeH;
   const gw = Math.max(120, Math.min(gwMax, (H - gy - ecH - H * 0.04) / GR));
   const gx = (W - gw) / 2;
   const ex = ec ? (W - ec.cv.width) / 2 : 0, ey = gy + gw * GR + 12;
 
-  // ---- 時間割 ----
   const nData = HRS.filter(h => wind[h]).length;
-  const graphTotal = nData ? Math.max(GRAPH_SEC, nData * ARROW_STEP + CARD_SEC) : 0;   // 最後のグラフを出す秒数（6秒。矢印が多くて足りないときだけ延ばす）
-  const cardAt = Math.max(nData * ARROW_STEP, graphTotal - CARD_SEC);                  // グラフの下の説明を出し始める時刻（グラフの開始から）。そこから3秒
-  const tClips = INTRO_SEC + clips.reduce((a, c) => a + c.dur, 0) + GAP_EST * (clips.length - 1);   // 動画がすべて終わる見込みの時刻
+  const graphTotal = nData ? Math.max(GRAPH_SEC, nData * ARROW_STEP + CARD_SEC) : 0;
+  const cardAt = Math.max(nData * ARROW_STEP, graphTotal - CARD_SEC);
+  const tClips = INTRO_SEC + clips.reduce((a, c) => a + c.dur, 0) + GAP_EST * Math.max(0, clips.length - 1);
   const total = tClips + graphTotal;
-  const gcs = []; for (let i = 0; i <= nData; i++) gcs.push(graphCanvas(gw, i));   // gcs[i] = 矢印がi個の状態（0〜nData）。風の入力がなければ空
-  const gDone = nData ? graphCanvas(gw, nData, false) : null;                    // 100%になったあと: 「% Played」の帯なし
+  const gcs = []; for (let i = 0; i <= nData; i++) gcs.push(graphCanvas(gw, i));
+  const gDone = nData ? graphCanvas(gw, nData, false) : null;
 
-  const S = { mode: "still", idx: 0, trans: 0 };         // trans: 次の動画がスライドインを始めた時刻（0=なし）
-  let gStart = Infinity;                                 // 最後の動画が終わって、グラフを出し始めた時刻（秒）
-  // 動画の切り替え: 前の動画の最後のコマを少し暗くして、次の動画が右からスライドインする
+  const S = { mode: "still", idx: 0, trans: 0 };
+  let gStart = Infinity;
   const drawSlide = p => {
     const e = 1 - Math.pow(1 - p, 3), x = Math.round(W * (1 - e));
     ctx.drawImage(snap, 0, 0);
     ctx.fillStyle = `rgba(0,0,0,${0.5 * e})`; ctx.fillRect(0, 0, W, H);
     ctx.save(); ctx.translate(x, 0);
     ctx.shadowColor = "rgba(0,0,0,.7)"; ctx.shadowBlur = Math.round(W * 0.03); ctx.shadowOffsetX = -Math.round(W * 0.01);
-    ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);    // 影は黒い板に付ける
+    ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
     ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetX = 0;
     ctx.drawImage(vf, 0, 0);
-    ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fillRect(0, 0, Math.max(3, Math.round(W * 0.005)), H);   // 先頭の白い縁
+    ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fillRect(0, 0, Math.max(3, Math.round(W * 0.005)), H);
     ctx.restore();
   };
   const render = t => {
@@ -1323,17 +1280,17 @@ async function burn(dst, faceTracks) {
       if (p >= 1) { S.trans = 0; ctx.drawImage(vf, 0, 0); } else drawSlide(p);
     }
     else ctx.drawImage(snap, 0, 0);
-    const gt = t - gStart;                               // グラフを出し始めてからの秒数（まだなら負）
-    if (gt < 0) {                                        // 動画を流している間: 文字の枠
+    const gt = t - gStart;
+    if (gt < 0) {
       const i = S.idx;
       ctx.textAlign = "left"; ctx.textBaseline = "top";
       {
-        ctx.fillStyle = "rgba(236,239,241,.72)";         // 薄いグレーの半透明（文字は濃いグレー）
+        ctx.fillStyle = "rgba(236,239,241,.72)";
         ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx - pad, by - pad, bw + 2 * pad, bhOf(i), 12) : ctx.rect(bx - pad, by - pad, bw + 2 * pad, bhOf(i)); ctx.fill();
         let r = 0;
         ctx.font = fontN(fs); ctx.fillStyle = "#111";
-        if (i === 0) ctx.fillText(M.title, bx, by + r++ * lh);                  // 最初の動画だけ、場所と日付を出す
-        tlL.forEach(line => {                                                    // 動画の時刻: 再生中のものだけ太字・色付き
+        ctx.fillText(M.title, bx, by + r++ * lh);
+        tlL.forEach(line => {
           let x = bx; const y = by + r++ * lh;
           line.forEach(it => {
             const cur = it.idx === i;
@@ -1344,13 +1301,22 @@ async function burn(dst, faceTracks) {
           });
         });
         ctx.font = fontN(fs); ctx.fillStyle = "#111";
-        cmtLs[i].forEach(tx => ctx.fillText(tx, bx, by + r++ * lh));            // この動画のコメント
+        cmtLs[i].forEach(tx => ctx.fillText(tx, bx, by + r++ * lh));
       }
-    } else if (gcs[0]) {                                 // 最後の動画が終わったあと: 動画は止まったまま、グラフを出す
-      const n = Math.min(nData, Math.floor(gt / ARROW_STEP));   // 矢印は0.2秒ごとに1つずつ
-      if (n === nData) ctx.drawImage(gDone, gx, gy + BANNER_H * gw / 1000);   // 全部出たら帯を消す（グラフの位置は動かさない）
+    } else if (gcs[0]) {
+      ctx.textAlign = "left"; ctx.textBaseline = "top";
+      ctx.font = fontB(fs);
+      const tw = Math.min(maxW, ctx.measureText(M.title).width);
+      const tbx = (W - tw) / 2;
+      ctx.fillStyle = "rgba(236,239,241,.86)";
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(tbx - pad, by - pad / 2, tw + 2 * pad, lh + pad, 12) : ctx.rect(tbx - pad, by - pad / 2, tw + 2 * pad, lh + pad); ctx.fill();
+      ctx.fillStyle = "#111";
+      ctx.fillText(M.title, tbx, by + (lh - fs) / 2, maxW);
+
+      const n = Math.min(nData, Math.floor(gt / ARROW_STEP));
+      if (n === nData) ctx.drawImage(gDone, gx, gy + BANNER_H * gw / 1000);
       else ctx.drawImage(gcs[n], gx, gy);
-      if (ec && gt >= cardAt) ctx.drawImage(ec.cv, ex, ey);                    // グラフの下に説明を3秒
+      if (ec && gt >= cardAt) ctx.drawImage(ec.cv, ex, ey);
     }
   };
 
@@ -1365,12 +1331,11 @@ async function burn(dst, faceTracks) {
   const stopped = new Promise(r => rec.onstop = r);
   let wl; try { navigator.wakeLock.request("screen").then(l => wl = l).catch(() => {}); } catch (e) {}
 
-  // 最初の動画の最初のコマを静止画として控える（音なしで少し再生して、コマが出たら止める）
   await loadClip(v, clips[0]);
   v.muted = true;
   try { await v.play(); } catch (e) {}
   for (let i = 0; i < 70 && !(v.currentTime > 0.05 && v.readyState >= 2); i++) await sleep(30);
-  composeFrame();                                        // 冒頭の静止画の顔も、先読みの結果でぼかす
+  composeFrame();
   still.getContext("2d").drawImage(vf, 0, 0);
   v.pause(); await seekTo(v, 0);
 
@@ -1386,18 +1351,17 @@ async function burn(dst, faceTracks) {
   };
   rec.start(1000); t0 = performance.now(); loop();
 
-  await sleep(INTRO_SEC * 1000);                         // 冒頭の静止画（3秒）
+  await sleep(INTRO_SEC * 1000);
   for (let i = 0; i < clips.length; i++) {
     if (i > 0) { S.mode = "snap"; await loadClip(v, clips[i]); }
     let ended = false; v.onended = () => ended = true;
     v.muted = false;
-    // iPhoneで音あり再生が止められた場合は、音なしで再生し直す（映像とグラフは焼き付けられる）
     try { await v.play(); } catch (e) { v.muted = true; await v.play(); }
-    if (i > 0) for (let n = 0; n < 70 && !(v.readyState >= 2 && v.currentTime > 0.03); n++) await sleep(30);   // 次の動画の最初のコマが出るまで少し待つ
-    if (stab) stab.reset();                              // 動画が変わったので、補正はここから数え直す
+    if (i > 0) for (let n = 0; n < 70 && !(v.readyState >= 2 && v.currentTime > 0.03); n++) await sleep(30);
+    if (stab) stab.reset();
     ci = i; lastKey = -1;
-    composeFrame(); lastKey = v.currentTime;             // 最初のコマから顔をぼかす
-    S.idx = i;                                           // 時刻の太字は、スライドインの開始と同時に切り替える
+    composeFrame(); lastKey = v.currentTime;
+    S.idx = i;
     S.trans = i > 0 ? performance.now() : 0;
     S.mode = "video";
     let lastT = -1, lastMove = performance.now();
@@ -1405,17 +1369,17 @@ async function burn(dst, faceTracks) {
       (function chk() {
         if (ended || v.ended) return res();
         if (v.currentTime !== lastT) { lastT = v.currentTime; lastMove = performance.now(); }
-        else if (performance.now() - lastMove > 10000) return res();   // 10秒止まったら次へ
+        else if (performance.now() - lastMove > 10000) return res();
         setTimeout(chk, 50);
       })();
     });
-    snap.getContext("2d").drawImage(vf, 0, 0);           // この動画の最後のコマを控える（次の動画の読み込み中や、最後の説明の背景に使う）
+    snap.getContext("2d").drawImage(vf, 0, 0);
     S.mode = "snap";
   }
   v.onended = null; v.pause();
-  if (nData) { gStart = (performance.now() - t0) / 1000; await sleep(graphTotal * 1000); }   // 最後の動画が終わったあと、グラフを6秒出す（動画は止まったまま）
+  if (nData) { gStart = (performance.now() - t0) / 1000; await sleep(graphTotal * 1000); }
   alive = false;
-  render(nData ? gStart + graphTotal : tClips);          // 最後のコマ: 矢印がすべて出て、グラフの下の説明も出た状態
+  render(nData ? gStart + graphTotal : tClips);
   await sleep(200);
   rec.stop(); await stopped;
   try { if (wl) wl.release(); } catch (e) {}
@@ -1446,32 +1410,52 @@ function diagText() {
 function showResult() {
   $("diag").textContent = diagText();
   const url = URL.createObjectURL(blob);
-  $("out").src = url; $("out").play().catch(() => {});             // 焼き付け後の動画を再生
-  if (!(tagsEdited && tagsFor === M.sp)) { $("h").value = hashtags(M.sp); tagsEdited = false; tagsFor = M.sp; }   // 同じ場所で直してあれば、直した内容を残す
+  $("out").src = url; $("out").play().catch(() => {});
+  if (!(tagsEdited && tagsFor === M.sp)) { $("h").value = hashtags(M.sp); tagsEdited = false; tagsFor = M.sp; }
   $("save").href = url; $("save").download = `wind_${M.date.slice(0, 10).replace(/\//g, "")}.${ext()}`;
   $("result").hidden = false; $("result").scrollIntoView();
   saveSessSoon();
 }
 
-// ハッシュタグ: 場所は「（三浦半島）」などの地域名を除いた名前にする
 const spotShort = sp => sp.replace(/[（(][^）)]*[）)]/g, "").replace(/\s/g, "");
-const hashtags = sp => `#WingFoil #WindSurfin #KiteSurfin #WIndFoil #Shorts${spotShort(sp) ? " #" + spotShort(sp) : ""} #風情報`;
+const tagClean = s => String(s || "")
+  .normalize("NFKC")
+  .replace(/[（(][^）)]*[）)]/g, "")
+  .replace(/[^\p{L}\p{N}_]+/gu, "")
+  .trim();
+function spotTags(sp) {
+  const meta = SPOT_META.get(sp) || {};
+  const rawList = [sp, meta.en, meta.local];
+  const out = [];
+  const seen = new Set();
+  for (const r of rawList) {
+    const t = tagClean(r);
+    if (!t) continue;
+    const key = t.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push("#" + t);
+  }
+  return out.join(" ");
+}
+const hashtags = sp => {
+  const st = spotTags(sp);
+  return `#WingFoil #WindSurfin #KiteSurfin #WIndFoil #Shorts${st ? " " + st : ""} #wing-log-goma`;
+};
 const copyTo = async (text, ok) => {
   try { await navigator.clipboard.writeText(text); $("msg").textContent = ok; }
   catch (e) { $("msg").textContent = "自動コピーできませんでした。欄を長押ししてコピーしてください。"; }
 };
 $("copyH").onclick = () => copyTo($("h").value.trim(), "ハッシュタグをコピーしました。");
 
-// ① YouTubeアプリへ共有（審査不要・公開も可能）
 $("share").onclick = async () => {
   const f = new File([blob], `wind.${ext()}`, { type: blob.type.split(";")[0] });
   if (!navigator.canShare || !navigator.canShare({ files: [f] })) return alert("この端末では共有できません。「動画を端末に保存」からYouTubeアプリで追加してください。");
-  try { navigator.clipboard.writeText($("h").value.trim()).catch(() => {}); } catch (e) {}   // awaitしない（iPhoneは共有の直前に待つと失敗する）
+  try { navigator.clipboard.writeText($("h").value.trim()).catch(() => {}); } catch (e) {}
   $("msg").textContent = "ハッシュタグをコピー済みです。YouTubeの画面で貼り付けてください。";
   try { await navigator.share({ files: [f], title: M.title, text: $("h").value.trim() }); } catch (e) {}
 };
 
-// ② APIで直接アップロード（Google未審査のプロジェクトだと「非公開固定」になります）。CLIENT_ID を入れたときだけ使える
 let token;
 $("api").onclick = () => {
   if (token) return upload();
@@ -1507,7 +1491,6 @@ async function upload() {
   xhr.send(blob);
 }
 
-// ---- 起動時の準備: 手ブレ補正・顔ぼかしの設定を戻し、spots.json と5分以内の入力内容を復元する ----
 ["stab", "blurface"].forEach(id => {
   const v = lsGet("wl_" + id); if (v !== null) $(id).checked = v === "1";
   $(id).addEventListener("change", () => { lsSet("wl_" + id, $(id).checked ? "1" : "0"); if (id === "blurface") prepFace(); });
@@ -1515,7 +1498,6 @@ async function upload() {
 
 (async () => {
   const restored = restoreSess();
-  keepComment = !!restored;
   try {
     const parsed = await fetchPublicSpots();
     SPOTS = parsed.all;
@@ -1541,7 +1523,6 @@ async function upload() {
   }
 
   renderSpots();
-  refreshHeader(!keepComment);
   if (restored) $("restored").classList.remove("hide");
   sessReady = true;
 })();
