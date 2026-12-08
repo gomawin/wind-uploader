@@ -33779,6 +33779,105 @@
    "tz": "Asia/Ho_Chi_Minh",
    "lat": 20.91,
    "lon": 107.184
+  },
+  {
+    "id": "hookipa_maui",
+    "name": "Ho'okipa Beach Park",
+    "display": "Ho'okipa Beach Park（ハワイ・マウイ島・ウィンド/ウィング）",
+    "country": "US",
+    "tz": "Pacific/Honolulu",
+    "lat": 20.935,
+    "lon": -156.356
+  },
+  {
+    "id": "kanaha_beach_maui",
+    "name": "Kanaha Beach Park",
+    "display": "Kanaha Beach Park（ハワイ・マウイ島・カフルイ）",
+    "country": "US",
+    "tz": "Pacific/Honolulu",
+    "lat": 20.899,
+    "lon": -156.44
+  },
+  {
+    "id": "spreckelsville_maui",
+    "name": "Spreckelsville",
+    "display": "Spreckelsville（ハワイ・マウイ島・北岸）",
+    "country": "US",
+    "tz": "Pacific/Honolulu",
+    "lat": 20.903,
+    "lon": -156.462
+  },
+  {
+    "id": "kalama_park_kihei",
+    "name": "Kalama Beach Park",
+    "display": "Kalama Beach Park（ハワイ・マウイ島・キヘイ）",
+    "country": "US",
+    "tz": "Pacific/Honolulu",
+    "lat": 20.73,
+    "lon": -156.453
+  },
+  {
+    "id": "mala_wharf_lahaina",
+    "name": "Mala Wharf",
+    "display": "Mala Wharf（ハワイ・マウイ島・ラハイナ）",
+    "country": "US",
+    "tz": "Pacific/Honolulu",
+    "lat": 20.885,
+    "lon": -156.687
+  },
+  {
+    "id": "kailua_beach_oahu",
+    "name": "Kailua Beach Park",
+    "display": "Kailua Beach Park（ハワイ・オアフ島・カイルア）",
+    "country": "US",
+    "tz": "Pacific/Honolulu",
+    "lat": 21.397,
+    "lon": -157.727
+  },
+  {
+    "id": "waikiki_beach_oahu",
+    "name": "Waikiki Beach",
+    "display": "Waikiki Beach（ハワイ・オアフ島・ワイキキ）",
+    "country": "US",
+    "tz": "Pacific/Honolulu",
+    "lat": 21.276,
+    "lon": -157.827
+  },
+  {
+    "id": "ala_moana_oahu",
+    "name": "Ala Moana Beach Park",
+    "display": "Ala Moana Beach Park（ハワイ・オアフ島・ホノルル）",
+    "country": "US",
+    "tz": "Pacific/Honolulu",
+    "lat": 21.29,
+    "lon": -157.845
+  },
+  {
+    "id": "kailua_kona_hi",
+    "name": "Kailua-Kona",
+    "display": "Kailua-Kona（ハワイ・ハワイ島・コナ）",
+    "country": "US",
+    "tz": "Pacific/Honolulu",
+    "lat": 19.647,
+    "lon": -155.993
+  },
+  {
+    "id": "anaehoomalu_bay_hi",
+    "name": "Anaeho'omalu Bay",
+    "display": "Anaeho'omalu Bay（ハワイ・ハワイ島・ワイコロア）",
+    "country": "US",
+    "tz": "Pacific/Honolulu",
+    "lat": 19.914,
+    "lon": -155.892
+  },
+  {
+    "id": "poipu_beach_kauai",
+    "name": "Poipu Beach Park",
+    "display": "Poipu Beach Park（ハワイ・カウアイ島・ポイプ）",
+    "country": "US",
+    "tz": "Pacific/Honolulu",
+    "lat": 21.873,
+    "lon": -159.458
   }
  ]
 }
