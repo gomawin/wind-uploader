@@ -19,7 +19,7 @@ label.chip{display:inline-block;margin:0 6px 6px 0}
 label.chip input{display:none}
 label.chip span{display:inline-block;padding:8px 14px;border:1px solid var(--bd);border-radius:20px}
 label.chip input:checked+span{background:var(--ac);color:#fff;border-color:var(--ac)}
-input[type=text],input[type=date],textarea,select{width:100%;padding:10px;font:inherit;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg)}
+input[type=text],input[type=search],input[type=date],textarea,select{width:100%;padding:10px;font:inherit;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg)}
 button,.btn{-webkit-appearance:none;appearance:none;display:block;width:100%;padding:14px;margin-top:8px;font:inherit;font-weight:600;border:0;border-radius:10px;background:var(--ac);color:#fff;text-align:center;text-decoration:none}
 button.sub{background:transparent;color:var(--ac);border:1px solid var(--ac)}
 button:disabled{opacity:.5}
@@ -47,10 +47,15 @@ canvas,video{width:100%;border-radius:8px;background:#000;display:block}
 .sph:first-child{margin-top:0}
 .spl{display:grid;gap:8px}
 .spg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-button.sp{margin:0;padding:12px 10px;min-height:52px;text-align:left;font-weight:500;font-size:15px;line-height:1.3;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:12px}
+button.sp{margin:0;padding:10px;min-height:52px;text-align:left;font-weight:500;font-size:15px;line-height:1.3;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:12px;display:flex;flex-direction:column;justify-content:center}
+button.sp .spsub{display:block;font-size:11px;font-weight:400;color:var(--mut);margin-top:2px}
 button.sp.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
-button.sp.on::before{content:"✓ "}
+button.sp.on .spsub{color:rgba(255,255,255,.85)}
+button.sp.on .spmain::before{content:"✓ "}
 button.spstick{position:sticky;bottom:10px;background:var(--card);box-shadow:0 2px 12px rgba(0,0,0,.3)}
+.spsearch{display:flex;gap:6px;align-items:center;margin:8px 0}
+.spsearch input{flex:1}
+.spsearch button{width:auto;margin:0;padding:10px 12px;font-size:14px}
 .ask{border:2px solid var(--ac);border-radius:10px;padding:10px;margin-top:8px}
 .ask p{margin:0 0 4px;font-weight:600}
 label.opt{display:block;margin:8px 0 0;font-size:.95rem}
@@ -77,19 +82,24 @@ label.opt input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
 <div class="card">
   <h2>② 場所・日付・コメント</h2>
   <div id="spotUI">
-    <div id="spotLastBox" class="hide"><div class="sph">▼前回選択</div><div id="spotLast" class="spl"></div></div>
-    <div class="sph">▼主要スポット</div>
-    <div id="spotMain" class="spl"></div>
-    <button type="button" id="spotMore" class="sub">すべて表示</button>
-    <div id="spotAll" class="hide">
-      <div class="sph">▼ほかのスポット</div>
-      <div id="spotAllList" class="spg"></div>
-      <button type="button" id="spotOtherBtn" class="sp" style="margin-top:8px">その他...</button>
-      <div id="spotOtherBox" class="hide">
-        <input type="text" id="spotOther" placeholder="スポット名を入力" style="margin-top:8px">
-        <button type="button" id="spotOtherOk">決定</button>
+    <div id="spotLoadStatus" class="mut" style="margin-bottom:6px">スポット一覧を読み込み中…</div>
+    <div id="spotSearchBox" class="spsearch hide">
+      <input type="search" id="spotSearch" placeholder="スポット検索（日本語・English・現地語・国名など）" autocomplete="off" spellcheck="false">
+      <button type="button" id="spotSearchClear" class="sub hide">クリア</button>
+    </div>
+    <div id="spotSearchResBox" class="hide">
+      <div id="spotSearchHead" class="sph">▼検索結果</div>
+      <div id="spotSearchList" class="spg"></div>
+    </div>
+    <div id="spotDefaultBox">
+      <div id="spotLastBox" class="hide"><div class="sph">▼前回選択</div><div id="spotLast" class="spl"></div></div>
+      <div id="spotMainBox" class="hide"><div class="sph">▼主要スポット</div><div id="spotMain" class="spl"></div></div>
+      <button type="button" id="spotMore" class="sub hide">すべて表示</button>
+      <div id="spotAll" class="hide">
+        <div id="spotAllHead" class="sph">▼スポット一覧</div>
+        <div id="spotAllList" class="spg"></div>
+        <button type="button" id="spotLess" class="sub spstick">閉じる</button>
       </div>
-      <button type="button" id="spotLess" class="sub spstick">閉じる</button>
     </div>
     <div id="spotCur" class="mut" style="margin-top:8px"></div>
   </div>
@@ -152,12 +162,18 @@ label.opt input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
 // ★ 直接アップロード(API)を使う場合のみ、Google CloudのOAuthクライアントID(ウェブ)を貼る
 const CLIENT_ID = "";
 
+// 公開スポット一覧（gomawin/wind-uploader/main/spots.json を読み取り専用で取得・トークン不要）
+const SPOTS_URLS = [
+  "./spots.json",
+  "https://raw.githubusercontent.com/gomawin/wind-uploader/main/spots.json"
+];
+
 const WD = "日月火水木金土";
 const FONT = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP",Meiryo,sans-serif';
 const $ = id => document.getElementById(id);
 let blob, M, clips = [];
 let clipCmts = [];   // 動画ごとのコメント（撮影順）
-let faceScan = null, diag = {};   // 顔の先読みの集計 / 手ブレ補正・顔のぼかしが実際に働いた量（書き出し後に画面へ出す）   // clips: 選んだ動画（撮影時刻の古い順）
+let faceScan = null, diag = {};   // 顔の先読みの集計 / 手ブレ補正・顔のぼかしが実際に働いた量（書き出し後に画面へ出す）
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;   // どの端末でも同じ形式になるよう自前で作る
 
 if (CLIENT_ID) {   // 直接アップロード(API)を使うときだけ、Googleの部品を読み込む
@@ -166,50 +182,202 @@ if (CLIENT_ID) {   // 直接アップロード(API)を使うときだけ、Googl
 }
 
 let lastHeader = "";
-// ---- スポット選択（前回選択 → 主要スポット → すべて表示）----
-const SPOTS = [
-  "津久井浜海岸（三浦半島）", "三浦海岸（三浦半島）", "逗子海岸（湘南）", "材木座海岸（鎌倉）", "由比ヶ浜（鎌倉）", "鵠沼海岸（湘南）",
-  "本栖湖（富士五湖）", "村櫛海岸（浜名湖）", "新居海岸（浜名湖）", "舘山寺（浜名湖）", "ロングビーチ（御前崎）", "白羽海岸（御前崎）",
-  "片貝海岸（九十九里）", "一宮海岸（九十九里）", "飯岡海岸（九十九里）", "平砂浦海岸（館山）", "大洗サンビーチ（大洗）", "波崎海岸（鹿島灘）",
-  "牧浜（琵琶湖）", "新海浜（琵琶湖）", "塩津浜（琵琶湖）", "福間海岸（福岡）", "津屋崎海岸（福岡）", "虹ノ松原（唐津）", "芥屋海岸（糸島）",
-  "青島海岸（宮崎）", "与那覇前浜（宮古島）", "砂山ビーチ（宮古島）", "米原ビーチ（石垣島）", "底地ビーチ（石垣島）",
-  "アラハビーチ（沖縄本島）", "残波ビーチ（沖縄本島）", "ニライビーチ（沖縄本島）", "土盛海岸（奄美大島）", "倉崎海岸（奄美大島）",
-  "羽伏浦海岸（新島）", "前浜海岸（新島）", "前浜海岸（神津島）", "底土海水浴場（八丈島）",
-  "カナハ（マウイ）", "ホオキパ（マウイ）", "スプレックスビル（マウイ）", "キヘイ（マウイ）"
-];
-const MAIN_SPOTS = ["津久井浜海岸（三浦半島）", "本栖湖（富士五湖）"];
+// ---- スポット選択（spots.json のみ選択可能。多言語・表記ゆれ検索対応）----
+let SPOTS = [];
+let MAIN_SPOTS = [];
+let SPOT_META = new Map();                          // name -> { sub: 補助表示(英語/現地名など), norm: 検索用正規化文字列 }
+const MAX_RENDER_ITEMS = 80;                        // 300件以上でも描画が重くならないよう1回の表示上限を設ける
 const LS_SPOT = "wl_spot_last";
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 保存できない環境では何もしない */ } };
-let curSpot = "";                                   // いま選んでいるスポット名
-const lastAtLoad = lsGet(LS_SPOT) || "";            // 起動時点の「前回選択」（この画面を開いている間は変えない）
-const spotName = () => curSpot;
+let curSpot = "";                                   // いま選んでいるスポット名（必ず SPOTS 内のもののみ）
+let lastAtLoad = "";                                // 起動時点の「前回選択」（SPOTS 内に存在するもののみ）
+const isAllowedSpot = name => typeof name === "string" && name.length > 0 && SPOTS.includes(name);
+const spotName = () => isAllowedSpot(curSpot) ? curSpot : "";
+
+// 日本語（カタカナ→ひらがな、全角→半角）と各国語（アクセント記号除去、小文字化）を統一して検索しやすくする
+function normalizeSearchText(str) {
+  return String(str || "")
+    .normalize("NFKC")
+    .replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60))
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "d")
+    .toLowerCase()
+    .trim();
+}
+
+function collectStrings(val, out) {
+  if (!val) return;
+  if (typeof val === "string" || typeof val === "number") {
+    const s = String(val).trim();
+    if (s) out.push(s);
+  } else if (Array.isArray(val)) {
+    for (const v of val) collectStrings(v, out);
+  } else if (typeof val === "object") {
+    for (const [k, v] of Object.entries(val)) {
+      if (k === "main" || k === "isMain" || k === "featured" || k === "lat" || k === "lon" || k === "lng") continue;
+      collectStrings(v, out);
+    }
+  }
+}
+
+function parseSportsJson(raw) {
+  let data = raw;
+  if (typeof raw === "string") data = JSON.parse(raw);
+  const items = Array.isArray(data)
+    ? data
+    : Array.isArray(data && data.spots)
+      ? data.spots
+      : Array.isArray(data && data.data)
+        ? data.data
+        : [];
+  const all = [];
+  const main = [];
+  const metaMap = new Map();
+  const seen = new Set();
+
+  for (const item of items) {
+    let name = "";
+    let isMain = false;
+    let subLabel = "";
+    const searchTokens = [];
+
+    if (typeof item === "string") {
+      name = item.trim();
+      searchTokens.push(name);
+    } else if (item && typeof item === "object") {
+      name = String(item.name ?? item.spot ?? item.label ?? item.title ?? item.ja ?? "").trim();
+      isMain = Boolean(item.main ?? item.isMain ?? item.featured ?? false);
+      const alt = item.name_en ?? item.en ?? item.english ?? item.local ?? item.name_local ?? item.region ?? item.country ?? "";
+      if (alt && String(alt).trim() !== name) subLabel = String(alt).trim();
+      collectStrings(item, searchTokens);
+    }
+    if (!name || seen.has(name)) continue;
+    seen.add(name);
+    all.push(name);
+    if (isMain) main.push(name);
+    metaMap.set(name, {
+      sub: subLabel,
+      norm: normalizeSearchText(searchTokens.join(" "))
+    });
+  }
+  return { all, main, metaMap };
+}
+
+async function fetchPublicSpots() {
+  let lastErr = "読み込みエラー";
+  for (const url of SPOTS_URLS) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) {
+        lastErr = `HTTP ${res.status}`;
+        continue;
+      }
+      return parseSportsJson(await res.text());
+    } catch (e) {
+      lastErr = e && e.message ? e.message : "通信エラー";
+    }
+  }
+  throw new Error(lastErr);
+}
+
 function spotBtn(name) {
   const b = document.createElement("button");
-  b.type = "button"; b.className = "sp" + (name === curSpot ? " on" : ""); b.textContent = name;
+  b.type = "button";
+  b.className = "sp" + (name === curSpot ? " on" : "");
+  const mainSpan = document.createElement("span");
+  mainSpan.className = "spmain";
+  mainSpan.textContent = name;
+  b.appendChild(mainSpan);
+  const meta = SPOT_META.get(name);
+  if (meta && meta.sub) {
+    const subSpan = document.createElement("span");
+    subSpan.className = "spsub";
+    subSpan.textContent = meta.sub;
+    b.appendChild(subSpan);
+  }
   b.onclick = () => chooseSpot(name);
   return b;
 }
+
 function renderSpots() {
-  $("spotLastBox").classList.toggle("hide", !lastAtLoad);
-  if (lastAtLoad) $("spotLast").replaceChildren(spotBtn(lastAtLoad));
-  $("spotMain").replaceChildren(...MAIN_SPOTS.map(spotBtn));
-  $("spotAllList").replaceChildren(...SPOTS.filter(s => !MAIN_SPOTS.includes(s)).map(spotBtn));
-  $("spotCur").textContent = curSpot ? `選択中: ${curSpot}` : "場所を選んでください";
+  const qRaw = ($("spotSearch").value || "").trim();
+  const qNorm = normalizeSearchText(qRaw);
+  const terms = qNorm ? qNorm.split(/\s+/).filter(Boolean) : [];
+  $("spotSearchClear").classList.toggle("hide", qRaw.length === 0);
+
+  if (terms.length > 0) {
+    $("spotDefaultBox").classList.add("hide");
+    $("spotSearchResBox").classList.remove("hide");
+
+    const matched = SPOTS.filter(name => {
+      const meta = SPOT_META.get(name);
+      const hay = meta ? meta.norm : normalizeSearchText(name);
+      return terms.every(t => hay.includes(t));
+    });
+    const shown = matched.slice(0, MAX_RENDER_ITEMS);
+    $("spotSearchHead").textContent = matched.length > MAX_RENDER_ITEMS
+      ? `▼検索結果（${matched.length}件中 上位${MAX_RENDER_ITEMS}件を表示）`
+      : `▼検索結果（${matched.length}件）`;
+
+    if (shown.length > 0) {
+      $("spotSearchList").replaceChildren(...shown.map(spotBtn));
+    } else {
+      const empty = document.createElement("div");
+      empty.className = "mut";
+      empty.style.gridColumn = "1 / -1";
+      empty.textContent = "一致するスポットがありません。別の表記（英語・ひらがな・国名など）でも試してください。";
+      $("spotSearchList").replaceChildren(empty);
+    }
+  } else {
+    $("spotSearchResBox").classList.add("hide");
+    $("spotDefaultBox").classList.remove("hide");
+
+    const validLast = isAllowedSpot(lastAtLoad) ? lastAtLoad : "";
+    $("spotLastBox").classList.toggle("hide", !validLast);
+    if (validLast) $("spotLast").replaceChildren(spotBtn(validLast));
+
+    $("spotMainBox").classList.toggle("hide", MAIN_SPOTS.length === 0);
+    if (MAIN_SPOTS.length > 0) $("spotMain").replaceChildren(...MAIN_SPOTS.map(spotBtn));
+
+    const listSpots = MAIN_SPOTS.length > 0 ? SPOTS.filter(s => !MAIN_SPOTS.includes(s)) : SPOTS;
+    $("spotMore").classList.toggle("hide", listSpots.length === 0);
+    $("spotMore").textContent = `すべて表示（全${SPOTS.length}件）`;
+
+    if (listSpots.length > 0) {
+      const shownList = listSpots.slice(0, MAX_RENDER_ITEMS);
+      $("spotAllHead").textContent = listSpots.length > MAX_RENDER_ITEMS
+        ? `▼スポット一覧（${listSpots.length}件中 ${MAX_RENDER_ITEMS}件を表示・残りは上の検索で絞り込めます）`
+        : `▼スポット一覧（${listSpots.length}件）`;
+      $("spotAllList").replaceChildren(...shownList.map(spotBtn));
+    } else {
+      $("spotAll").classList.add("hide");
+      $("spotAllList").replaceChildren();
+    }
+  }
+
+  if (!SPOTS.length) {
+    $("spotCur").textContent = "選択できるスポットがありません（spots.json を確認してください）";
+  } else if (curSpot) {
+    $("spotCur").textContent = `選択中: ${curSpot}`;
+  } else {
+    $("spotCur").textContent = "場所を選んでください";
+  }
 }
+
 function chooseSpot(name) {
-  curSpot = name; lsSet(LS_SPOT, name);             // 選んだら、すぐ覚える（次回の「前回選択」になる）
-  $("spotOtherBox").classList.add("hide");
+  if (!isAllowedSpot(name)) return;                 // spots.json にないスポットは選択不可
+  curSpot = name;
+  lsSet(LS_SPOT, name);
   renderSpots(); refreshHeader(); saveSessSoon();
 }
+
+$("spotSearch").addEventListener("input", renderSpots);
+$("spotSearchClear").onclick = () => { $("spotSearch").value = ""; renderSpots(); $("spotSearch").focus(); };
 $("spotMore").onclick = () => { $("spotAll").classList.remove("hide"); $("spotMore").classList.add("hide"); };
 $("spotLess").onclick = () => { $("spotAll").classList.add("hide"); $("spotMore").classList.remove("hide"); $("spotUI").scrollIntoView({ block: "start" }); };
-$("spotOtherBtn").onclick = () => { $("spotOtherBox").classList.remove("hide"); $("spotOther").focus(); };
-$("spotOtherOk").onclick = () => {
-  const v = $("spotOther").value.trim();
-  if (!v) { $("spotCur").textContent = "スポット名を入力してください"; return; }
-  chooseSpot(v);
-};
 
 const dateStr = () => {
   const [y, m, d] = $("date").value.split("-").map(Number);
@@ -218,7 +386,7 @@ const dateStr = () => {
 // 【場所】日付(曜) を既定で入れる。ユーザーが消していたら、場所や日付を変えても入れ直さない
 function refreshHeader(reset) {
   if (!$("date").value) return;
-  const h = `【${spotName() || "　"}】${dateStr()}`;
+  const h = `【${spotName() || " "}】${dateStr()}`;
   const c = $("comment");
   if (reset) c.value = h + " ";
   else if (lastHeader && c.value.startsWith(lastHeader)) c.value = h + c.value.slice(lastHeader.length);
@@ -294,7 +462,7 @@ $("file").onchange = async e => {
   if (!clips.length) { $("fname").textContent = "動画を読み込めませんでした。" + bad.join(", "); return; }
   const first = clips[0].t;
   const sum = clips.reduce((a, c) => a + c.dur, 0);
-  let txt = clips.map((c, i) => `${i + 1}. ${c.t.getMonth() + 1}/${c.t.getDate()} ${hmText(c.t)}　${c.file.name}（${Math.round(c.dur)}秒・${c.src}）`).join("\n");
+  let txt = clips.map((c, i) => `${i + 1}. ${c.t.getMonth() + 1}/${c.t.getDate()} ${hmText(c.t)} ${c.file.name}（${Math.round(c.dur)}秒・${c.src}）`).join("\n");
   txt += `\n合計 約${Math.round(sum)}秒（冒頭の静止画3秒と、最後のグラフ6秒を加えた長さで書き出します）`;
   if (clips.some(c => c.src === "ファイルの日時" || c.src === "日時を取得できず")) txt += "\n※撮影時刻を取得できなかった動画があります。並び順と時刻を確認してください。";
   if (new Set(clips.map(c => ymd(c.t))).size > 1) txt += "\n※日付が違う動画が混ざっています。日付は一番古い動画のものを使います。";
@@ -426,7 +594,7 @@ const logClean = (s, max) => String(s == null ? "" : s).replace(/[\u0000-\u001f\
 function buildLog(o) {   // o = { date:"YYYY-MM-DD", time:"HHMM", spot, wind:{9:"5",…}, dir:{9:"NE",…}, wt, url, note }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date || "")) throw new Error("日付を入れてください。");
   const spot = logClean(o.spot, 40);
-  if (!spot) throw new Error("場所を入れてください。");
+  if (!spot || !isAllowedSpot(spot)) throw new Error("spots.json から場所を選んでください。");
   if (!HRS.some(h => o.wind[h])) throw new Error("風を1つ以上選んでください。");
   const f = [LOG_VER, "date=" + o.date, "spot=" + spot];
   if (/^\d{4}$/.test(o.time || "")) f.push("time=" + o.time);
@@ -506,7 +674,7 @@ async function doSaveLog(r) {
   try {
     const dir = await getLogDir();
     const n = await writeLog(dir, r.name, r.text);
-    logMsg(`✅ 正常に保存されました（${n} → ${dir.name} フォルダ）` + (dir.name !== "logs" ? "　※選んだフォルダ名が「logs」ではありません" : ""));
+    logMsg(`✅ 正常に保存されました（${n} → ${dir.name} フォルダ）` + (dir.name !== "logs" ? " ※選んだフォルダ名が「logs」ではありません" : ""));
   } catch (e) {
     if (e.name === "AbortError") { logMsg("フォルダの選択をキャンセルしました。もう一度押して、保存先のフォルダを選んでください。"); return; }
     try { await idbSet("logdir", null); } catch (e2) {}     // 覚えていたフォルダが使えないとき: 次回は最初から選び直す
@@ -552,7 +720,7 @@ const hasInput = () => clipCmts.some(c => c.trim() !== "") || HRS.some(h => wind
 function saveSess() {
   if (!sessReady || noSave) return;
   if (!hasInput()) { lsSet(SESS_KEY, ""); return; }           // 何も入れていないときは、覚えておく必要がない
-  lsSet(SESS_KEY, JSON.stringify({ t: Date.now(), spot: curSpot, date: $("date").value, comment: $("comment").value, header: lastHeader,
+  lsSet(SESS_KEY, JSON.stringify({ t: Date.now(), spot: spotName(), date: $("date").value, comment: $("comment").value, header: lastHeader,
     wind, dir, url: $("lurl").value, tags: tagsEdited ? $("h").value : "", tagsFor, shotHM, perclip: $("perclip").checked, clipCmts }));
 }
 const saveSessSoon = () => { clearTimeout(sessTimer); sessTimer = setTimeout(saveSess, 300); };
@@ -561,10 +729,9 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 addEventListener("pagehide", () => { if (document.visibilityState === "visible") saveSess(); });
 const setRadio = (name, val) => { const el = document.querySelector(`input[name="${name}"][value="${val}"]`); if (el) el.checked = true; };
 function restoreSess() {
-  const raw = lsGet(SESS_KEY); if (!raw) return false;
-  let s; try { s = JSON.parse(raw); } catch (e) { return false; }
-  if (!s || !(Date.now() - s.t <= SESS_MS)) return false;     // 5分を過ぎていたら、最初から
-  if (typeof s.spot === "string" && s.spot) curSpot = s.spot;
+  const raw = lsGet(SESS_KEY); if (!raw) return null;
+  let s; try { s = JSON.parse(raw); } catch (e) { return null; }
+  if (!s || !(Date.now() - s.t <= SESS_MS)) return null;     // 5分を過ぎていたら、最初から
   if (/^\d{4}-\d{2}-\d{2}$/.test(s.date || "")) $("date").value = s.date;
   if (typeof s.comment === "string") { $("comment").value = s.comment; lastHeader = typeof s.header === "string" ? s.header : ""; }
   Object.entries(s.wind || {}).forEach(([h, k]) => { if (HRS.includes(+h) && k in LV) wind[h] = k; });
@@ -576,7 +743,7 @@ function restoreSess() {
   shotHM = /^\d{4}$/.test(s.shotHM || "") ? s.shotHM : "";
   if (Array.isArray(s.clipCmts)) clipCmts = s.clipCmts.map(String);
   $("perclip").checked = !!s.perclip; renderClipCmts();
-  return true;
+  return s;
 }
 ["comment", "date", "lurl"].forEach(id => $(id).addEventListener("input", saveSessSoon));
 $("h").addEventListener("input", () => { tagsEdited = true; tagsFor = M ? M.sp : curSpot; saveSessSoon(); });
@@ -617,7 +784,7 @@ function graphCanvas(gw, lim, banner) {   // banner=false: 「% Played」の帯�
   g.strokeStyle = "rgba(0,0,0,.2)"; g.lineWidth = 2; g.setLineDash([8, 8]);
   [4, 6, 8, 11, 14, 18].forEach(v => { g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(R, Y(v)); g.stroke(); });
   g.setLineDash([]); g.strokeStyle = "#555"; g.lineWidth = 3;
-  g.beginPath(); g.moveTo(L, T - 10); g.lineTo(L, B); g.lineTo(R, B); g.stroke();
+  g.beginPath(); g.moveTo(L, T - 10); g.moveTo(L, B); g.lineTo(R, B); g.stroke();
   g.fillStyle = "#333"; g.font = font(24); g.textBaseline = "alphabetic";
   g.textAlign = "right"; [0, 4, 6, 8, 11, 14, 18].forEach(v => g.fillText(v, L - 10, Y(v) + 8));
   g.textAlign = "left"; g.fillText("風速 m/s", L, 30);
@@ -670,7 +837,7 @@ function prepAudio(v) {
 $("ok").onclick = async () => {
   if (!clips.length) return alert("動画を選んでください");
   M = getMeta();
-  if (!M.sp) return alert("場所を選んでください");
+  if (!M.sp || !isAllowedSpot(M.sp)) return alert("spots.json から場所を選んでください");
   const dst = prepAudio($("src"));                   // iPhoneは、ボタンを押した直後でないと音声を準備できない
   $("ok").disabled = true; $("result").hidden = true; $("work").hidden = false;
   let fd = null;
@@ -1340,19 +1507,44 @@ async function upload() {
   xhr.send(blob);
 }
 
-// ---- 起動時の準備: 手ブレ補正・顔ぼかしの設定を戻し、前回のスポットと、5分以内の入力内容を復元する ----
+// ---- 起動時の準備: 手ブレ補正・顔ぼかしの設定を戻し、spots.json と5分以内の入力内容を復元する ----
 ["stab", "blurface"].forEach(id => {
   const v = lsGet("wl_" + id); if (v !== null) $(id).checked = v === "1";
   $(id).addEventListener("change", () => { lsSet("wl_" + id, $(id).checked ? "1" : "0"); if (id === "blurface") prepFace(); });
 });
-{
+
+(async () => {
   const restored = restoreSess();
-  if (!restored) curSpot = lastAtLoad;                // 復元しないときは、前回選んだスポットを最初から選んだ状態にする
-  keepComment = restored;                             // 復元した直後に動画を選び直しても、コメントは消さない
+  keepComment = !!restored;
+  try {
+    const parsed = await fetchPublicSpots();
+    SPOTS = parsed.all;
+    MAIN_SPOTS = parsed.main;
+    SPOT_META = parsed.metaMap;
+    $("spotLoadStatus").textContent = `スポット一覧（${SPOTS.length}件）を読み込みました`;
+    $("spotSearchBox").classList.toggle("hide", SPOTS.length === 0);
+  } catch (e) {
+    SPOTS = [];
+    MAIN_SPOTS = [];
+    SPOT_META = new Map();
+    $("spotLoadStatus").textContent = `スポット一覧を読み込めませんでした（${e.message}）。spots.json の公開設定や配置を確認してください。`;
+    $("spotSearchBox").classList.add("hide");
+  }
+
+  const savedLast = lsGet(LS_SPOT) || "";
+  lastAtLoad = isAllowedSpot(savedLast) ? savedLast : "";
+
+  if (restored && isAllowedSpot(restored.spot)) {
+    curSpot = restored.spot;
+  } else {
+    curSpot = lastAtLoad;
+  }
+
   renderSpots();
+  refreshHeader(!keepComment);
   if (restored) $("restored").classList.remove("hide");
   sessReady = true;
-}
+})();
 </script>
 </body>
 </html>
