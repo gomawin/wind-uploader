@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>風情報アップローダー</title>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <style>
 :root{--bg:#f4f6f8;--fg:#14202b;--card:#fff;--ac:#0a7ea4;--bd:#cfd8dc;--mut:#5b6b77}
 @media(prefers-color-scheme:dark){:root{--bg:#10161c;--fg:#e8eef2;--card:#1a232b;--ac:#4cc3e8;--bd:#33424d;--mut:#9fb0bb}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;padding:12px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:max(12px,env(safe-area-inset-bottom));background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;max-width:560px;margin-inline:auto;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:contain}
-/* スマホでタップ遅延・ダブルタップズームの干渉を防ぎ、ボタン/タイルを確実に反応させる */
 button,.btn,label.wc,label.chip,label.opt{touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
 h1{font-size:1.2rem;margin:4px 0 12px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
@@ -60,12 +60,13 @@ button.spstick{position:sticky;bottom:10px;background:var(--card);box-shadow:0 2
 .ask p{margin:0 0 4px;font-weight:600}
 label.opt{display:block;margin:8px 0 0;font-size:.95rem}
 label.opt input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+.tsbox{margin-top:10px;min-height:65px}
 </style>
 </head>
 <body>
 <h1>🌬 風情報アップローダー</h1>
 <div id="restored" class="card hide" style="border-color:var(--ac)">
-  <p class="mut" style="margin:0">5分以内に戻ってきたので、前の入力内容（場所・日付・コメント・風・公開URL）を復元しました。動画は選び直してください（風ログの保存は、そのまま使えます）。</p>
+  <p class="mut" style="margin:0">5分以内に戻ってきたので、前の入力内容（場所・日付・コメント・風・ニックネーム・公開URL）を復元しました。動画は選び直してください（風ログの保存は、そのまま使えます）。</p>
   <button id="clearSess" class="sub">最初からやり直す</button>
 </div>
 
@@ -115,16 +116,21 @@ label.opt input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
   <div id="winds"></div>
   <div id="chart"></div>
   <div id="logbox">
-    <p class="mut" style="margin:16px 0 4px">風ログ（年間の分析用。年に数回、パソコンで集計します）</p>
+    <p class="mut" style="margin:16px 0 4px">風ログ（wl3形式・スポット別・投稿者別の一覧や、今後のGFS予報比較用）</p>
     <p class="mut" style="margin:10px 0 4px">公開URL（YouTubeやFacebookなど。公開後に貼ります。空欄でもOK）</p>
     <input type="text" id="lurl" inputmode="url" placeholder="https://youtu.be/… や https://www.facebook.com/…">
-    <button id="savelog">📝 風ログをテキスト形式にして保存</button>
+    <div id="nickBox" class="hide">
+      <p class="mut" style="margin:10px 0 4px">ニックネーム（空欄可・端末に保存されます。入力後もう一度「風ログを保存」を押してください）</p>
+      <input type="text" id="lnick" maxlength="30" placeholder="例: Goma">
+    </div>
+    <div id="turnstileWidget" class="tsbox"></div>
+    <button id="savelog">📝 風ログを保存（GitHubへ送信）</button>
     <div id="urlAsk" class="ask hide">
       <p>可能な場合は、YouTubeやFacebookなどの公開URLを指定してください。</p>
       <button id="askSave" class="sub">公開URLを指定しないで保存する</button>
       <button id="askBack">戻る</button>
     </div>
-    <p class="mut" style="margin:8px 0 0">パソコン（Chrome/Edge）: 初回だけ保存先のフォルダを選びます（Box Drive の中のフォルダを選ぶと、自動でBoxに入ります）。iPhone/Android: ファイルが保存されたら、開いて共有ボタンから Box のアプリを選んでください。</p>
+    <p class="mut" style="margin:8px 0 0">※ブラウザから直接 GitHub の風ログ（logs/wind_logs.jsonl）へ追記保存されます。</p>
     <div id="lmsg" class="mut"></div>
   </div>
 </div>
@@ -157,10 +163,10 @@ label.opt input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
 <video id="src" playsinline webkit-playsinline preload="auto" class="vhid"></video>
 
 <script>
-// ★ 直接アップロード(API)を使う場合のみ、Google CloudのOAuthクライアントID(ウェブ)を貼る
+const WORKER_URL = "https://wind-log-worker.longzhix709.workers.dev";
+const TURNSTILE_SITE_KEY = "ここにTurnstileのSite_Keyを貼り付け";
 const CLIENT_ID = "";
-
-// 公開スポット一覧（gomawin/wind-uploader/main/spots.json を読み取り専用で取得・トークン不要）
+const AUTHOR_HASH_SALT = "wl3_salt_2026_default";
 const SPOTS_URLS = [
   "./spots.json",
   "https://raw.githubusercontent.com/gomawin/wind-uploader/main/spots.json"
@@ -170,27 +176,63 @@ const WD = "日月火水木金土";
 const FONT = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP",Meiryo,sans-serif';
 const $ = id => document.getElementById(id);
 let blob, M, clips = [];
-let clipCmts = [];   // 動画ごとのコメント（撮影順）
-let faceScan = null, diag = {};   // 顔の先読みの集計 / 手ブレ補正・顔のぼかしが実際に働いた量（書き出し後に画面へ出す）
+let clipCmts = [];
+let faceScan = null, diag = {};
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+let turnstileWidgetId = null;
+let turnstileToken = "";
+function initTurnstile() {
+  if (turnstileWidgetId !== null) return;
+  if (!TURNSTILE_SITE_KEY || TURNSTILE_SITE_KEY.includes("貼り付け")) {
+    $("lmsg").textContent = "※TURNSTILE_SITE_KEY が未設定です。index.html の TURNSTILE_SITE_KEY を設定してください。";
+    return;
+  }
+  if (window.turnstile && typeof window.turnstile.render === "function") {
+    turnstileWidgetId = window.turnstile.render("#turnstileWidget", {
+      sitekey: TURNSTILE_SITE_KEY,
+      callback: token => { turnstileToken = token || ""; },
+      "expired-callback": () => { turnstileToken = ""; },
+      "error-callback": () => { turnstileToken = ""; }
+    });
+  } else {
+    setTimeout(initTurnstile, 300);
+  }
+}
+function resetTurnstile() {
+  turnstileToken = "";
+  if (window.turnstile && turnstileWidgetId !== null) {
+    try { window.turnstile.reset(turnstileWidgetId); } catch (e) {}
+  }
+}
 
 if (CLIENT_ID) {
   $("api").classList.remove("hide"); $("priv").classList.remove("hide");
   const gs = document.createElement("script"); gs.src = "https://accounts.google.com/gsi/client"; gs.async = true; document.head.appendChild(gs);
 }
 
-// ---- スポット選択（spots.json のみ選択可能。多言語・表記ゆれ検索対応）----
 let SPOTS = [];
 let MAIN_SPOTS = [];
-let SPOT_META = new Map();                          // name -> { sub, en, local, norm }
+let SPOT_META = new Map();
 const MAX_RENDER_ITEMS = 80;
 const LS_SPOT = "wl_spot_last";
+const LS_NICK = "wl_nick";
+const LS_CLIENT_UID = "wl_client_uid";
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 let curSpot = "";
 let lastAtLoad = "";
 const isAllowedSpot = name => typeof name === "string" && name.length > 0 && SPOTS.includes(name);
 const spotName = () => isAllowedSpot(curSpot) ? curSpot : "";
+const spotIdOf = name => {
+  const m = SPOT_META.get(name);
+  if (m && m.id) return m.id;
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "spot";
+};
+const spotTzOf = name => {
+  const m = SPOT_META.get(name);
+  return (m && m.tz) || "Asia/Tokyo";
+};
 
 function normalizeSearchText(str) {
   return String(str || "")
@@ -245,6 +287,8 @@ function parseSportsJson(raw) {
 
   for (const item of items) {
     let name = "";
+    let id = "";
+    let tz = "Asia/Tokyo";
     let isMain = false;
     let subLabel = "";
     let enLabel = "";
@@ -256,6 +300,8 @@ function parseSportsJson(raw) {
       searchTokens.push(name);
     } else if (item && typeof item === "object") {
       name = String(item.name ?? item.spot ?? item.label ?? item.title ?? item.ja ?? "").trim();
+      id = pickFirstString(item, ["id", "spot_id", "slug", "code"]);
+      tz = pickFirstString(item, ["tz", "timezone"]) || "Asia/Tokyo";
       isMain = Boolean(item.main ?? item.isMain ?? item.featured ?? false);
       enLabel = pickFirstString(item, ["name_en", "en", "english", "nameEn", "English"]);
       localLabel = pickFirstString(item, ["local", "name_local", "local_name", "native", "nameLocal", "現地語"]);
@@ -268,6 +314,8 @@ function parseSportsJson(raw) {
     all.push(name);
     if (isMain) main.push(name);
     metaMap.set(name, {
+      id: id || name,
+      tz,
       sub: subLabel,
       en: enLabel,
       local: localLabel,
@@ -581,103 +629,163 @@ function archiveText() {
   return `日付: ${m.date}\n場所: ${m.sp || "（未入力）"}\n\n[コメント]\n${cmtBlock || "（なし）"}${times}\n\n[風（時間別）]\n${rows.join("\n")}`;
 }
 
-const LOG_VER = "wl2";
-const LV_CODE = { w: 0, b: 1, "6": 2, "5": 3, "4": 4, "3": 5, "2": 6, "1": 7 };
-const WT_OPTS = ["lt60", "60-70", "70-80", "ge80"];
+const LOG_VER = "wl3";
 const isPublicUrl = u => { try { const x = new URL(u); return x.protocol === "https:" && x.hostname.includes(".") && !/\s/.test(u); } catch (e) { return false; } };
 const logClean = (s, max) => String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
-function buildLog(o) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date || "")) throw new Error("日付を入れてください。");
-  const spot = logClean(o.spot, 40);
-  if (!spot || !isAllowedSpot(spot)) throw new Error("spots.json から場所を選んでください。");
-  if (!HRS.some(h => o.wind[h])) throw new Error("風を1つ以上選んでください。");
-  const f = [LOG_VER, "date=" + o.date, "spot=" + spot];
-  if (/^\d{4}$/.test(o.time || "")) f.push("time=" + o.time);
-  HRS.forEach(h => {
-    if (!o.wind[h]) return;
-    if (!(o.wind[h] in LV_CODE)) throw new Error("風の値が不正です。");
-    f.push(`w${String(h).padStart(2, "0")}=${LV_CODE[o.wind[h]]}`);
-  });
-  HRS.forEach(h => { if (o.dir[h]) f.push(`d${String(h).padStart(2, "0")}=${o.dir[h]}`); });
-  if (WT_OPTS.includes(o.wt)) f.push("wt=" + o.wt);
-  const url = String(o.url || "").trim();
-  if (url) {
-    if (!isPublicUrl(url) || url.length > 200) throw new Error("公開URLの形式ではありません（https:// で始まるURLを入れてください）。空欄にするか、貼り直してください。");
-    f.push("url=" + url);
+
+function getOrCreateClientUid() {
+  let uid = lsGet(LS_CLIENT_UID) || "";
+  if (!uid) {
+    uid = (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 12)}`;
+    lsSet(LS_CLIENT_UID, uid);
   }
-  const note = logClean(o.note, 200);
-  if (note) f.push("note=" + note);
-  return f.join("\t") + "\n";
+  return uid;
+}
+
+async function computeAuthorHash() {
+  const uid = getOrCreateClientUid();
+  const msg = `${AUTHOR_HASH_SALT}:${uid}`;
+  try {
+    if (window.crypto && crypto.subtle) {
+      const buf = new TextEncoder().encode(msg);
+      const digest = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+    }
+  } catch (e) {}
+  let h = 2166136261;
+  for (let i = 0; i < msg.length; i++) { h ^= msg.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(16).padStart(8, "0");
+}
+
+function buildObsMap(wMap, dMap) {
+  const obs = {};
+  for (const h of HRS) {
+    const k = wMap[h];
+    if (!k) continue;
+    if (!(k in LV)) throw new Error("風の値が不正です。");
+    const entry = { lv: k, ms_est: LV[k].v };
+    if (dMap[h]) {
+      if (!(dMap[h] in DIR)) throw new Error("風向の値が不正です。");
+      entry.dir = dMap[h];
+    }
+    obs[String(h)] = entry;
+  }
+  return obs;
+}
+
+async function buildLogRecord(o) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date || "")) throw new Error("日付を入れてください。");
+  const spotNameVal = logClean(o.spotName, 60);
+  if (!spotNameVal || !isAllowedSpot(spotNameVal)) throw new Error("spots.json から場所を選んでください。");
+  const obs = buildObsMap(o.wind || {}, o.dir || {});
+  if (!Object.keys(obs).length) throw new Error("風を1つ以上選んでください。");
+  const url = String(o.url || "").trim();
+  if (url && (!isPublicUrl(url) || url.length > 200)) {
+    throw new Error("公開URLの形式ではありません（https:// で始まるURLを入れてください）。空欄にするか、貼り直してください。");
+  }
+  const nick = logClean(o.nickname, 30) || "匿名";
+  const idHash = await computeAuthorHash();
+  const timeHM = /^\d{4}$/.test(o.time || "") ? o.time : "";
+  const spotId = logClean(o.spotId || spotIdOf(spotNameVal), 60);
+  const logId = `${o.date}_${timeHM || "0000"}_${spotId}_${idHash.slice(0, 6)}`;
+  const note = logClean(o.note, 300);
+
+  return {
+    ver: LOG_VER,
+    log_id: logId,
+    created_at: new Date().toISOString(),
+    date: o.date,
+    shot_hm: timeHM,
+    spot_id: spotId,
+    spot_name: spotNameVal,
+    tz: spotTzOf(spotNameVal),
+    author: {
+      name: nick,
+      id_hash: idHash,
+      source: "client_uid"
+    },
+    url: url || "",
+    note,
+    obs
+  };
 }
 
 let shotHM = "";
 const hmOf = d => String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0");
 const logMsg = t => { $("lmsg").textContent = t; $("msg").textContent = t; };
-function logFile() {
-  const o = { date: $("date").value, time: shotHM || hmOf(new Date()), spot: spotName(), wind, dir, wt: "", url: $("lurl").value, note: activeClipCmtsText() };
-  return { text: buildLog(o), name: `wind_log_${o.date}_${o.time}.log` };
+async function logPayload() {
+  const sp = spotName();
+  const o = {
+    date: $("date").value,
+    time: shotHM || hmOf(new Date()),
+    spotId: spotIdOf(sp),
+    spotName: sp,
+    nickname: $("lnick").value,
+    wind,
+    dir,
+    url: $("lurl").value,
+    note: activeClipCmtsText()
+  };
+  return await buildLogRecord(o);
 }
 
-const idbOpen = () => new Promise((res, rej) => { const r = indexedDB.open("windapp", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
-const idbGet = async k => { const db = await idbOpen(); return new Promise((res, rej) => { const q = db.transaction("kv").objectStore("kv").get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); };
-const idbSet = async (k, v) => { const db = await idbOpen(); return new Promise((res, rej) => { const q = db.transaction("kv", "readwrite").objectStore("kv").put(v, k); q.onsuccess = () => res(); q.onerror = () => rej(q.error); }); };
-async function getLogDir() {
-  let h = null;
-  try { h = await idbGet("logdir"); } catch (e) { h = null; }
-  if (h) {
-    let perm = await h.queryPermission({ mode: "readwrite" });
-    if (perm !== "granted") perm = await h.requestPermission({ mode: "readwrite" });
-    if (perm !== "granted") throw new Error("フォルダへの書き込みが許可されませんでした");
-    return h;
+let nickPromptedOnce = false;
+function revealNickBox() {
+  const wasHidden = $("nickBox").classList.contains("hide");
+  $("nickBox").classList.remove("hide");
+  if (wasHidden && !nickPromptedOnce) {
+    nickPromptedOnce = true;
+    $("lnick").focus();
+    logMsg("ニックネーム欄を表示しました（空欄でも可）。もう一度「風ログを保存」を押すと送信します。");
+    return true;
   }
-  h = await window.showDirectoryPicker({ id: "windlogs", mode: "readwrite" });
-  await idbSet("logdir", h);
-  return h;
+  return false;
 }
-async function writeLog(dir, name, text) {
-  let n = name, i = 2;
-  for (;;) {
-    try { await dir.getFileHandle(n); n = name.replace(/\.log$/, `_${i++}.log`); }
-    catch (e) { if (e.name === "NotFoundError") break; throw e; }
-  }
-  const w = await (await dir.getFileHandle(n, { create: true })).createWritable();
-  await w.write(text); await w.close();
-  return n;
-}
-function downloadLog(r) {
-  const u = URL.createObjectURL(new Blob([r.text], { type: "text/plain;charset=utf-8" }));
-  const a = document.createElement("a");
-  a.href = u; a.download = r.name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(u), 10000);
-}
-async function doSaveLog(r) {
-  if (typeof window.showDirectoryPicker !== "function") {
-    downloadLog(r);
-    logMsg(`ファイルを保存しました（${r.name}）。Boxに入れるには、保存されたファイルを開いて、共有ボタンから Box のアプリを選んでください。`);
+
+async function doSaveLog(record) {
+  if (!turnstileToken) {
+    logMsg("上の認証（人間確認）が完了するまで少し待ってから、もう一度押してください。");
     return;
   }
+  const btn = $("savelog");
+  btn.disabled = true;
+  logMsg("GitHub に風ログを保存中…");
   try {
-    const dir = await getLogDir();
-    const n = await writeLog(dir, r.name, r.text);
-    logMsg(`✅ 正常に保存されました（${n} → ${dir.name} フォルダ）` + (dir.name !== "logs" ? " ※選んだフォルダ名が「logs」ではありません" : ""));
+    const res = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ turnstileToken, record })
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data || !data.ok) {
+      const detail = (data && (data.detail || data.error)) || `HTTP ${res.status}`;
+      logMsg(`❌ 保存できませんでした（${detail}）。`);
+      return;
+    }
+    logMsg(`✅ GitHub に保存されました（${data.log_id || record.log_id}）`);
   } catch (e) {
-    if (e.name === "AbortError") { logMsg("フォルダの選択をキャンセルしました。もう一度押して、保存先のフォルダを選んでください。"); return; }
-    try { await idbSet("logdir", null); } catch (e2) {}
-    logMsg(`❌ 保存できませんでした（${e.message}）。もう一度押すと、保存先フォルダの選択から始めます。`);
+    logMsg(`❌ 通信エラーが発生しました（${e && e.message ? e.message : "ネットワークを確認してください"}）。`);
+  } finally {
+    btn.disabled = false;
+    resetTurnstile();
   }
 }
-$("savelog").onclick = () => {
+
+$("savelog").onclick = async () => {
   $("urlAsk").classList.add("hide");
-  let r;
-  try { r = logFile(); } catch (e) { logMsg(e.message); return; }
+  let rec;
+  try { rec = await logPayload(); } catch (e) { logMsg(e.message); return; }
+  if (revealNickBox()) return;
   if (!$("lurl").value.trim()) { logMsg(""); $("urlAsk").classList.remove("hide"); return; }
-  doSaveLog(r);
+  await doSaveLog(rec);
 };
-$("askSave").onclick = () => {
+$("askSave").onclick = async () => {
   $("urlAsk").classList.add("hide");
-  let r;
-  try { r = logFile(); } catch (e) { logMsg(e.message); return; }
-  doSaveLog(r);
+  let rec;
+  try { rec = await logPayload(); } catch (e) { logMsg(e.message); return; }
+  await doSaveLog(rec);
 };
 $("askBack").onclick = () => { $("urlAsk").classList.add("hide"); $("lurl").focus(); };
 
@@ -701,13 +809,15 @@ function saveSess() {
   if (!sessReady || noSave) return;
   if (!hasInput()) { lsSet(SESS_KEY, ""); return; }
   lsSet(SESS_KEY, JSON.stringify({ t: Date.now(), spot: spotName(), date: $("date").value,
-    wind, dir, url: $("lurl").value, tags: tagsEdited ? $("h").value : "", tagsFor, shotHM, clipCmts }));
+    wind, dir, nick: $("lnick").value, url: $("lurl").value, tags: tagsEdited ? $("h").value : "", tagsFor, shotHM, clipCmts }));
 }
 const saveSessSoon = () => { clearTimeout(sessTimer); sessTimer = setTimeout(saveSess, 300); };
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveSess(); });
 addEventListener("pagehide", () => { if (document.visibilityState === "visible") saveSess(); });
 const setRadio = (name, val) => { const el = document.querySelector(`input[name="${name}"][value="${val}"]`); if (el) el.checked = true; };
 function restoreSess() {
+  const savedNick = lsGet(LS_NICK);
+  if (typeof savedNick === "string") $("lnick").value = savedNick;
   const raw = lsGet(SESS_KEY); if (!raw) return null;
   let s; try { s = JSON.parse(raw); } catch (e) { return null; }
   if (!s || !(Date.now() - s.t <= SESS_MS)) return null;
@@ -716,6 +826,7 @@ function restoreSess() {
   Object.entries(s.dir || {}).forEach(([h, k]) => { if (HRS.includes(+h) && k in DIR) dir[h] = k; });
   HRS.forEach(h => { setRadio("w" + h, wind[h] || ""); setRadio("d" + h, dir[h] || ""); });
   renderChart();
+  if (typeof s.nick === "string") $("lnick").value = s.nick;
   $("lurl").value = typeof s.url === "string" ? s.url : "";
   if (s.tags) { $("h").value = s.tags; tagsEdited = true; tagsFor = s.tagsFor || ""; }
   shotHM = /^\d{4}$/.test(s.shotHM || "") ? s.shotHM : "";
@@ -723,6 +834,7 @@ function restoreSess() {
   renderClipCmts();
   return s;
 }
+$("lnick").addEventListener("input", () => { lsSet(LS_NICK, $("lnick").value); saveSessSoon(); });
 ["date", "lurl"].forEach(id => $(id).addEventListener("input", saveSessSoon));
 $("h").addEventListener("input", () => { tagsEdited = true; tagsFor = M ? M.sp : curSpot; saveSessSoon(); });
 $("clearSess").onclick = () => { noSave = true; lsSet(SESS_KEY, ""); location.reload(); };
@@ -1199,7 +1311,6 @@ async function burn(dst, faceTracks) {
     composeFrame();
   };
 
-  // ---- 文字の配置（スポット名と日付はすべての動画再生中・静止中に表示）----
   const pad = 12, side = 20, by = H * 0.08, maxW = W - 2 * (pad + side);
   const cmts = clips.map((c, i) => (clipCmts[i] || "").split("\n").map(l => l.trim()).filter(Boolean).join("\n"));
   const items = clips.map((c, i) => ({ idx: i, label: `${hmColon(c.t)} clip`, sep: i < clips.length - 1 ? " → " : "" }));
@@ -1497,6 +1608,7 @@ async function upload() {
 });
 
 (async () => {
+  initTurnstile();
   const restored = restoreSess();
   try {
     const parsed = await fetchPublicSpots();
