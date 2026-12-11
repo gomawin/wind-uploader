@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>風ログ一覧（Wind Logs）</title>
+<style>
+:root{
+  --bg:#f4f6f8;--fg:#14202b;--card:#fff;--ac:#0a7ea4;--bd:#cfd8dc;--mut:#5b6b77;--subbg:#eef2f5;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#10161c;--fg:#e8eef2;--card:#1a232b;--ac:#4cc3e8;--bd:#33424d;--mut:#9fb0bb;--subbg:#222d37}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;padding:12px;
+  padding-left:max(12px,env(safe-area-inset-left));
+  padding-right:max(12px,env(safe-area-inset-right));
+  padding-bottom:max(24px,env(safe-area-inset-bottom));
+  background:var(--bg);color:var(--fg);
+  font:15px/1.5 system-ui,-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;
+  max-width:960px;margin-inline:auto;
+}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 12px;flex-wrap:wrap}
+h1{font-size:1.25rem;margin:0}
+.navlink{font-size:.88rem;color:var(--ac);text-decoration:none;border:1px solid var(--ac);padding:6px 12px;border-radius:8px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:.95rem;margin:0 0 10px;color:var(--mut)}
+.mut{color:var(--mut);font-size:.85rem}
+.hide{display:none!important}
+
+/* フィルター領域 */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.fg label{display:block;font-size:.8rem;color:var(--mut);margin-bottom:4px;font-weight:600}
+input[type=text],input[type=search],input[type=date],select{
+  width:100%;padding:9px 10px;font:inherit;font-size:14px;
+  border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);
+}
+.factions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+button,.btn{
+  -webkit-appearance:none;appearance:none;cursor:pointer;
+  padding:9px 14px;font:inherit;font-size:14px;font-weight:600;
+  border:0;border-radius:8px;background:var(--ac);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+}
+button.sub,.btn.sub{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+
+/* 凡例 */
+.legend{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:12px;margin-bottom:10px;padding:8px 10px;background:var(--subbg);border-radius:8px}
+.leg-item{display:inline-flex;align-items:center;gap:4px}
+
+/* ログカード / テーブル */
+.log-list{display:grid;gap:12px}
+.log-item{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:grid;gap:10px}
+.log-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.log-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge-date{font-weight:700;font-size:1.02rem}
+.badge-spot{background:var(--ac);color:#fff;padding:2px 10px;border-radius:999px;font-size:.85rem;font-weight:600;cursor:pointer;border:0}
+.badge-nick{background:var(--subbg);color:var(--fg);border:1px solid var(--bd);padding:2px 9px;border-radius:999px;font-size:.82rem;cursor:pointer}
+.log-note{margin:0;font-size:.92rem;white-space:pre-wrap;background:var(--subbg);padding:8px 10px;border-radius:8px}
+
+/* メインコンテンツ（表＋サムネ） */
+.log-body{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){
+  .log-body.has-media{grid-template-columns:1fr 240px;align-items:start}
+}
+
+/* 時間別風テーブル */
+.wtbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--bd);border-radius:8px}
+table.wtbl{width:100%;min-width:460px;border-collapse:collapse;text-align:center;font-size:12px;table-layout:fixed}
+table.wtbl th,table.wtbl td{border-right:1px solid var(--bd);padding:5px 2px}
+table.wtbl th:last-child,table.wtbl td:last-child{border-right:0}
+table.wtbl th{background:var(--subbg);color:var(--mut);font-weight:600;border-bottom:1px solid var(--bd)}
+table.wtbl td{vertical-align:middle;height:66px}
+.wcell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.wspd{font-weight:700;font-size:11px;line-height:1.1}
+.wdir{font-size:10px;color:var(--mut);line-height:1.1}
+.wempty{color:var(--bd);font-size:14px}
+
+/* サムネイル・リンクカード */
+.media-box{border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--subbg);display:flex;flex-direction:column}
+.media-link{text-decoration:none;color:inherit;display:block}
+.thumb-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#1c252c;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.thumb-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-fallback{
+  width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  color:#fff;padding:8px;text-align:center;font-weight:700;font-size:13px;
+}
+.bg-yt{background:linear-gradient(135deg,#c4302b,#7a1c19)}
+.bg-fb{background:linear-gradient(135deg,#1877f2,#0d47a1)}
+.bg-ig{background:linear-gradient(135deg,#d62976,#962fbf)}
+.bg-x{background:linear-gradient(135deg,#272c30,#0f1419)}
+.bg-web{background:linear-gradient(135deg,#0a7ea4,#14202b)}
+.play-badge{
+  position:absolute;inset:0;margin:auto;width:42px;height:30px;border-radius:8px;
+  background:rgba(0,0,0,.72);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;
+}
+.media-meta{padding:8px 10px;font-size:12px}
+.media-host{font-weight:700;color:var(--ac);display:block;margin-bottom:2px}
+.media-url{color:var(--mut);word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11px}
+
+/* ページネーション */
+.pager{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:16px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌬 風ログ一覧</h1>
+  <a href="./index.html" class="navlink">＋ 風ログを投稿する</a>
+</header>
+
+<div class="card">
+  <h2>🔍 絞り込み検索（条件はURLに自動反映されます）</h2>
+  <div class="fgrid">
+    <div class="fg">
+      <label for="fDate">日付</label>
+      <input type="date" id="fDate">
+    </div>
+    <div class="fg">
+      <label for="fSpot">スポット</label>
+      <select id="fSpot">
+        <option value="">すべてのスポット</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label for="fNick">ニックネーム</label>
+      <input type="search" id="fNick" list="nickList" placeholder="ニックネームで絞り込み…" autocomplete="off">
+      <datalist id="nickList"></datalist>
+    </div>
+  </div>
+  <div class="factions">
+    <button type="button" id="btnReset" class="sub">絞り込みを解除</button>
+    <button type="button" id="btnCopyUrl" class="sub">🔗 この絞り込みURLをコピー</button>
+    <button type="button" id="btnReload" class="sub">↻ 最新ログを再読込</button>
+    <span id="copyMsg" class="mut"></span>
+  </div>
+</div>
+
+<div class="legend" id="legendBox"></div>
+
+<div id="status" class="mut" style="margin-bottom:10px">ログを読み込み中…</div>
+<div id="logList" class="log-list"></div>
+<div id="pager" class="pager hide">
+  <button type="button" id="btnMore" class="sub">さらに表示する</button>
+</div>
+
+<script>
+// ログ・スポットJSONの取得先候補（同一リポジトリの相対パス優先・フォールバックでGitHub Raw）
+const LOGS_URLS = [
+  "./logs/wind_logs.jsonl",
+  "https://raw.githubusercontent.com/gomawin/wind-uploader/main/logs/wind_logs.jsonl"
+];
+const SPOTS_URLS = [
+  "./spots.json",
+  "https://raw.githubusercontent.com/gomawin/wind-uploader/main/spots.json"
+];
+
+const WD = "日月火水木金土";
+const HRS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+const LV = {
+  w: { l: "0", v: 0.6, c: "#FFFFFF", r: "ほぼ0m/s" },
+  b: { l: "0-4", v: 2.5, c: "#378ADD", r: "〜4m/s" },
+  "6": { l: "4-6", v: 5, c: "#2E9E4F", r: "4〜6m/s" },
+  "5": { l: "6-8", v: 7, c: "#F2C200", r: "6〜8m/s" },
+  "4": { l: "8-11", v: 9.5, c: "#F28C1E", r: "8〜11m/s" },
+  "3": { l: "11-14", v: 12.5, c: "#E24B4A", r: "11〜14m/s" },
+  "2": { l: "14-17", v: 15.5, c: "#5A5A5A", r: "14〜17m/s" },
+  "1": { l: "18+", v: 18.5, c: "#111111", r: "18m/s〜" }
+};
+const DIRS = [
+  ["NW", "北西", 315], ["N", "北", 0], ["NE", "北東", 45], ["E", "東", 90],
+  ["SE", "南東", 135], ["S", "南", 180], ["SW", "南西", 225], ["W", "西", 270]
+];
+const DIR = Object.fromEntries(DIRS.map(([k, l, a]) => [k, { l, a }]));
+const ARROW_POINTS = "0,-13 9,0 4,0 4,13 -4,13 -4,0 -9,0";
+const arrowDeg = k => ((DIR[k]?.a ?? 0) + 180) % 360; // 風が吹いていく向き（上が北）
+
+const $ = id => document.getElementById(id);
+
+let ALL_LOGS = [];
+let FILTERED_LOGS = [];
+let SPOT_MAP = new Map(); // spot_id -> spot_name
+let RENDER_LIMIT = 30;
+const PAGE_STEP = 30;
+
+// 文字列正規化（検索用）
+function normText(s) {
+  return String(s || "")
+    .normalize("NFKC")
+    .replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60))
+    .toLowerCase()
+    .trim();
+}
+
+function escapeHtml(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function formatDateJp(ymdStr) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ymdStr || "")) return ymdStr || "日付不明";
+  const [y, m, d] = ymdStr.split("-").map(Number);
+  const w = WD[new Date(y, m - 1, d).getDay()];
+  return `${y}/${String(m).padStart(2, "0")}/${String(d).padStart(2, "0")}(${w})`;
+}
+
+function formatHm(hm) {
+  if (!/^\d{4}$/.test(hm || "")) return "";
+  return `${hm.slice(0, 2)}:${hm.slice(2, 4)}`;
+}
+
+// 凡例描画
+function renderLegend() {
+  const keys = ["w", "b", "6", "5", "4", "3", "2", "1"];
+  const items = keys.map(k => {
+    const l = LV[k];
+    return `<span class="leg-item"><svg width="14" height="14" viewBox="-14 -14 28 28"><polygon points="${ARROW_POINTS}" fill="${l.c}" stroke="#777" stroke-width="2"/></svg>${l.l}m/s</span>`;
+  }).join("");
+  $("legendBox").innerHTML = `<strong>風速色・矢印:</strong> ${items} <span class="mut">（※矢印＝風が吹いていく向き・上が北 / ●＝風向未指定）</span>`;
+}
+
+// 複数候補URLからテキスト取得
+async function fetchFirstOk(urls) {
+  let lastErr = "取得失敗";
+  for (const base of urls) {
+    try {
+      const sep = base.includes("?") ? "&" : "?";
+      const res = await fetch(`${base}${sep}_t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) { lastErr = `HTTP ${res.status}`; continue; }
+      return await res.text();
+    } catch (e) {
+      lastErr = e.message || "通信エラー";
+    }
+  }
+  throw new Error(lastErr);
+}
+
+// spots.json 読み込み
+async function loadSpots() {
+  try {
+    const txt = await fetchFirstOk(SPOTS_URLS);
+    const data = JSON.parse(txt);
+    const arr = Array.isArray(data) ? data : (data.spots || data.data || []);
+    for (const it of arr) {
+      if (typeof it === "string") {
+        SPOT_MAP.set(it, it);
+      } else if (it && typeof it === "object") {
+        const name = String(it.name || it.spot || it.label || "").trim();
+        const id = String(it.id || it.spot_id || name).trim();
+        if (name) {
+          SPOT_MAP.set(id, name);
+          SPOT_MAP.set(name, name);
+        }
+      }
+    }
+  } catch (e) {
+    console.warn("spots.json 読み込みスキップ:", e);
+  }
+}
+
+// JSONL パース＆最新順ソート
+function parseJsonl(text) {
+  const out = [];
+  const lines = text.split(/\r?\n/);
+  for (const line of lines) {
+    const s = line.trim();
+    if (!s) continue;
+    try {
+      const obj = JSON.parse(s);
+      if (obj && typeof obj === "object" && obj.date && obj.obs) {
+        out.push(obj);
+      }
+    } catch (e) {}
+  }
+  // 最新順ソート（date降順 -> shot_hm降順 -> created_at降順）
+  out.sort((a, b) => {
+    const da = String(a.date || "");
+    const db = String(b.date || "");
+    if (da !== db) return db.localeCompare(da);
+    const ha = String(a.shot_hm || "0000");
+    const hb = String(b.shot_hm || "0000");
+    if (ha !== hb) return hb.localeCompare(ha);
+    return String(b.created_at || "").localeCompare(String(a.created_at || ""));
+  });
+  return out;
+}
+
+// フィルター選択肢（スポット・ニックネーム）を構築
+function populateFilterOptions() {
+  const spotSet = new Set();
+  const nickSet = new Set();
+
+  for (const r of ALL_LOGS) {
+    const sp = r.spot_name || SPOT_MAP.get(r.spot_id) || r.spot_id || "";
+    if (sp) spotSet.add(sp);
+    const nk = (r.author && r.author.name) ? String(r.author.name).trim() : "";
+    if (nk) nickSet.add(nk);
+  }
+
+  const curSpotVal = $("fSpot").value;
+  const sortedSpots = [...spotSet].sort((a, b) => a.localeCompare(b, "ja"));
+  $("fSpot").innerHTML = `<option value="">すべてのスポット（${sortedSpots.length}件）</option>` +
+    sortedSpots.map(sp => `<option value="${escapeHtml(sp)}">${escapeHtml(sp)}</option>`).join("");
+  if (curSpotVal) $("fSpot").value = curSpotVal;
+
+  const sortedNicks = [...nickSet].sort((a, b) => a.localeCompare(b, "ja"));
+  $("nickList").innerHTML = sortedNicks.map(n => `<option value="${escapeHtml(n)}">`).join("");
+}
+
+// URLパラメータの読み取りと反映
+function readUrlParamsToUI() {
+  const p = new URLSearchParams(location.search);
+  const d = p.get("date") || "";
+  const nick = p.get("nick") || p.get("nickname") || "";
+  const spot = p.get("spot") || "";
+
+  $("fDate").value = /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : "";
+  $("fNick").value = nick;
+
+  if (spot) {
+    // 選択肢に存在しないスポット名がURL指定された場合でも選択状態を維持できるよう追加
+    const exists = [...$("fSpot").options].some(o => o.value === spot);
+    if (!exists) {
+      const opt = document.createElement("option");
+      opt.value = spot;
+      opt.textContent = spot;
+      $("fSpot").appendChild(opt);
+    }
+    $("fSpot").value = spot;
+  } else {
+    $("fSpot").value = "";
+  }
+}
+
+// 現在のフィルター条件をURLへ同期
+function syncUIToUrlParams() {
+  const p = new URLSearchParams();
+  const d = $("fDate").value.trim();
+  const nick = $("fNick").value.trim();
+  const spot = $("fSpot").value.trim();
+
+  if (d) p.set("date", d);
+  if (nick) p.set("nick", nick);
+  if (spot) p.set("spot", spot);
+
+  const qs = p.toString();
+  const newUrl = qs ? `${location.pathname}?${qs}` : location.pathname;
+  history.replaceState(null, "", newUrl);
+}
+
+// 絞り込み実行
+function applyFilters(resetLimit = true) {
+  if (resetLimit) RENDER_LIMIT = PAGE_STEP;
+  syncUIToUrlParams();
+
+  const fDate = $("fDate").value.trim();
+  const fSpot = $("fSpot").value.trim();
+  const fNickNorm = normText($("fNick").value);
+
+  FILTERED_LOGS = ALL_LOGS.filter(r => {
+    if (fDate && r.date !== fDate) return false;
+    const sp = r.spot_name || SPOT_MAP.get(r.spot_id) || r.spot_id || "";
+    if (fSpot && sp !== fSpot && r.spot_id !== fSpot) return false;
+    if (fNickNorm) {
+      const nk = normText((r.author && r.author.name) || "匿名");
+      if (!nk.includes(fNickNorm)) return false;
+    }
+    return true;
+  });
+
+  renderLogs();
+}
+
+// 矢印SVG生成
+function windArrowSvg(lvKey, dirKey) {
+  const L = LV[lvKey];
+  if (!L) return "";
+  if (dirKey && DIR[dirKey]) {
+    const deg = arrowDeg(dirKey);
+    return `<svg width="26" height="26" viewBox="-16 -16 32 32" aria-label="${DIR[dirKey].l} ${L.l}m/s">
+      <polygon points="${ARROW_POINTS}" transform="rotate(${deg})" fill="${L.c}" stroke="#555" stroke-width="1.8" stroke-linejoin="round"/>
+    </svg>`;
+  }
+  return `<svg width="26" height="26" viewBox="-16 -16 32 32" aria-label="風向なし ${L.l}m/s">
+    <circle cx="0" cy="0" r="9" fill="${L.c}" stroke="#555" stroke-width="1.8"/>
+  </svg>`;
+}
+
+// URLからYouTube IDやプラットフォーム情報を解析
+function analyzeMediaUrl(rawUrl) {
+  let u;
+  try { u = new URL(rawUrl); } catch (e) { return null; }
+  if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+
+  const host = u.hostname.replace(/^www\./, "").toLowerCase();
+
+  // YouTube (watch, shorts, live, embed, youtu.be)
+  let ytId = "";
+  if (host === "youtu.be") {
+    ytId = u.pathname.split("/").filter(Boolean)[0] || "";
+  } else if (host.endsWith("youtube.com")) {
+    if (u.pathname === "/watch") {
+      ytId = u.searchParams.get("v") || "";
+    } else {
+      const m = u.pathname.match(/^\/(shorts|embed|live|v)\/([A-Za-z0-9_-]{6,})/);
+      if (m) ytId = m[2];
+    }
+  }
+  if (ytId && /^[A-Za-z0-9_-]{6,20}$/.test(ytId)) {
+    return {
+      type: "youtube",
+      label: "YouTube",
+      bgClass: "bg-yt",
+      thumb: `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`,
+      isVideo: true,
+      url: rawUrl,
+      host
+    };
+  }
+
+  // Facebook
+  if (host === "fb.watch" || host.endsWith("facebook.com")) {
+    return {
+      type: "facebook",
+      label: "Facebook",
+      bgClass: "bg-fb",
+      thumb: "",
+      isVideo: true,
+      url: rawUrl,
+      host
+    };
+  }
+
+  // Instagram
+  if (host.endsWith("instagram.com")) {
+    return {
+      type: "instagram",
+      label: "Instagram",
+      bgClass: "bg-ig",
+      thumb: "",
+      isVideo: true,
+      url: rawUrl,
+      host
+    };
+  }
+
+  // X (Twitter)
+  if (host === "x.com" || host === "twitter.com") {
+    return {
+      type: "x",
+      label: "X (Twitter)",
+      bgClass: "bg-x",
+      thumb: "",
+      isVideo: false,
+      url: rawUrl,
+      host
+    };
+  }
+
+  return {
+    type: "web",
+    label: host,
+    bgClass: "bg-web",
+    thumb: "",
+    isVideo: false,
+    url: rawUrl,
+    host
+  };
+}
+
+// Facebook等の外部URL用OGPサムネイル非同期取得（Microlink API利用）
+const ogpCache = new Map();
+async function hydrateOgpThumbnails() {
+  const targets = document.querySelectorAll("[data-ogp-url]");
+  for (const el of targets) {
+    const url = el.getAttribute("data-ogp-url");
+    if (!url) continue;
+    el.removeAttribute("data-ogp-url");
+
+    try {
+      let imgUrl = ogpCache.get(url);
+      if (imgUrl === undefined) {
+        const res = await fetch(`https://api.microlink.io/?url=${encodeURIComponent(url)}`);
+        const json = await res.json();
+        imgUrl = (json && json.status === "success" && json.data && json.data.image && json.data.image.url) ? json.data.image.url : "";
+        ogpCache.set(url, imgUrl);
+      }
+      if (imgUrl) {
+        const img = document.createElement("img");
+        img.src = imgUrl;
+        img.alt = "サムネイル";
+        img.loading = "lazy";
+        img.onerror = () => img.remove();
+        el.prepend(img);
+      }
+    } catch (e) {
+      // 取得できない場合はフォールバックバッジのまま維持
+    }
+  }
+}
+
+// ログ一覧を描画
+function renderLogs() {
+  const total = ALL_LOGS.length;
+  const hit = FILTERED_LOGS.length;
+  const isFiltered = Boolean($("fDate").value || $("fSpot").value || $("fNick").value.trim());
+
+  $("status").textContent = isFiltered
+    ? `絞り込み結果: ${hit}件（全${total}件中・最新順）`
+    : `全${total}件の風ログ（最新順）`;
+
+  if (!hit) {
+    $("logList").innerHTML = `<div class="card mut">条件に一致する風ログが見つかりませんでした。</div>`;
+    $("pager").classList.add("hide");
+    return;
+  }
+
+  const slice = FILTERED_LOGS.slice(0, RENDER_LIMIT);
+  $("logList").innerHTML = slice.map(r => {
+    const sp = r.spot_name || SPOT_MAP.get(r.spot_id) || r.spot_id || "不明なスポット";
+    const nick = (r.author && r.author.name) ? r.author.name : "匿名";
+    const hm = formatHm(r.shot_hm);
+    const obs = r.obs || {};
+
+    // 時間別テーブル
+    const ths = HRS.map(h => `<th>${h}</th>`).join("");
+    const tds = HRS.map(h => {
+      const cell = obs[String(h)];
+      if (!cell || !cell.lv || !(cell.lv in LV)) {
+        return `<td><span class="wempty">—</span></td>`;
+      }
+      const L = LV[cell.lv];
+      const dObj = cell.dir && DIR[cell.dir] ? DIR[cell.dir] : null;
+      return `<td>
+        <div class="wcell">
+          ${windArrowSvg(cell.lv, cell.dir)}
+          <span class="wspd">${escapeHtml(L.l)}</span>
+          <span class="wdir">${dObj ? escapeHtml(dObj.l) : "—"}</span>
+        </div>
+      </td>`;
+    }).join("");
+
+    // メディア（リンク・サムネ）
+    const media = r.url ? analyzeMediaUrl(r.url) : null;
+    let mediaHtml = "";
+    if (media) {
+      const safeUrl = escapeHtml(media.url);
+      const needsOgp = !media.thumb ? ` data-ogp-url="${safeUrl}"` : "";
+      const thumbInner = media.thumb
+        ? `<img src="${escapeHtml(media.thumb)}" alt="${escapeHtml(media.label)} サムネイル" loading="lazy">`
+        : `<div class="thumb-fallback ${media.bgClass}"><span>${escapeHtml(media.label)}</span><span style="font-size:11px;font-weight:400;opacity:.9">リンクを開く</span></div>`;
+      const playIcon = media.isVideo ? `<div class="play-badge">▶</div>` : "";
+
+      mediaHtml = `
+        <div class="media-box">
+          <a class="media-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer">
+            <div class="thumb-wrap"${needsOgp}>
+              ${thumbInner}
+              ${playIcon}
+            </div>
+            <div class="media-meta">
+              <span class="media-host">🔗 ${escapeHtml(media.label)} で見る ↗</span>
+              <span class="media-url">${safeUrl}</span>
+            </div>
+          </a>
+        </div>`;
+    }
+
+    const noteHtml = r.note ? `<p class="log-note">${escapeHtml(r.note)}</p>` : "";
+
+    return `
+      <article class="log-item">
+        <div class="log-head">
+          <div class="log-title">
+            <span class="badge-date">${escapeHtml(formatDateJp(r.date))}${hm ? ` <small class="mut">${escapeHtml(hm)}</small>` : ""}</span>
+            <button type="button" class="badge-spot" data-set-spot="${escapeHtml(sp)}" title="このスポットで絞り込む">${escapeHtml(sp)}</button>
+            <button type="button" class="badge-nick" data-set-nick="${escapeHtml(nick)}" title="この投稿者で絞り込む">👤 ${escapeHtml(nick)}</button>
+          </div>
+        </div>
+        ${noteHtml}
+        <div class="log-body${media ? " has-media" : ""}">
+          <div class="wtbl-wrap">
+            <table class="wtbl" aria-label="8時から18時の風速・風向">
+              <thead><tr>${ths}</tr></thead>
+              <tbody><tr>${tds}</tr></tbody>
+            </table>
+          </div>
+          ${mediaHtml}
+        </div>
+      </article>`;
+  }).join("");
+
+  $("pager").classList.toggle("hide", hit <= RENDER_LIMIT);
+  hydrateOgpThumbnails();
+}
+
+// イベント登録
+$("fDate").addEventListener("change", () => applyFilters(true));
+$("fSpot").addEventListener("change", () => applyFilters(true));
+$("fNick").addEventListener("input", () => applyFilters(true));
+
+$("btnReset").onclick = () => {
+  $("fDate").value = "";
+  $("fSpot").value = "";
+  $("fNick").value = "";
+  applyFilters(true);
+};
+
+$("btnCopyUrl").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(location.href);
+    $("copyMsg").textContent = "絞り込みURLをコピーしました！";
+  } catch (e) {
+    $("copyMsg").textContent = "アドレスバーのURLをコピーしてください。";
+  }
+  setTimeout(() => { $("copyMsg").textContent = ""; }, 3000);
+};
+
+$("btnMore").onclick = () => {
+  RENDER_LIMIT += PAGE_STEP;
+  renderLogs();
+};
+
+// カード内のスポット名・ニックネームバッジクリックでも即絞り込み
+$("logList").addEventListener("click", e => {
+  const spBtn = e.target.closest("[data-set-spot]");
+  if (spBtn) {
+    $("fSpot").value = spBtn.getAttribute("data-set-spot");
+    applyFilters(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  const nkBtn = e.target.closest("[data-set-nick]");
+  if (nkBtn) {
+    $("fNick").value = nkBtn.getAttribute("data-set-nick");
+    applyFilters(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+});
+
+// ブラウザの戻る/進む操作に対応
+window.addEventListener("popstate", () => {
+  readUrlParamsToUI();
+  applyFilters(true);
+});
+
+async function init() {
+  renderLegend();
+  $("status").textContent = "ログを読み込み中…";
+  try {
+    await loadSpots();
+    const rawLogs = await fetchFirstOk(LOGS_URLS);
+    ALL_LOGS = parseJsonl(rawLogs);
+    populateFilterOptions();
+    readUrlParamsToUI();
+    applyFilters(true);
+  } catch (e) {
+    $("status").textContent = `❌ ログの読み込みに失敗しました（${e.message}）。logs/wind_logs.jsonl が公開されているか確認してください。`;
+  }
+}
+
+$("btnReload").onclick = init;
+init();
+</script>
+</body>
+</html>
