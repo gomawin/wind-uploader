@@ -6,10 +6,10 @@
 <title>風ログ一覧（Wind Logs）</title>
 <style>
 :root{
-  --bg:#f4f6f8;--fg:#14202b;--card:#fff;--ac:#0a7ea4;--bd:#cfd8dc;--mut:#5b6b77;--subbg:#eef2f5;
+  --bg:#f4f6f8;--fg:#14202b;--card:#fff;--ac:#0a7ea4;--bd:#cfd8dc;--mut:#5b6b77;--subbg:#eef2f5;--intro:#e8f4f8;
 }
 @media(prefers-color-scheme:dark){
-  :root{--bg:#10161c;--fg:#e8eef2;--card:#1a232b;--ac:#4cc3e8;--bd:#33424d;--mut:#9fb0bb;--subbg:#222d37}
+  :root{--bg:#10161c;--fg:#e8eef2;--card:#1a232b;--ac:#4cc3e8;--bd:#33424d;--mut:#9fb0bb;--subbg:#222d37;--intro:#152834}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -26,14 +26,23 @@ body{
 header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px}
 h1{font-size:1.15rem;margin:0}
 .navlink{
-  font-size:.82rem;color:var(--ac);text-decoration:none;
-  border:1px solid var(--ac);padding:6px 10px;border-radius:8px;font-weight:700;white-space:nowrap;
+  font-size:.82rem;color:#fff;background:var(--ac);text-decoration:none;
+  border:1px solid var(--ac);padding:6px 11px;border-radius:8px;font-weight:700;white-space:nowrap;
 }
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .mut{color:var(--mut);font-size:.8rem}
 .hide{display:none!important}
 
-/* アコーディオン式フィルター（スマホ省スペース化） */
+/* ウェルカム・安心投稿案内カード */
+.welcome-card{
+  background:var(--intro);border:1px solid var(--ac);border-radius:12px;
+  padding:10px 12px;margin-bottom:10px;display:flex;flex-direction:column;gap:6px;
+}
+.welcome-title{font-weight:700;font-size:.9rem;color:var(--fg);margin:0}
+.welcome-text{font-size:.82rem;color:var(--fg);margin:0;line-height:1.5}
+.welcome-note{font-size:.76rem;color:var(--mut);margin:0}
+
+/* アコーディオン式フィルター */
 .filter-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .filter-toggle{
   background:var(--subbg);color:var(--fg);border:1px solid var(--bd);
@@ -66,9 +75,10 @@ button:disabled{opacity:.5;cursor:default}
 /* コンパクト凡例 */
 .legend{
   display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;
-  font-size:11px;margin-bottom:8px;padding:6px 8px;background:var(--subbg);border-radius:8px;
+  font-size:11px;margin-bottom:8px;padding:7px 9px;background:var(--subbg);border-radius:8px;
 }
 .leg-item{display:inline-flex;align-items:center;gap:2px}
+.leg-sub{width:100%;font-size:11px;color:var(--mut);margin-top:2px}
 
 /* 保存直後バナー */
 .saved-banner{
@@ -84,15 +94,15 @@ button:disabled{opacity:.5;cursor:default}
 .badge-date{font-weight:700;font-size:.95rem}
 .badge-spot{background:var(--ac);color:#fff;padding:2px 9px;border-radius:999px;font-size:.8rem;font-weight:700;cursor:pointer;border:0}
 .badge-nick{background:var(--subbg);color:var(--fg);border:1px solid var(--bd);padding:2px 8px;border-radius:999px;font-size:.78rem;cursor:pointer}
-.log-note{margin:0;font-size:.84rem;white-space:pre-wrap;background:var(--subbg);padding:6px 8px;border-radius:7px;line-height:1.4}
+.log-note{margin:0;font-size:.86rem;white-space:pre-wrap;background:var(--subbg);padding:7px 9px;border-radius:7px;line-height:1.45}
 
-/* メインレイアウト（スマホ：コンパクト横長サムネ / PC：右サイドサムネ） */
+/* メインレイアウト */
 .log-body{display:grid;grid-template-columns:1fr;gap:8px}
 @media(min-width:740px){
   .log-body.has-media{grid-template-columns:1fr 210px;align-items:start}
 }
 
-/* 時間別風テーブル（スマホでも8〜18時が1画面に収まる幅設計） */
+/* 時間別風テーブル */
 .wtbl-wrap{border:1px solid var(--bd);border-radius:8px;overflow:hidden}
 table.wtbl{width:100%;border-collapse:collapse;text-align:center;table-layout:fixed}
 table.wtbl th,table.wtbl td{border-right:1px solid var(--bd);padding:3px 0}
@@ -104,7 +114,7 @@ table.wtbl td{vertical-align:middle;height:54px}
 .wdir{font-size:9px;color:var(--mut);line-height:1.05}
 .wempty{color:var(--bd);font-size:12px}
 
-/* サムネイル・リンクカード（スマホはコンパクト横並び） */
+/* サムネイル・リンクカード */
 .media-box{border:1px solid var(--bd);border-radius:9px;overflow:hidden;background:var(--subbg)}
 .media-link{text-decoration:none;color:inherit;display:flex;align-items:stretch;min-height:60px}
 .thumb-wrap{
@@ -131,7 +141,6 @@ table.wtbl td{vertical-align:middle;height:54px}
 .media-host{font-weight:700;color:var(--ac);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .media-url{color:var(--mut);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* PC画面（740px以上）では右カラム用に見やすい縦カードへ切替 */
 @media(min-width:740px){
   .media-link{flex-direction:column}
   .thumb-wrap{width:100%;aspect-ratio:16/9}
@@ -145,8 +154,18 @@ table.wtbl td{vertical-align:middle;height:54px}
 
 <header>
   <h1>🌬 風ログ一覧</h1>
-  <a href="./index.html" class="navlink">＋ 投稿画面へ</a>
+  <a href="./index.html" class="navlink">＋ 風ログを投稿する</a>
 </header>
+
+<div class="welcome-card">
+  <p class="welcome-title">🤝 だれでも気軽に風ログを投稿できます！みんなで情報共有しよう</p>
+  <p class="welcome-text">
+    「今日はこれくらい吹いていたよ！」という現地のリアルな体感をみんなで持ち寄る掲示板です。動画がなくても、風データだけの投稿も大歓迎です。
+  </p>
+  <p class="welcome-note">
+    ※風速や風向きは厳密な数値でなくても大丈夫です。すべて<strong>投稿者本人の感覚による目安</strong>として気軽に入力してください。
+  </p>
+</div>
 
 <div id="savedBanner" class="saved-banner hide">
   <span>✅ 保存直後のため、反映に数秒〜数十秒かかる場合があります。見当たらない場合は再読込を押してください。</span>
@@ -253,6 +272,16 @@ function escapeHtml(s) {
     .replace(/'/g, "&#39;");
 }
 
+// コメントから「12:20 clip: 」のようなクリップ時刻プレフィックスを除去して整形
+function cleanCommentText(rawNote) {
+  if (!rawNote) return "";
+  return String(rawNote)
+    .split(/\r?\n/)
+    .map(line => line.replace(/^\s*(?:\d+\s*[\.\)]\s*)?\d{1,2}:\d{2}\s*clip\s*[:：]\s*/i, "").trim())
+    .filter(Boolean)
+    .join("\n");
+}
+
 function formatDateJp(ymdStr) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(ymdStr || "")) return ymdStr || "日付不明";
   const [y, m, d] = ymdStr.split("-").map(Number);
@@ -271,7 +300,10 @@ function renderLegend() {
     const l = LV[k];
     return `<span class="leg-item"><svg width="12" height="12" viewBox="-14 -14 28 28"><polygon points="${ARROW_POINTS}" fill="${l.c}" stroke="#777" stroke-width="2"/></svg>${l.l}</span>`;
   }).join("");
-  $("legendBox").innerHTML = `<strong>風速(m/s):</strong> ${items} <span class="mut">矢印＝吹く向き(上=北) / ●＝風向なし</span>`;
+  $("legendBox").innerHTML = `
+    <strong>風速(m/s):</strong> ${items}
+    <div class="leg-sub">※風速や風向きは投稿者の感覚です ／ 矢印＝風の吹く向き（上が北） ／ ●＝風向未指定</div>
+  `;
 }
 
 async function fetchFirstOk(urls) {
@@ -567,7 +599,8 @@ function renderLogs() {
         </div>`;
     }
 
-    const noteHtml = r.note ? `<p class="log-note">${escapeHtml(r.note)}</p>` : "";
+    const cleanedNote = cleanCommentText(r.note);
+    const noteHtml = cleanedNote ? `<p class="log-note">💬 ${escapeHtml(cleanedNote)}</p>` : "";
 
     return `
       <article class="log-item">
@@ -595,7 +628,6 @@ function renderLogs() {
   hydrateOgpThumbnails();
 }
 
-// フィルター開閉トグル
 $("btnToggleFilter").onclick = () => {
   const panel = $("filterPanel");
   const open = panel.classList.toggle("hide");
@@ -603,7 +635,6 @@ $("btnToggleFilter").onclick = () => {
   $("filterArrow").textContent = open ? "▼" : "▲";
 };
 
-// アクティブチップ個別解除
 $("activeChips").addEventListener("click", e => {
   const btn = e.target.closest("[data-clear]");
   if (!btn) return;
