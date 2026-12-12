@@ -6,13 +6,18 @@
 <title>風情報アップローダー</title>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <style>
-:root{--bg:#f4f6f8;--fg:#14202b;--card:#fff;--ac:#0a7ea4;--bd:#cfd8dc;--mut:#5b6b77}
-@media(prefers-color-scheme:dark){:root{--bg:#10161c;--fg:#e8eef2;--card:#1a232b;--ac:#4cc3e8;--bd:#33424d;--mut:#9fb0bb}}
+:root{--bg:#f4f6f8;--fg:#14202b;--card:#fff;--ac:#0a7ea4;--bd:#cfd8dc;--mut:#5b6b77;--intro:#e8f4f8}
+@media(prefers-color-scheme:dark){:root{--bg:#10161c;--fg:#e8eef2;--card:#1a232b;--ac:#4cc3e8;--bd:#33424d;--mut:#9fb0bb;--intro:#152834}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;padding:12px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:max(12px,env(safe-area-inset-bottom));background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;max-width:560px;margin-inline:auto;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:contain}
 button,.btn,label.wc,label.chip,label.opt{touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
-h1{font-size:1.2rem;margin:4px 0 12px}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 10px}
+h1{font-size:1.2rem;margin:0}
+.log-link{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:8px;border:1px solid var(--ac);color:var(--ac);background:var(--card);text-decoration:none;font-size:.85rem;font-weight:700;white-space:nowrap}
+.intro-box{background:var(--intro);border:1px solid var(--ac);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:.9rem}
+.intro-box p{margin:0}
+.intro-box p+p{margin-top:4px;font-size:.82rem;color:var(--mut)}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
 .card h2{font-size:.95rem;margin:0 0 8px;color:var(--mut)}
 label.chip{display:inline-block;margin:0 6px 6px 0}
@@ -21,7 +26,7 @@ label.chip span{display:inline-block;padding:8px 14px;border:1px solid var(--bd)
 label.chip input:checked+span{background:var(--ac);color:#fff;border-color:var(--ac)}
 input[type=text],input[type=search],input[type=date],textarea,select{width:100%;padding:10px;font:inherit;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg)}
 button,.btn{-webkit-appearance:none;appearance:none;display:block;width:100%;padding:14px;margin-top:8px;font:inherit;font-weight:600;border:0;border-radius:10px;background:var(--ac);color:#fff;text-align:center;text-decoration:none}
-button.sub{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+button.sub,.btn.sub{background:transparent;color:var(--ac);border:1px solid var(--ac)}
 button:disabled{opacity:.5}
 .wr{display:flex;align-items:stretch;gap:3px;margin-bottom:4px}
 .wr>span{width:34px;flex:none;font-weight:500;font-size:14px;display:flex;align-items:center;justify-content:center}
@@ -64,7 +69,16 @@ label.opt input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
 </style>
 </head>
 <body>
-<h1>🌬 風情報アップローダー</h1>
+<div class="top-bar">
+  <h1>🌬 風情報アップローダー</h1>
+  <a href="./log.html" class="log-link">📋 風ログ一覧を見る</a>
+</div>
+
+<div class="intro-box">
+  <p><strong>だれでも気軽に入力してください！</strong> 動画がなくても風ログだけの投稿もOKです。</p>
+  <p>風速や風向きは厳密でなくても大丈夫。「だいたいこれくらい吹いていた」という本人の感覚で気軽に入力してね。</p>
+</div>
+
 <div id="restored" class="card hide" style="border-color:var(--ac)">
   <p class="mut" style="margin:0">5分以内に戻ってきたので、前の入力内容（場所・日付・コメント・風・ニックネーム・公開URL）を復元しました。動画は選び直してください（風ログの保存は、そのまま使えます）。</p>
   <button id="clearSess" class="sub">最初からやり直す</button>
@@ -116,21 +130,22 @@ label.opt input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
   <div id="winds"></div>
   <div id="chart"></div>
   <div id="logbox">
-    <p class="mut" style="margin:16px 0 4px">風ログ（wl3形式・スポット別・投稿者別の一覧や、今後のGFS予報比較用）</p>
+    <p class="mut" style="margin:16px 0 4px">風ログ（スポット別・投稿者別の一覧や、予報との見比べ用）</p>
     <p class="mut" style="margin:10px 0 4px">公開URL（YouTubeやFacebookなど。公開後に貼ります。空欄でもOK）</p>
     <input type="text" id="lurl" inputmode="url" placeholder="https://youtu.be/… や https://www.facebook.com/…">
     <div id="nickBox" class="hide">
-      <p class="mut" style="margin:10px 0 4px">ニックネーム（空欄可・端末に保存されます。入力後もう一度「風ログを保存」を押してください）</p>
+      <p class="mut" style="margin:10px 0 4px">ニックネーム（空欄可・端末に保存されます。入力後もう一度「風ログを保存する」を押してください）</p>
       <input type="text" id="lnick" maxlength="30" placeholder="例: Goma">
     </div>
     <div id="turnstileWidget" class="tsbox"></div>
-    <button id="savelog">📝 風ログを保存（GitHubへ送信）</button>
+    <button id="savelog">📝 風ログを保存する</button>
+    <a href="./log.html" class="btn sub">📋 保存された風ログ一覧を見る</a>
     <div id="urlAsk" class="ask hide">
       <p>可能な場合は、YouTubeやFacebookなどの公開URLを指定してください。</p>
       <button id="askSave" class="sub">公開URLを指定しないで保存する</button>
       <button id="askBack">戻る</button>
     </div>
-    <p class="mut" style="margin:8px 0 0">※ブラウザから直接 GitHub の風ログ（logs/wind_logs.jsonl）へ追記保存されます。</p>
+    <p class="mut" style="margin:8px 0 0">※入力した風ログはみんなで共有するログとして保存され、風ログ一覧に反映されます。</p>
     <div id="lmsg" class="mut"></div>
   </div>
 </div>
@@ -738,7 +753,7 @@ function revealNickBox() {
   if (wasHidden && !nickPromptedOnce) {
     nickPromptedOnce = true;
     $("lnick").focus();
-    logMsg("ニックネーム欄を表示しました（空欄でも可）。もう一度「風ログを保存」を押すと送信します。");
+    logMsg("ニックネーム欄を表示しました（空欄でも可）。もう一度「風ログを保存する」を押すと送信します。");
     return true;
   }
   return false;
@@ -751,7 +766,7 @@ async function doSaveLog(record) {
   }
   const btn = $("savelog");
   btn.disabled = true;
-  logMsg("GitHub に風ログを保存中…");
+  logMsg("風ログを送信中…");
   try {
     const res = await fetch(WORKER_URL, {
       method: "POST",
@@ -764,7 +779,7 @@ async function doSaveLog(record) {
       logMsg(`❌ 保存できませんでした（${detail}）。`);
       return;
     }
-    logMsg(`✅ GitHub に保存されました（${data.log_id || record.log_id}）`);
+    logMsg(`✅ 風ログを保存しました（${data.log_id || record.log_id}）`);
   } catch (e) {
     logMsg(`❌ 通信エラーが発生しました（${e && e.message ? e.message : "ネットワークを確認してください"}）。`);
   } finally {
@@ -1168,476 +1183,4 @@ async function scanFaces(faceDet, onProgress) {
       tick();
     });
     going = false; v.pause(); v.playbackRate = 1; done += clips[i].dur;
-    all.push({ tracks: buildTracks(samples), ptab: hasRVFC ? ptab : null });
-  }
-  st.tracks = all.reduce((a, c) => a + c.tracks.length, 0);
-  return { tracks: all, stats: st };
-}
-function pAt(tab, t) {
-  if (!tab || !tab.length) return { x: 0, y: 0 };
-  const n = tab.length - 1;
-  if (t <= tab[0].t) return { x: tab[0].x, y: tab[0].y };
-  if (t >= tab[n].t) return { x: tab[n].x, y: tab[n].y };
-  let lo = 0, hi = n;
-  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (tab[mid].t <= t) lo = mid; else hi = mid; }
-  const a = tab[lo], b = tab[hi], u = (t - a.t) / ((b.t - a.t) || 1);
-  return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
-}
-function buildTracks(samples) {
-  const tracks = [];
-  samples.forEach(s => {
-    const used = new Set();
-    s.dets.forEach(d => {
-      let best = null, bd = Infinity;
-      tracks.forEach(tr => {
-        const o = tr.obs[tr.obs.length - 1];
-        if (used.has(tr) || s.t - o.t > 1.0) return;
-        const dd = Math.hypot((d.x - s.p.x) + d.w / 2 - ((o.x - o.px) + o.w / 2), (d.y - s.p.y) + d.h / 2 - ((o.y - o.py) + o.h / 2));
-        if (dd < Math.max(o.w, d.w) * 1.2 && dd < bd) { bd = dd; best = tr; }
-      });
-      const ob = { t: s.t, x: d.x, y: d.y, w: d.w, h: d.h, score: d.score, px: s.p.x, py: s.p.y };
-      if (best) { best.obs.push(ob); used.add(best); } else { const tr = { obs: [ob] }; tracks.push(tr); used.add(tr); }
-    });
-  });
-  return tracks.filter(tr => tr.obs.length >= 2 || tr.obs[0].score >= 0.6);
-}
-function facesAt(cd, t) {
-  const out = [], P = pAt(cd.ptab, t);
-  cd.tracks.forEach(tr => {
-    const o = tr.obs; let i = 0;
-    while (i < o.length && o[i].t <= t) i++;
-    const a = o[i - 1], b = o[i];
-    const fix = (q, w, h) => ({ x: q.x - q.px + P.x, y: q.y - q.py + P.y, w, h });
-    if (a && b && b.t - a.t <= 2.0) {
-      const u = (t - a.t) / ((b.t - a.t) || 1);
-      const ax = a.x - a.px, ay = a.y - a.py, bx = b.x - b.px, by = b.y - b.py;
-      out.push({ x: ax + (bx - ax) * u + P.x, y: ay + (by - ay) * u + P.y, w: a.w + (b.w - a.w) * u, h: a.h + (b.h - a.h) * u });
-    }
-    else if (a && t - a.t <= 1.0) out.push(fix(a, a.w, a.h));
-    else if (b && b.t - t <= 0.5) out.push(fix(b, b.w, b.h));
-  });
-  return out;
-}
-const _fb1 = document.createElement("canvas"), _fb2 = document.createElement("canvas");
-function blurFace(g, x, y, w, h) {
-  const cx = x + w / 2, cy = y + h / 2 - h * 0.05, rw = w * 1.7, rh = h * 1.9;
-  const CW = g.canvas.width, CH = g.canvas.height;
-  const rx = Math.max(0, Math.floor(cx - rw / 2)), ry = Math.max(0, Math.floor(cy - rh / 2));
-  const bw = Math.min(CW, Math.ceil(cx + rw / 2)) - rx, bh = Math.min(CH, Math.ceil(cy + rh / 2)) - ry;
-  if (bw < 4 || bh < 4) return;
-  const w1 = Math.max(4, Math.min(18, Math.round(bw / 8))), h1 = Math.max(4, Math.min(20, Math.round(bh / 8)));
-  const w2 = Math.max(3, Math.min(5, Math.round(bw / 32))), h2 = Math.max(3, Math.min(6, Math.round(bh / 32)));
-  _fb1.width = w1; _fb1.height = h1; const g1 = _fb1.getContext("2d"); g1.imageSmoothingEnabled = true; g1.drawImage(g.canvas, rx, ry, bw, bh, 0, 0, w1, h1);
-  _fb2.width = w2; _fb2.height = h2; const g2 = _fb2.getContext("2d"); g2.imageSmoothingEnabled = true; g2.drawImage(_fb1, 0, 0, w2, h2);
-  g.save(); g.beginPath(); g.ellipse(cx, cy, rw / 2, rh / 2, 0, 0, Math.PI * 2); g.clip();
-  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(_fb2, 0, 0, w2, h2, rx, ry, bw, bh);
-  g.restore();
-}
-
-const WING_NOTES = ["風速は個人的な感覚です。", "また、個人的感覚でWingサイズの場合こんな感じです。"];
-const WING_TIERS = [["4m/s未満", "✕", "b"], ["4-6m/s", "最大セット", "6"], ["6-8m/s", "5㎡", "5"], ["8-11m/s", "4㎡", "4"],
-                    ["11-14m/s", "3㎡", "3"], ["14-17m/s", "2.5㎡", "2"], ["18m/s以上", "2.0㎡", "1"]];
-function makeEndCard(W, H, cw) {
-  const two = W > H * 1.05;
-  const mc = document.createElement("canvas").getContext("2d");
-  let fs = Math.max(13, Math.round(Math.min(W, H) * 0.031)), lh, pad, colW, labW;
-  for (; ; fs--) {
-    pad = Math.round(fs * 0.7); lh = Math.round(fs * 1.4);
-    mc.font = `700 ${fs}px ${FONT}`;
-    labW = Math.max(...WING_TIERS.map(t => mc.measureText(t[0]).width));
-    const valW = Math.max(...WING_TIERS.map(t => mc.measureText(t[1]).width));
-    colW = fs * 1.1 + fs * 0.5 + labW + fs * 0.9 + valW;
-    mc.font = `${fs}px ${FONT}`;
-    const noteW = Math.max(...WING_NOTES.map(s => mc.measureText(s).width));
-    if (Math.max(noteW, two ? colW * 2 + fs : colW) + pad * 2 <= cw || fs <= 11) break;
-  }
-  const rows = two ? Math.ceil(WING_TIERS.length / 2) : WING_TIERS.length, gap = Math.round(fs * 0.3);
-  const h = pad * 2 + lh * (WING_NOTES.length + rows) + gap;
-  const cv = document.createElement("canvas"); cv.width = Math.round(cw); cv.height = h;
-  const g = cv.getContext("2d");
-  g.fillStyle = "rgba(236,239,241,.86)"; g.beginPath(); g.roundRect ? g.roundRect(0, 0, cv.width, h, 16) : g.rect(0, 0, cv.width, h); g.fill();
-  g.textBaseline = "middle"; g.textAlign = "left";
-  let y = pad + lh / 2;
-  g.fillStyle = "#111"; g.font = `${fs}px ${FONT}`;
-  WING_NOTES.forEach(s => { g.fillText(s, pad, y); y += lh; });
-  y += gap;
-  const x0 = (cv.width - (two ? colW * 2 + fs : colW)) / 2, dot = fs * 1.1;
-  WING_TIERS.forEach((t, i) => {
-    const col = two && i >= rows ? 1 : 0, row = two ? i % rows : i;
-    const x = x0 + col * (colW + fs), yy = y + row * lh;
-    g.beginPath(); g.arc(x + dot / 2, yy, dot * 0.36, 0, 7); g.fillStyle = LV[t[2]].c; g.fill();
-    g.strokeStyle = "#555"; g.lineWidth = Math.max(1, fs * 0.06); g.stroke();
-    g.fillStyle = "#111"; g.font = `700 ${fs}px ${FONT}`;
-    g.fillText(t[0], x + dot + fs * 0.5, yy);
-    g.fillText(t[1], x + dot + fs * 0.5 + labW + fs * 0.9, yy);
-  });
-  return { cv, h };
-}
-
-async function burn(dst, faceTracks) {
-  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream)
-    throw new Error("このブラウザは動画の書き出しに対応していません（iPhoneは新しいiOS（目安: 14.5以降）のSafariが必要です）");
-  const v = $("src");
-  const k = Math.min(1, 1080 / Math.min(clips[0].w, clips[0].h));
-  const W = Math.round(clips[0].w * k / 2) * 2, H = Math.round(clips[0].h * k / 2) * 2;
-  const c = $("cv"); c.width = W; c.height = H;
-  const ctx = c.getContext("2d");
-  const mk = () => { const x = document.createElement("canvas"); x.width = W; x.height = H; return x; };
-  const still = mk(), snap = mk(), vf = mk();
-  const vfg = vf.getContext("2d");
-
-  const stab = $("stab").checked ? makeStabilizer(W, H) : null;
-  const faceOn = !!faceTracks;
-  let ci = 0, lastKey = -1;
-  const fcount = { frames: 0, blurred: 0 };
-  const composeFrame = () => {
-    vfg.fillStyle = "#000"; vfg.fillRect(0, 0, W, H);
-    vfg.save();
-    if (stab) { vfg.translate(W / 2 + stab.st.dx, H / 2 + stab.st.dy); vfg.scale(STAB_ZOOM, STAB_ZOOM); vfg.translate(-W / 2, -H / 2); }
-    drawContain(vfg, v, v.videoWidth, v.videoHeight, W, H);
-    vfg.restore();
-    const faces = faceOn && faceTracks[ci] ? facesAt(faceTracks[ci], v.currentTime) : [];
-    if (faceOn) { fcount.frames++; if (faces.length) fcount.blurred++; }
-    if (faces.length && v.videoWidth) {
-      const cs = Math.min(W / v.videoWidth, H / v.videoHeight), ox = (W - v.videoWidth * cs) / 2, oy = (H - v.videoHeight * cs) / 2;
-      const z = stab ? STAB_ZOOM : 1, sx = stab ? stab.st.dx : 0, sy = stab ? stab.st.dy : 0;
-      faces.forEach(f => blurFace(vfg, W / 2 + sx + (ox + f.x * cs - W / 2) * z, H / 2 + sy + (oy + f.y * cs - H / 2) * z, f.w * cs * z, f.h * cs * z));
-    }
-  };
-  const updateFrame = () => {
-    if (v.readyState < 2 || v.currentTime === lastKey) return;
-    lastKey = v.currentTime;
-    if (stab) stab.update(v, v.currentTime);
-    composeFrame();
-  };
-
-  const pad = 12, side = 20, by = H * 0.08, maxW = W - 2 * (pad + side);
-  const cmts = clips.map((c, i) => (clipCmts[i] || "").split("\n").map(l => l.trim()).filter(Boolean).join("\n"));
-  const items = clips.map((c, i) => ({ idx: i, label: `${hmColon(c.t)} clip`, sep: i < clips.length - 1 ? " → " : "" }));
-  const fontN = n => `${n}px ${FONT}`, fontB = n => `700 ${n}px ${FONT}`;
-  const panelMax = H * 0.5;
-  let fs, lh, tlL, cmtLs, bw, wTitle, wTl;
-  for (let sc = 1; sc >= 0.5; sc -= 0.05) {
-    fs = Math.round(Math.min(W, H) * 0.045 * sc); lh = fs * 1.25;
-    ctx.font = fontN(fs);
-    wTitle = ctx.measureText(M.title).width;
-    cmtLs = cmts.map(c => c ? wrapO(ctx, c, maxW).map(l => l.s) : []);
-    ctx.font = fontB(fs); items.forEach(it => it.wB = ctx.measureText(it.label).width);
-    ctx.font = fontN(fs); items.forEach(it => it.wS = ctx.measureText(it.sep).width);
-    tlL = [[]]; let x = 0;
-    items.forEach(it => {
-      const w = it.wB + it.wS;
-      if (x > 0 && x + w > maxW) { tlL.push([]); x = 0; }
-      tlL[tlL.length - 1].push(it); x += w;
-    });
-    wTl = Math.max(...tlL.map(l => l.reduce((a, it) => a + it.wB + it.wS, 0)));
-    const maxRows = Math.max(...cmtLs.map(c => 1 + tlL.length + c.length));
-    if (wTitle <= maxW && by + maxRows * lh + pad - (lh - fs) <= panelMax) break;
-  }
-  {
-    ctx.font = fontN(fs);
-    const allowed = Math.floor((panelMax - by - pad + (lh - fs)) / lh);
-    cmtLs = cmtLs.map(c => {
-      const room = Math.max(0, allowed - 1 - tlL.length);
-      if (c.length <= room) return c;
-      const cut = c.slice(0, room);
-      if (cut.length) { let t = cut[cut.length - 1]; while (t && ctx.measureText(t + "…").width > maxW) t = t.slice(0, -1); cut[cut.length - 1] = t + "…"; }
-      return cut;
-    });
-  }
-  bw = Math.min(maxW, Math.max(wTitle, wTl, ...cmtLs.flat().map(t => ctx.measureText(t).width)));
-  const bx = (W - bw) / 2;
-  const rowsOf = i => 1 + tlL.length + cmtLs[i].length;
-  const bhOf = i => rowsOf(i) * lh + 2 * pad - (lh - fs);
-
-  const hasWind = HRS.some(h => wind[h]);
-  const titleBadgeH = hasWind ? Math.round(lh + pad * 1.2) : 0;
-  const gwMax = Math.min(W * 0.94, H * 0.84);
-  const GR = (500 + BANNER_H) / 1000;
-  const ec = hasWind ? makeEndCard(W, H, Math.round(Math.min(W * 0.94, gwMax))) : null;
-  const ecH = ec ? ec.h + 12 : 0;
-  const gy = by + titleBadgeH;
-  const gw = Math.max(120, Math.min(gwMax, (H - gy - ecH - H * 0.04) / GR));
-  const gx = (W - gw) / 2;
-  const ex = ec ? (W - ec.cv.width) / 2 : 0, ey = gy + gw * GR + 12;
-
-  const nData = HRS.filter(h => wind[h]).length;
-  const graphTotal = nData ? Math.max(GRAPH_SEC, nData * ARROW_STEP + CARD_SEC) : 0;
-  const cardAt = Math.max(nData * ARROW_STEP, graphTotal - CARD_SEC);
-  const tClips = INTRO_SEC + clips.reduce((a, c) => a + c.dur, 0) + GAP_EST * Math.max(0, clips.length - 1);
-  const total = tClips + graphTotal;
-  const gcs = []; for (let i = 0; i <= nData; i++) gcs.push(graphCanvas(gw, i));
-  const gDone = nData ? graphCanvas(gw, nData, false) : null;
-
-  const S = { mode: "still", idx: 0, trans: 0 };
-  let gStart = Infinity;
-  const drawSlide = p => {
-    const e = 1 - Math.pow(1 - p, 3), x = Math.round(W * (1 - e));
-    ctx.drawImage(snap, 0, 0);
-    ctx.fillStyle = `rgba(0,0,0,${0.5 * e})`; ctx.fillRect(0, 0, W, H);
-    ctx.save(); ctx.translate(x, 0);
-    ctx.shadowColor = "rgba(0,0,0,.7)"; ctx.shadowBlur = Math.round(W * 0.03); ctx.shadowOffsetX = -Math.round(W * 0.01);
-    ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
-    ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetX = 0;
-    ctx.drawImage(vf, 0, 0);
-    ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fillRect(0, 0, Math.max(3, Math.round(W * 0.005)), H);
-    ctx.restore();
-  };
-  const render = t => {
-    if (S.mode === "still") ctx.drawImage(still, 0, 0);
-    else if (S.mode === "video" && v.readyState >= 2) {
-      updateFrame();
-      const p = S.trans ? (performance.now() - S.trans) / TRANS_MS : 1;
-      if (p >= 1) { S.trans = 0; ctx.drawImage(vf, 0, 0); } else drawSlide(p);
-    }
-    else ctx.drawImage(snap, 0, 0);
-    const gt = t - gStart;
-    if (gt < 0) {
-      const i = S.idx;
-      ctx.textAlign = "left"; ctx.textBaseline = "top";
-      {
-        ctx.fillStyle = "rgba(236,239,241,.72)";
-        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx - pad, by - pad, bw + 2 * pad, bhOf(i), 12) : ctx.rect(bx - pad, by - pad, bw + 2 * pad, bhOf(i)); ctx.fill();
-        let r = 0;
-        ctx.font = fontN(fs); ctx.fillStyle = "#111";
-        ctx.fillText(M.title, bx, by + r++ * lh);
-        tlL.forEach(line => {
-          let x = bx; const y = by + r++ * lh;
-          line.forEach(it => {
-            const cur = it.idx === i;
-            ctx.font = cur ? fontB(fs) : fontN(fs); ctx.fillStyle = cur ? HILITE : "#555";
-            ctx.fillText(it.label, x, y); x += it.wB;
-            ctx.font = fontN(fs); ctx.fillStyle = "#555";
-            ctx.fillText(it.sep, x, y); x += it.wS;
-          });
-        });
-        ctx.font = fontN(fs); ctx.fillStyle = "#111";
-        cmtLs[i].forEach(tx => ctx.fillText(tx, bx, by + r++ * lh));
-      }
-    } else if (gcs[0]) {
-      ctx.textAlign = "left"; ctx.textBaseline = "top";
-      ctx.font = fontB(fs);
-      const tw = Math.min(maxW, ctx.measureText(M.title).width);
-      const tbx = (W - tw) / 2;
-      ctx.fillStyle = "rgba(236,239,241,.86)";
-      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(tbx - pad, by - pad / 2, tw + 2 * pad, lh + pad, 12) : ctx.rect(tbx - pad, by - pad / 2, tw + 2 * pad, lh + pad); ctx.fill();
-      ctx.fillStyle = "#111";
-      ctx.fillText(M.title, tbx, by + (lh - fs) / 2, maxW);
-
-      const n = Math.min(nData, Math.floor(gt / ARROW_STEP));
-      if (n === nData) ctx.drawImage(gDone, gx, gy + BANNER_H * gw / 1000);
-      else ctx.drawImage(gcs[n], gx, gy);
-      if (ec && gt >= cardAt) ctx.drawImage(ec.cv, ex, ey);
-    }
-  };
-
-  const stream = c.captureStream(30);
-  if (dst) dst.stream.getAudioTracks().forEach(t => stream.addTrack(t));
-  const mime = ["video/mp4;codecs=avc1.640028,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"]
-    .find(t => MediaRecorder.isTypeSupported(t)) || "";
-  const opt = { videoBitsPerSecond: 8e6 }; if (mime) opt.mimeType = mime;
-  const rec = new MediaRecorder(stream, opt);
-  const chunks = [];
-  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
-  const stopped = new Promise(r => rec.onstop = r);
-  let wl; try { navigator.wakeLock.request("screen").then(l => wl = l).catch(() => {}); } catch (e) {}
-
-  await loadClip(v, clips[0]);
-  v.muted = true;
-  try { await v.play(); } catch (e) {}
-  for (let i = 0; i < 70 && !(v.currentTime > 0.05 && v.readyState >= 2); i++) await sleep(30);
-  composeFrame();
-  still.getContext("2d").drawImage(vf, 0, 0);
-  v.pause(); await seekTo(v, 0);
-
-  S.mode = "still"; render(0);
-
-  let alive = true, t0 = 0;
-  const loop = () => {
-    if (!alive) return;
-    const t = (performance.now() - t0) / 1000;
-    render(t);
-    $("state").textContent = `処理中… ${Math.min(99, Math.round(t / total * 100))}%`;
-    requestAnimationFrame(loop);
-  };
-  rec.start(1000); t0 = performance.now(); loop();
-
-  await sleep(INTRO_SEC * 1000);
-  for (let i = 0; i < clips.length; i++) {
-    if (i > 0) { S.mode = "snap"; await loadClip(v, clips[i]); }
-    let ended = false; v.onended = () => ended = true;
-    v.muted = false;
-    try { await v.play(); } catch (e) { v.muted = true; await v.play(); }
-    if (i > 0) for (let n = 0; n < 70 && !(v.readyState >= 2 && v.currentTime > 0.03); n++) await sleep(30);
-    if (stab) stab.reset();
-    ci = i; lastKey = -1;
-    composeFrame(); lastKey = v.currentTime;
-    S.idx = i;
-    S.trans = i > 0 ? performance.now() : 0;
-    S.mode = "video";
-    let lastT = -1, lastMove = performance.now();
-    await new Promise(res => {
-      (function chk() {
-        if (ended || v.ended) return res();
-        if (v.currentTime !== lastT) { lastT = v.currentTime; lastMove = performance.now(); }
-        else if (performance.now() - lastMove > 10000) return res();
-        setTimeout(chk, 50);
-      })();
-    });
-    snap.getContext("2d").drawImage(vf, 0, 0);
-    S.mode = "snap";
-  }
-  v.onended = null; v.pause();
-  if (nData) { gStart = (performance.now() - t0) / 1000; await sleep(graphTotal * 1000); }
-  alive = false;
-  render(nData ? gStart + graphTotal : tClips);
-  await sleep(200);
-  rec.stop(); await stopped;
-  try { if (wl) wl.release(); } catch (e) {}
-  blob = new Blob(chunks, { type: rec.mimeType || "video/webm" });
-  diag = { stabOn: !!stab, stab: stab ? Object.assign({}, stab.stats) : null, faceOn, face: faceOn ? Object.assign({}, faceScan || {}, fcount) : null };
-}
-
-function ext() { return blob.type.includes("mp4") ? "mp4" : "webm"; }
-
-function diagText() {
-  const out = [], d = diag;
-  if (!d.stabOn) out.push("手ブレ補正: オフ");
-  else {
-    const s = d.stab, pct = s.frames ? Math.round(s.usable / s.frames * 100) : 0, avg = s.frames ? s.sum / s.frames : 0;
-    if (!s.frames) out.push("手ブレ補正: 画面の動きを調べられませんでした。");
-    else if (pct < 30) out.push(`手ブレ補正: 画面の動きを検出できたコマが ${pct}% だけでした（海や空だけで模様が少ない、または動きが大きすぎる可能性）。ほとんど補正されていません。`);
-    else out.push(`手ブレ補正: 動きを検出できたコマ ${pct}%、補正量は平均 ${avg.toFixed(1)}px（最大 ${s.max.toFixed(0)}px）` + (avg < 1.5 ? "。もともとの揺れが小さい（カメラ内の補正済みなど）ため、変化はわずかです。" : "。"));
-  }
-  if (!d.faceOn) out.push("顔のぼかし: オフ（または使えませんでした）");
-  else {
-    const f = d.face || {}, pct = f.frames ? Math.round(f.blurred / f.frames * 100) : 0;
-    if (f.errors && !f.samples) out.push(`顔のぼかし: 顔の検出でエラーが出ました（${f.lastError}）。ぼかされていません。`);
-    else if (!f.tracks) out.push(`顔のぼかし: 顔が見つかりませんでした（${f.samples || 0}か所を調べました）。顔が映っていなければ問題ありません。映っているのにぼかされていないときは、小さすぎる・横向き・後ろ向きなどが考えられます。プレビューで必ず確認してください。`);
-    else out.push(`顔のぼかし: ${f.samples}か所中${f.withFace}か所で顔を見つけ、動画の ${pct}% のコマでぼかしました。顔でない場所をぼかすこともあります。プレビューで必ず確認してください。（検出: ${f.kind || "?"}）`);
-  }
-  return out.join("\n");
-}
-function showResult() {
-  $("diag").textContent = diagText();
-  const url = URL.createObjectURL(blob);
-  $("out").src = url; $("out").play().catch(() => {});
-  if (!(tagsEdited && tagsFor === M.sp)) { $("h").value = hashtags(M.sp); tagsEdited = false; tagsFor = M.sp; }
-  $("save").href = url; $("save").download = `wind_${M.date.slice(0, 10).replace(/\//g, "")}.${ext()}`;
-  $("result").hidden = false; $("result").scrollIntoView();
-  saveSessSoon();
-}
-
-const spotShort = sp => sp.replace(/[（(][^）)]*[）)]/g, "").replace(/\s/g, "");
-const tagClean = s => String(s || "")
-  .normalize("NFKC")
-  .replace(/[（(][^）)]*[）)]/g, "")
-  .replace(/[^\p{L}\p{N}_]+/gu, "")
-  .trim();
-function spotTags(sp) {
-  const meta = SPOT_META.get(sp) || {};
-  const rawList = [sp, meta.en, meta.local];
-  const out = [];
-  const seen = new Set();
-  for (const r of rawList) {
-    const t = tagClean(r);
-    if (!t) continue;
-    const key = t.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    out.push("#" + t);
-  }
-  return out.join(" ");
-}
-const hashtags = sp => {
-  const st = spotTags(sp);
-  return `#WingFoil #WindSurfin #KiteSurfin #WIndFoil #Shorts${st ? " " + st : ""} #wing-log-goma`;
-};
-const copyTo = async (text, ok) => {
-  try { await navigator.clipboard.writeText(text); $("msg").textContent = ok; }
-  catch (e) { $("msg").textContent = "自動コピーできませんでした。欄を長押ししてコピーしてください。"; }
-};
-$("copyH").onclick = () => copyTo($("h").value.trim(), "ハッシュタグをコピーしました。");
-
-$("share").onclick = async () => {
-  const f = new File([blob], `wind.${ext()}`, { type: blob.type.split(";")[0] });
-  if (!navigator.canShare || !navigator.canShare({ files: [f] })) return alert("この端末では共有できません。「動画を端末に保存」からYouTubeアプリで追加してください。");
-  try { navigator.clipboard.writeText($("h").value.trim()).catch(() => {}); } catch (e) {}
-  $("msg").textContent = "ハッシュタグをコピー済みです。YouTubeの画面で貼り付けてください。";
-  try { await navigator.share({ files: [f], title: M.title, text: $("h").value.trim() }); } catch (e) {}
-};
-
-let token;
-$("api").onclick = () => {
-  if (token) return upload();
-  google.accounts.oauth2.initTokenClient({
-    client_id: CLIENT_ID, scope: "https://www.googleapis.com/auth/youtube.upload",
-    callback: r => { token = r.access_token; upload(); }
-  }).requestAccessToken();
-};
-async function upload() {
-  const type = blob.type.split(";")[0];
-  const T = M.title;
-  const meta = { snippet: { title: T, description: `${archiveText()}\n\n${$("h").value.trim()}`, tags: [T, "WingFoil"], categoryId: "17" },
-                 recordingDetails: { locationDescription: spotShort(M.sp) },
-                 status: { privacyStatus: $("priv").value, selfDeclaredMadeForKids: false } };
-  const init = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,recordingDetails", {
-    method: "POST",
-    headers: { Authorization: "Bearer " + token, "Content-Type": "application/json; charset=UTF-8",
-               "X-Upload-Content-Length": blob.size, "X-Upload-Content-Type": type },
-    body: JSON.stringify(meta)
-  });
-  if (!init.ok) { token = null; return alert("開始に失敗: " + init.status + " " + await init.text()); }
-  const xhr = new XMLHttpRequest();
-  xhr.open("PUT", init.headers.get("Location"));
-  xhr.setRequestHeader("Content-Type", type);
-  xhr.upload.onprogress = e => $("msg").textContent = `アップロード中… ${Math.round(e.loaded / e.total * 100)}%`;
-  xhr.onload = () => {
-    if (xhr.status >= 300) return $("msg").textContent = "失敗: " + xhr.status + " " + xhr.responseText;
-    const res = JSON.parse(xhr.responseText), st = res.status || {};
-    $("msg").textContent = `アップロード完了。指定: ${$("priv").value} / 応答: ${st.privacyStatus}。` +
-      (st.privacyStatus !== $("priv").value ? "指定と違う場合は未審査による非公開固定です。" : "") + "YouTube Studioで必ず確認してください。";
-  };
-  xhr.onerror = () => $("msg").textContent = "通信エラー";
-  xhr.send(blob);
-}
-
-["stab", "blurface"].forEach(id => {
-  const v = lsGet("wl_" + id); if (v !== null) $(id).checked = v === "1";
-  $(id).addEventListener("change", () => { lsSet("wl_" + id, $(id).checked ? "1" : "0"); if (id === "blurface") prepFace(); });
-});
-
-(async () => {
-  initTurnstile();
-  const restored = restoreSess();
-  try {
-    const parsed = await fetchPublicSpots();
-    SPOTS = parsed.all;
-    MAIN_SPOTS = parsed.main;
-    SPOT_META = parsed.metaMap;
-    $("spotLoadStatus").textContent = `スポット一覧（${SPOTS.length}件）を読み込みました`;
-    $("spotSearchBox").classList.toggle("hide", SPOTS.length === 0);
-  } catch (e) {
-    SPOTS = [];
-    MAIN_SPOTS = [];
-    SPOT_META = new Map();
-    $("spotLoadStatus").textContent = `スポット一覧を読み込めませんでした（${e.message}）。spots.json の公開設定や配置を確認してください。`;
-    $("spotSearchBox").classList.add("hide");
-  }
-
-  const savedLast = lsGet(LS_SPOT) || "";
-  lastAtLoad = isAllowedSpot(savedLast) ? savedLast : "";
-
-  if (restored && isAllowedSpot(restored.spot)) {
-    curSpot = restored.spot;
-  } else {
-    curSpot = lastAtLoad;
-  }
-
-  renderSpots();
-  if (restored) $("restored").classList.remove("hide");
-  sessReady = true;
-})();
-</script>
-</body>
-</html>
+    all.push({ tracks: buildTracks(samples),
