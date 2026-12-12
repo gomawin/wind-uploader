@@ -246,10 +246,15 @@ function tsHint(code) {
 }
 function tsStartWatch() {
   clearTimeout(tsTimer);
+  // 8秒：ボタンは出さずに「待てばOK」と伝える → 25秒：やり直しボタンを出す
   tsTimer = setTimeout(() => {
     if (turnstileToken) return;
-    tsSet("bad", "⏳ 通信が遅いようで、人間確認に時間がかかっています。このまま待つか、「もう一度確認する」を押してください。" + TS_NOTE, true);
-  }, 12000);
+    tsSet("", "⏳ 人間確認中です。通信が遅いと時間がかかります。もう少しお待ちください…" + TS_NOTE, false);
+    tsTimer = setTimeout(() => {
+      if (turnstileToken) return;
+      tsSet("bad", "⏳ 人間確認に時間がかかっています。多くは通信が遅いのが原因で、このまま待てば終わることもあります。長く変わらないときは「もう一度確認する」を押してください。やり直すとうまくいくことがあります。" + TS_NOTE, true);
+    }, 17000);
+  }, 8000);
 }
 function initTurnstile() {
   if (turnstileWidgetId !== null) return;
@@ -265,7 +270,7 @@ function initTurnstile() {
         sitekey: TURNSTILE_SITE_KEY,
         callback: token => { turnstileToken = token || ""; clearTimeout(tsTimer); tsSet("ok", "✅ 人間確認OK。風ログを共有できます。", false); },
         "expired-callback": () => { turnstileToken = ""; tsSet("", "🔒 人間確認をやり直しています…", false); tsStartWatch(); },
-        "error-callback": code => { turnstileToken = ""; clearTimeout(tsTimer); console.warn("Turnstile error", code); tsSet("bad", "⚠ 人間確認でエラーになりました（エラーコード: " + (code || "不明") + "）。" + tsHint(code) + "「もう一度確認する」を押してください。" + TS_NOTE, true); return true; }
+        "error-callback": code => { turnstileToken = ""; clearTimeout(tsTimer); console.warn("Turnstile error", code); tsSet("bad", "⚠ 人間確認でエラーになりました（エラーコード: " + (code || "不明") + "）。" + tsHint(code) + "通信が遅い・不安定なときに起きやすく、「もう一度確認する」を押すとうまくいくことがあります。" + TS_NOTE, true); return true; }
       });
     } catch (e) {
       tsSet("bad", "⚠ 人間確認を始められませんでした。「もう一度確認する」を押してください。" + TS_NOTE, true);
