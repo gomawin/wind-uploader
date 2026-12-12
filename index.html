@@ -175,7 +175,7 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
     <p class="mut" style="margin:10px 0 4px">ニックネーム（空欄可・端末に保存されます。入力後もう一度「風ログを共有」を押してください）</p>
     <input type="text" id="lnick" maxlength="30" placeholder="例: Goma">
   </div>
-  <div id="tsStatus" class="mut tsstat">🔒 人間確認（ボット対策）を準備中です…</div>
+  <div id="tsStatus" class="mut tsstat">🔒 人間確認（ボット対策）は、「風ログを共有する」を押すと自動で始まります。</div>
   <button type="button" id="tsRetry" class="sub hide">🔄 もう一度確認する</button>
   <div id="turnstileWidget" class="tsbox"></div>
   <button id="savelog">📝 風ログを共有する</button>
@@ -241,7 +241,7 @@ function tsHint(code) {
   if (c.startsWith("110100") || c.startsWith("110110") || c.startsWith("400020") || c.startsWith("400070")) return "サイトキーの設定に問題があります（サイト管理者の設定が必要です）。";
   if (c.startsWith("200500")) return "確認用の枠を表示できませんでした（広告ブロックや拡張機能が止めている可能性があります）。";
   if (c.startsWith("200100")) return "端末の日付・時刻がずれている可能性があります。";
-  if (/^(300|600)/.test(c)) return "ブラウザの確認に失敗しました（VPN・拡張機能・プライベートモードなどが影響することがあります）。";
+  if (/^(300|600)/.test(c)) return "お使いのブラウザで確認に失敗しました。広告ブロック等の拡張機能・VPN・追跡防止の設定をオフにするか、別のブラウザ（Chrome / Edge / Safari）やスマホの回線でお試しください。";
   return "";
 }
 function tsStartWatch() {
@@ -293,11 +293,14 @@ function retryTurnstile() {
   initTurnstile();
 }
 function resetTurnstile() {
+  // 合格証は1回しか使えないので、使ったら片付けて「待機」に戻す（次に共有を押したときに、また始める）
+  clearTimeout(tsTimer);
   turnstileToken = "";
-  if (window.turnstile && turnstileWidgetId !== null) {
-    try { window.turnstile.reset(turnstileWidgetId); } catch (e) {}
-    tsSet("", "🔒 次の送信に備えて、人間確認をやり直しています…", false); tsStartWatch();
-  }
+  try { if (window.turnstile && turnstileWidgetId !== null) window.turnstile.remove(turnstileWidgetId); } catch (e) {}
+  turnstileWidgetId = null; tsTries = 0;
+  $("turnstileWidget").replaceChildren();
+  $("tsRetry").classList.add("hide");
+  tsSet("", "🔒 人間確認（ボット対策）は、「風ログを共有する」を押すと自動で始まります。", false);
 }
 // 確認が終わるまで待つ（最大 ms ミリ秒）
 const waitToken = ms => new Promise(res => {
@@ -893,6 +896,7 @@ async function doSaveLog(record) {
   if (why) { logMsg(why); return; }
   const btn = $("savelog");
   saving = true;
+  let sent = false;
   btn.disabled = true; $("confYes").disabled = true;
   try {
     if (!turnstileToken) {
@@ -904,6 +908,7 @@ async function doSaveLog(record) {
       }
     }
     logMsg("風ログを送信中…（画面を閉じずにお待ちください）");
+    sent = true;
     const res = await fetch(WORKER_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -925,7 +930,7 @@ async function doSaveLog(record) {
   } finally {
     saving = false;
     btn.disabled = false; $("confYes").disabled = false;
-    resetTurnstile();
+    if (sent) resetTurnstile();
   }
 }
 
@@ -944,6 +949,7 @@ function askConfirm(rec) {
 
 $("savelog").onclick = async () => {
   if (saving) return;
+  initTurnstile();   // 共有を始めた人にだけ、人間確認を始める
   hideLogPanels();
   let rec;
   try { rec = await logPayload(); } catch (e) { logMsg(e.message); return; }
@@ -965,6 +971,7 @@ $("confYes").onclick = async () => {
   await doSaveLog(rec);
 };
 $("tsRetry").onclick = retryTurnstile;
+["lurl", "lnick"].forEach(id => $(id).addEventListener("focus", () => initTurnstile()));
 $("confNo").onclick = () => { pendingRec = null; $("saveConfirm").classList.add("hide"); logMsg("やめました。"); };
 
 const SESS_KEY = "wl_sess", SESS_MS = 5 * 60 * 1000;
@@ -1786,7 +1793,6 @@ async function upload() {
 });
 
 (async () => {
-  initTurnstile();
   const restored = restoreSess();
   try {
     const parsed = await fetchPublicSpots();
