@@ -234,6 +234,16 @@ function tsSet(kind, text, showRetry) {
   $("tsRetry").classList.toggle("hide", !showRetry);
 }
 const TS_NOTE = "（動画づくりには関係ありません。風ログを共有するときだけ必要です）";
+// エラーコードごとの原因の目安
+function tsHint(code) {
+  const c = String(code || "");
+  if (c.startsWith("110200")) return "このページのドメインが、Cloudflare側の許可リストに入っていません（サイト管理者の設定が必要です）。";
+  if (c.startsWith("110100") || c.startsWith("110110") || c.startsWith("400020") || c.startsWith("400070")) return "サイトキーの設定に問題があります（サイト管理者の設定が必要です）。";
+  if (c.startsWith("200500")) return "確認用の枠を表示できませんでした（広告ブロックや拡張機能が止めている可能性があります）。";
+  if (c.startsWith("200100")) return "端末の日付・時刻がずれている可能性があります。";
+  if (/^(300|600)/.test(c)) return "ブラウザの確認に失敗しました（VPN・拡張機能・プライベートモードなどが影響することがあります）。";
+  return "";
+}
 function tsStartWatch() {
   clearTimeout(tsTimer);
   tsTimer = setTimeout(() => {
@@ -253,10 +263,9 @@ function initTurnstile() {
     try {
       turnstileWidgetId = window.turnstile.render("#turnstileWidget", {
         sitekey: TURNSTILE_SITE_KEY,
-        appearance: "interaction-only",   // 操作が必要なときだけ表示
         callback: token => { turnstileToken = token || ""; clearTimeout(tsTimer); tsSet("ok", "✅ 人間確認OK。風ログを共有できます。", false); },
         "expired-callback": () => { turnstileToken = ""; tsSet("", "🔒 人間確認をやり直しています…", false); tsStartWatch(); },
-        "error-callback": () => { turnstileToken = ""; clearTimeout(tsTimer); tsSet("bad", "⚠ 人間確認でエラーになりました。通信状態を確認して、「もう一度確認する」を押してください。" + TS_NOTE, true); }
+        "error-callback": code => { turnstileToken = ""; clearTimeout(tsTimer); console.warn("Turnstile error", code); tsSet("bad", "⚠ 人間確認でエラーになりました（エラーコード: " + (code || "不明") + "）。" + tsHint(code) + "「もう一度確認する」を押してください。" + TS_NOTE, true); return true; }
       });
     } catch (e) {
       tsSet("bad", "⚠ 人間確認を始められませんでした。「もう一度確認する」を押してください。" + TS_NOTE, true);
