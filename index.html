@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>風情報アップローダー</title>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer onerror="window.__tsFail=1"></script>
 <style>
 :root{--bg:#f4f6f8;--fg:#14202b;--card:#fff;--ac:#0a7ea4;--bd:#cfd8dc;--mut:#5b6b77}
 @media(prefers-color-scheme:dark){:root{--bg:#10161c;--fg:#e8eef2;--card:#1a232b;--ac:#4cc3e8;--bd:#33424d;--mut:#9fb0bb}}
@@ -60,7 +60,10 @@ button.spstick{position:sticky;bottom:10px;background:var(--card);box-shadow:0 2
 .ask p{margin:0 0 4px;font-weight:600}
 label.opt{display:block;margin:8px 0 0;font-size:.95rem}
 label.opt input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
-.tsbox{margin-top:10px;min-height:65px}
+.tsbox{margin-top:6px}
+.tsstat{margin-top:10px;padding:8px 10px;border:1px dashed var(--bd);border-radius:8px;line-height:1.5}
+.tsstat.ok{border-color:#2e9e5b;border-style:solid}
+.tsstat.bad{border-color:#d9822b;border-style:solid}
 .intro{border:2px solid var(--ac)}
 .intro h2{color:var(--fg);font-size:1rem}
 .intro ul{margin:6px 0 8px;padding-left:1.2em;font-size:.92rem;line-height:1.55}
@@ -172,6 +175,8 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
     <p class="mut" style="margin:10px 0 4px">ニックネーム（空欄可・端末に保存されます。入力後もう一度「風ログを共有」を押してください）</p>
     <input type="text" id="lnick" maxlength="30" placeholder="例: Goma">
   </div>
+  <div id="tsStatus" class="mut tsstat">🔒 人間確認（ボット対策）を準備中です…</div>
+  <button type="button" id="tsRetry" class="sub hide">🔄 もう一度確認する</button>
   <div id="turnstileWidget" class="tsbox"></div>
   <button id="savelog">📝 風ログを共有する</button>
   <div id="urlAsk" class="ask hide">
@@ -220,6 +225,22 @@ const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")
 
 let turnstileWidgetId = null;
 let turnstileToken = "";
+let tsTimer = 0, tsTries = 0;
+// 人間確認の状態を、ユーザーに分かりやすく表示する
+function tsSet(kind, text, showRetry) {
+  const el = $("tsStatus"); if (!el) return;
+  el.className = "mut tsstat" + (kind === "ok" ? " ok" : kind === "bad" ? " bad" : "");
+  el.textContent = text;
+  $("tsRetry").classList.toggle("hide", !showRetry);
+}
+const TS_NOTE = "（動画づくりには関係ありません。風ログを共有するときだけ必要です）";
+function tsStartWatch() {
+  clearTimeout(tsTimer);
+  tsTimer = setTimeout(() => {
+    if (turnstileToken) return;
+    tsSet("bad", "⏳ 通信が遅いようで、人間確認に時間がかかっています。このまま待つか、「もう一度確認する」を押してください。" + TS_NOTE, true);
+  }, 12000);
+}
 function initTurnstile() {
   if (turnstileWidgetId !== null) return;
   if (!TURNSTILE_SITE_KEY || TURNSTILE_SITE_KEY.includes("貼り付け")) {
@@ -227,22 +248,53 @@ function initTurnstile() {
     return;
   }
   if (window.turnstile && typeof window.turnstile.render === "function") {
-    turnstileWidgetId = window.turnstile.render("#turnstileWidget", {
-      sitekey: TURNSTILE_SITE_KEY,
-      callback: token => { turnstileToken = token || ""; },
-      "expired-callback": () => { turnstileToken = ""; },
-      "error-callback": () => { turnstileToken = ""; }
-    });
+    tsSet("", "🔒 人間確認（ボット対策）中です。数秒〜数十秒かかることがあります。" + TS_NOTE, false);
+    tsStartWatch();
+    try {
+      turnstileWidgetId = window.turnstile.render("#turnstileWidget", {
+        sitekey: TURNSTILE_SITE_KEY,
+        appearance: "interaction-only",   // 操作が必要なときだけ表示
+        callback: token => { turnstileToken = token || ""; clearTimeout(tsTimer); tsSet("ok", "✅ 人間確認OK。風ログを共有できます。", false); },
+        "expired-callback": () => { turnstileToken = ""; tsSet("", "🔒 人間確認をやり直しています…", false); tsStartWatch(); },
+        "error-callback": () => { turnstileToken = ""; clearTimeout(tsTimer); tsSet("bad", "⚠ 人間確認でエラーになりました。通信状態を確認して、「もう一度確認する」を押してください。" + TS_NOTE, true); }
+      });
+    } catch (e) {
+      tsSet("bad", "⚠ 人間確認を始められませんでした。「もう一度確認する」を押してください。" + TS_NOTE, true);
+    }
+  } else if (window.__tsFail || ++tsTries > 60) {
+    tsSet("bad", "⚠ 人間確認の部品を読み込めませんでした（通信が遅い、または広告ブロック等で止められた可能性があります）。「もう一度確認する」を押してください。" + TS_NOTE, true);
   } else {
+    if (tsTries === 1) tsSet("", "🔒 人間確認（ボット対策）を準備中です…" + TS_NOTE, false);
     setTimeout(initTurnstile, 300);
   }
+}
+function retryTurnstile() {
+  clearTimeout(tsTimer);
+  turnstileToken = "";
+  try { if (window.turnstile && turnstileWidgetId !== null) window.turnstile.remove(turnstileWidgetId); } catch (e) {}
+  turnstileWidgetId = null; tsTries = 0; window.__tsFail = 0;
+  $("turnstileWidget").replaceChildren();
+  tsSet("", "🔒 もう一度、人間確認をしています…", false);
+  if (!(window.turnstile && typeof window.turnstile.render === "function")) {
+    const sc = document.createElement("script");
+    sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    sc.async = true; sc.onerror = () => { window.__tsFail = 1; };
+    document.head.appendChild(sc);
+  }
+  initTurnstile();
 }
 function resetTurnstile() {
   turnstileToken = "";
   if (window.turnstile && turnstileWidgetId !== null) {
     try { window.turnstile.reset(turnstileWidgetId); } catch (e) {}
+    tsSet("", "🔒 次の送信に備えて、人間確認をやり直しています…", false); tsStartWatch();
   }
 }
+// 確認が終わるまで待つ（最大 ms ミリ秒）
+const waitToken = ms => new Promise(res => {
+  const t0 = Date.now();
+  (function poll() { if (turnstileToken) return res(true); if (Date.now() - t0 > ms) return res(false); setTimeout(poll, 300); })();
+});
 
 if (CLIENT_ID) {
   $("api").classList.remove("hide"); $("priv").classList.remove("hide");
@@ -828,17 +880,21 @@ function markSaved(rec) {
 const hideLogPanels = () => { ["urlAsk", "saveConfirm", "logDone"].forEach(id => $(id).classList.add("hide")); };
 
 async function doSaveLog(record) {
-  if (!turnstileToken) {
-    logMsg("上の認証（人間確認）が完了するまで少し待ってから、もう一度押してください。");
-    return;
-  }
   const why = saveBlockReason(record);
   if (why) { logMsg(why); return; }
   const btn = $("savelog");
   saving = true;
   btn.disabled = true; $("confYes").disabled = true;
-  logMsg("風ログを送信中…（画面を閉じずにお待ちください）");
   try {
+    if (!turnstileToken) {
+      logMsg("⏳ 人間確認が終わるのを待っています…（最大30秒。終わり次第、自動で送信します）");
+      if (!(await waitToken(30000))) {
+        logMsg("人間確認が終わりませんでした。通信が遅い可能性があります。上の「もう一度確認する」を押してから、もう一度お試しください。");
+        $("tsRetry").classList.remove("hide");
+        return;
+      }
+    }
+    logMsg("風ログを送信中…（画面を閉じずにお待ちください）");
     const res = await fetch(WORKER_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -847,7 +903,7 @@ async function doSaveLog(record) {
     const data = await res.json().catch(() => null);
     if (!res.ok || !data || !data.ok) {
       const detail = (data && (data.detail || data.error)) || `HTTP ${res.status}`;
-      logMsg(`❌ 共有できませんでした（${detail}）。`);
+      logMsg(`❌ 共有できませんでした（${detail}）。もう一度お試しください。`);
       return;
     }
     markSaved(record);
@@ -899,6 +955,7 @@ $("confYes").onclick = async () => {
   $("saveConfirm").classList.add("hide");
   await doSaveLog(rec);
 };
+$("tsRetry").onclick = retryTurnstile;
 $("confNo").onclick = () => { pendingRec = null; $("saveConfirm").classList.add("hide"); logMsg("やめました。"); };
 
 const SESS_KEY = "wl_sess", SESS_MS = 5 * 60 * 1000;
