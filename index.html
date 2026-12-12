@@ -61,10 +61,29 @@ button.spstick{position:sticky;bottom:10px;background:var(--card);box-shadow:0 2
 label.opt{display:block;margin:8px 0 0;font-size:.95rem}
 label.opt input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
 .tsbox{margin-top:10px;min-height:65px}
+.intro{border:2px solid var(--ac)}
+.intro h2{color:var(--fg);font-size:1rem}
+.intro ul{margin:6px 0 8px;padding-left:1.2em;font-size:.92rem;line-height:1.55}
+.intro .both{font-size:.9rem;line-height:1.55;margin:8px 0}
+.intro .logbtn{margin-top:8px}
+a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10px;color:var(--ac);font-weight:600;text-align:center;text-decoration:none}
+.done{border:2px solid #2e9e5b;border-radius:10px;padding:10px;margin-top:8px}
+.done p{margin:0 0 4px;font-weight:600}
+.done a.logbtn{background:var(--ac);color:#fff;border-color:var(--ac)}
+.sum{white-space:pre-wrap;font-weight:400!important;font-size:.9rem;margin:4px 0 6px!important}
 </style>
 </head>
 <body>
 <h1>🌬 風情報アップローダー</h1>
+<div class="card intro">
+  <h2>このアプリでできること（無料・登録なし）</h2>
+  <ul>
+    <li><b>🎬 動画づくり</b>：顔ぼかし・ブレ補正・風グラフ・文字入れ・動画結合をして、YouTube・Facebook・TikTok・Instagram などに投稿できる動画を作れます。</li>
+    <li><b>📝 風ログの共有</b>：その日の風（時間別の風速・風向き）を、みんなの風ログ一覧に残せます。</li>
+  </ul>
+  <p class="both">どちらか片方だけでも、両方使ってもOKです。気軽に動画づくりに使ってください。そして、できれば風ログも共有してもらえるとうれしいです（みんなの情報が増えて、みんなの役に立ちます）。</p>
+  <a class="logbtn" href="https://gomawin.github.io/wind-uploader/log.html">📊 みんなの風ログを見る（log.html）</a>
+</div>
 <div id="restored" class="card hide" style="border-color:var(--ac)">
   <p class="mut" style="margin:0">5分以内に戻ってきたので、前の入力内容（場所・日付・コメント・風・ニックネーム・公開URL）を復元しました。動画は選び直してください（風ログの保存は、そのまま使えます）。</p>
   <button id="clearSess" class="sub">最初からやり直す</button>
@@ -115,28 +134,11 @@ label.opt input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
   <p class="mut" style="margin:0 0 8px">時間ごとに、上の段で風速（m/s）、下の段で風向きをタップして選びます。選ばない時間は出ません（—）。グラフには、風速を矢印の色、風向きを矢印の向きで焼き付けます。風向きは「風が吹いてくる方向」です（北西＝北西から吹く）。矢印は風が吹いていく向きで、上が北です。風向きを選ばない時間は、矢印の代わりに丸になります。動画では、グラフは最後の動画が終わったあとに6秒間出ます（動画は止まったままです）。最初は「0% Played」と矢印なしで、0.2秒ごとに矢印が1つずつ出て、%が増えます。矢印が全部出たあと、グラフの下に風速とWingサイズの目安を3秒間出します。</p>
   <div id="winds"></div>
   <div id="chart"></div>
-  <div id="logbox">
-    <p class="mut" style="margin:16px 0 4px">風ログ（wl3形式・スポット別・投稿者別の一覧や、今後のGFS予報比較用）</p>
-    <p class="mut" style="margin:10px 0 4px">公開URL（YouTubeやFacebookなど。公開後に貼ります。空欄でもOK）</p>
-    <input type="text" id="lurl" inputmode="url" placeholder="https://youtu.be/… や https://www.facebook.com/…">
-    <div id="nickBox" class="hide">
-      <p class="mut" style="margin:10px 0 4px">ニックネーム（空欄可・端末に保存されます。入力後もう一度「風ログを保存」を押してください）</p>
-      <input type="text" id="lnick" maxlength="30" placeholder="例: Goma">
-    </div>
-    <div id="turnstileWidget" class="tsbox"></div>
-    <button id="savelog">📝 風ログを保存（GitHubへ送信）</button>
-    <div id="urlAsk" class="ask hide">
-      <p>可能な場合は、YouTubeやFacebookなどの公開URLを指定してください。</p>
-      <button id="askSave" class="sub">公開URLを指定しないで保存する</button>
-      <button id="askBack">戻る</button>
-    </div>
-    <p class="mut" style="margin:8px 0 0">※ブラウザから直接 GitHub の風ログ（logs/wind_logs.jsonl）へ追記保存されます。</p>
-    <div id="lmsg" class="mut"></div>
-  </div>
 </div>
 
 <div class="card">
-  <button id="ok" disabled style="margin-top:0">文字とグラフを焼き付ける</button>
+  <h2>④ 動画をつくる</h2>
+  <button id="ok" disabled style="margin-top:0">🔥 文字とグラフを焼き付ける</button>
   <p class="mut" style="margin:8px 0 0">※処理は「冒頭の静止画3秒＋動画の合計の長さ」と同じ時間かかります。画面を消さず、このタブを開いたままにしてください。</p>
 </div>
 
@@ -146,18 +148,51 @@ label.opt input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
 </div>
 
 <div class="card" id="result" hidden>
-  <h2>④ 確認してアップロード</h2>
+  <h2>⑤ 確認してアップロード</h2>
   <video id="out" controls playsinline></video>
   <div id="diag" class="mut" style="white-space:pre-wrap;margin-top:6px"></div>
-  <p class="mut" style="margin:10px 0 4px">ハッシュタグ（直せます）</p>
+  <p class="mut" style="margin:10px 0 4px">ハッシュタグ（直せます。アップロード時に自動でコピーされます）</p>
   <textarea id="h" rows="3"></textarea>
   <button id="copyH" class="sub">ハッシュタグをコピー</button>
-  <button id="share">▶ YouTubeアプリに送る（おすすめ）</button>
+  <button id="share">📤 アプリにアップロード（YouTube・Facebook・TikTokなど）</button>
+  <p class="mut" style="margin:6px 0 0">共有画面で、投稿したいアプリ（YouTube / Facebook / TikTok / Instagram など）を選んでください。</p>
   <select id="priv" class="hide"><option value="private">非公開</option><option value="unlisted">限定公開</option><option value="public">公開</option></select>
-  <button id="api" class="hide">⬆ このアプリから直接アップロード（API）</button>
+  <button id="api" class="hide">⬆ YouTubeへ直接アップロード（API）</button>
   <a id="save" class="btn sub" style="background:transparent;color:var(--ac);border:1px solid var(--ac)">動画を端末に保存</a>
-  <p class="mut" style="margin:8px 0 0">iPhone: 「YouTubeアプリに送る」で共有先にYouTubeが出ないときは、共有画面の「ビデオを保存」で写真アプリに保存してから、YouTubeアプリで追加してください。</p>
+  <p class="mut" style="margin:8px 0 0">共有画面に投稿したいアプリが出ないときは、「動画を端末に保存」（iPhoneは共有画面の「ビデオを保存」）で写真アプリに保存してから、各アプリで動画を追加してください。</p>
   <div id="msg" class="mut"></div>
+</div>
+
+<div class="card" id="logbox">
+  <h2>⑥ 風ログを共有する（任意）</h2>
+  <p class="mut" style="margin:0 0 4px">上の③で選んだ風を、みんなの風ログ一覧（<a href="https://gomawin.github.io/wind-uploader/log.html">log.html</a>）に追加します。動画を作らずに、ログだけ共有してもOKです。</p>
+  <p class="mut" style="margin:10px 0 4px">公開URL（YouTubeやFacebookなど。投稿後に貼ります。空欄でもOK）</p>
+  <input type="text" id="lurl" inputmode="url" placeholder="https://youtu.be/… や https://www.facebook.com/…">
+  <div id="nickBox" class="hide">
+    <p class="mut" style="margin:10px 0 4px">ニックネーム（空欄可・端末に保存されます。入力後もう一度「風ログを共有」を押してください）</p>
+    <input type="text" id="lnick" maxlength="30" placeholder="例: Goma">
+  </div>
+  <div id="turnstileWidget" class="tsbox"></div>
+  <button id="savelog">📝 風ログを共有する</button>
+  <div id="urlAsk" class="ask hide">
+    <p>可能な場合は、YouTubeやFacebookなどの公開URLを指定してください。</p>
+    <button id="askSave" class="sub">公開URLを指定しないで進む</button>
+    <button id="askBack">戻る</button>
+  </div>
+  <div id="saveConfirm" class="ask hide">
+    <p>この内容で共有します。よろしいですか？</p>
+    <div id="confSum" class="mut sum"></div>
+    <button id="confYes">✅ はい、共有する（1回だけ）</button>
+    <button id="confNo" class="sub">やめる</button>
+  </div>
+  <div id="logDone" class="done hide">
+    <p>✅ 風ログを共有しました。ありがとうございます！</p>
+    <a class="logbtn" id="logLink" href="https://gomawin.github.io/wind-uploader/log.html" target="_blank" rel="noopener">📊 log.html で見る</a>
+    <p class="mut" style="font-weight:400;margin-top:6px">一覧に表示されるまで、数分かかることがあります。</p>
+  </div>
+  <p class="mut" style="margin:8px 0 0">※共有した風ログは、みんなが見られる風ログ一覧に追加されます。同じ内容の重複送信や、短時間の連続送信はできないようにしています。</p>
+  <div id="lmsg" class="mut"></div>
+  <a class="logbtn" href="https://gomawin.github.io/wind-uploader/log.html" style="margin-top:10px">📊 みんなの風ログを見る（log.html）</a>
 </div>
 
 <video id="src" playsinline webkit-playsinline preload="auto" class="vhid"></video>
@@ -168,9 +203,12 @@ const TURNSTILE_SITE_KEY = "0x4AAAAAAGp5_mwMPItnrjOa";
 const CLIENT_ID = "";
 const AUTHOR_HASH_SALT = "wl3_salt_2026_default";
 const SPOTS_URLS = [
+  "https://gomawin.github.io/wind-uploader/spots.json",
   "./spots.json",
-  "https://raw.githubusercontent.com/gomawin/wind-uploader/main/spots.json"
+  "https://raw.githubusercontent.com/gomawin/wind-uploader/main/spots.json",
+  "https://cdn.jsdelivr.net/gh/gomawin/wind-uploader@main/spots.json"
 ];
+const LS_SPOTS_CACHE = "wl_spots_cache";
 
 const WD = "日月火水木金土";
 const FONT = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP",Meiryo,sans-serif';
@@ -330,15 +368,21 @@ async function fetchPublicSpots() {
   for (const url of SPOTS_URLS) {
     try {
       const res = await fetch(url, { cache: "no-store" });
-      if (!res.ok) {
-        lastErr = `HTTP ${res.status}`;
-        continue;
-      }
-      return parseSportsJson(await res.text());
+      if (!res.ok) { lastErr = `HTTP ${res.status}`; continue; }
+      const txt = await res.text();
+      const parsed = parseSportsJson(txt);
+      if (!parsed.all.length) { lastErr = "スポットが0件でした"; continue; }
+      try { localStorage.setItem(LS_SPOTS_CACHE, txt); } catch (e) {}
+      return parsed;
     } catch (e) {
       lastErr = e && e.message ? e.message : "通信エラー";
     }
   }
+  // どこからも取れないとき：前回成功したときの一覧を使う
+  try {
+    const c = localStorage.getItem(LS_SPOTS_CACHE);
+    if (c) { const parsed = parseSportsJson(c); if (parsed.all.length) { parsed.fromCache = true; return parsed; } }
+  } catch (e) {}
   throw new Error(lastErr);
 }
 
@@ -480,13 +524,23 @@ const metaReady = (v, timeout) => new Promise((res, rej) => {
 const pad2 = n => String(n).padStart(2, "0");
 const hmText = d => `${pad2(d.getHours())}時${pad2(d.getMinutes())}分`;
 const hmColon = d => `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+let probeErr = "";
 const probe = url => new Promise(res => {
   const p = document.createElement("video");
   p.preload = "metadata"; p.muted = true; p.playsInline = true;
-  const done = d => { p.onloadedmetadata = p.onerror = null; p.removeAttribute("src"); p.load(); res(d); };
-  p.onloadedmetadata = () => done(isFinite(p.duration) && p.videoWidth ? { dur: p.duration, w: p.videoWidth, h: p.videoHeight } : null);
-  p.onerror = () => done(null);
-  setTimeout(() => done(null), 10000);
+  let fin = false, tm = 0;
+  const done = d => {
+    if (fin) return; fin = true; clearTimeout(tm);
+    p.onloadedmetadata = p.onloadeddata = p.onerror = p.ontimeupdate = null; p.removeAttribute("src"); p.load(); res(d);
+  };
+  const check = () => {
+    if (fin) return;
+    if (isFinite(p.duration) && p.videoWidth) return done({ dur: p.duration, w: p.videoWidth, h: p.videoHeight });
+    if (p.duration === Infinity) { p.ontimeupdate = () => { p.ontimeupdate = null; check(); }; try { p.currentTime = 1e7; } catch (e) {} }
+  };
+  p.onloadedmetadata = check; p.onloadeddata = check;
+  p.onerror = () => { probeErr = "コード" + (p.error ? p.error.code : "?"); done(null); };
+  tm = setTimeout(() => { probeErr = "時間切れ"; done(null); }, 30000);
   p.src = url;
 });
 $("file").onchange = async e => {
@@ -499,13 +553,14 @@ $("file").onchange = async e => {
   for (const f of files) {
     const r = await shotTime(f);
     const url = URL.createObjectURL(f);
+    probeErr = "";
     const m = await probe(url);
-    if (!m) { URL.revokeObjectURL(url); bad.push(f.name); continue; }
+    if (!m) { URL.revokeObjectURL(url); bad.push(`${f.name}（${probeErr || "再生できません"}）`); continue; }
     arr.push({ file: f, t: r ? r.t : new Date(f.lastModified || Date.now()), src: r ? r.src : "日時を取得できず", url, dur: m.dur, w: m.w, h: m.h });
   }
   arr.sort((a, b) => a.t - b.t);
   clips = arr;
-  if (!clips.length) { $("fname").textContent = "動画を読み込めませんでした。" + bad.join(", "); return; }
+  if (!clips.length) { $("fname").textContent = "動画を読み込めませんでした。" + bad.join(", ") + "\n※「コード4」は、この端末・ブラウザがその動画の形式（H.265/HEVCなど）を再生できない場合に出ます。別のブラウザ（Chrome/Edge/Safari）か、H.264で書き出した動画でお試しください。"; return; }
   const first = clips[0].t;
   const sum = clips.reduce((a, c) => a + c.dur, 0);
   let txt = clips.map((c, i) => `${i + 1}. ${c.t.getMonth() + 1}/${c.t.getDate()} ${hmText(c.t)} ${c.file.name}（${Math.round(c.dur)}秒・${c.src}）`).join("\n");
@@ -738,20 +793,51 @@ function revealNickBox() {
   if (wasHidden && !nickPromptedOnce) {
     nickPromptedOnce = true;
     $("lnick").focus();
-    logMsg("ニックネーム欄を表示しました（空欄でも可）。もう一度「風ログを保存」を押すと送信します。");
+    logMsg("ニックネーム欄を表示しました（空欄でも可）。もう一度「風ログを共有する」を押してください。");
     return true;
   }
   return false;
 }
+
+// ---- 風ログ共有：二重送信・連打・荒らし対策（端末側）
+const LS_SAVED = "wl_saved_sigs", LS_LASTSAVE = "wl_last_save", LS_DAY = "wl_day_count";
+const SAVE_COOLDOWN_MS = 60 * 1000;   // 連続送信は60秒あける
+const SAVE_DAY_MAX = 5;               // 1日（この端末）あたりの上限
+let saving = false;                   // 送信中フラグ（連打防止）
+const todayKey = () => new Date().toISOString().slice(0, 10);
+function savedSigs() { try { return JSON.parse(lsGet(LS_SAVED) || "[]"); } catch (e) { return []; } }
+function dayCount() { try { const o = JSON.parse(lsGet(LS_DAY) || "{}"); return o.d === todayKey() ? o.n : 0; } catch (e) { return 0; } }
+// 内容の指紋（時刻は含めない：同じ風を何度も送れないようにする）
+function logSig(rec) {
+  return [rec.date, rec.spot_id, JSON.stringify(rec.obs), rec.url, rec.note].join("|");
+}
+function saveBlockReason(rec) {
+  if (saving) return "送信中です。しばらくお待ちください。";
+  if (savedSigs().includes(logSig(rec))) return "この内容はすでに共有済みです。同じ内容は2回送れません。内容を変えるか、別の日のログを入力してください。";
+  const wait = SAVE_COOLDOWN_MS - (Date.now() - (+lsGet(LS_LASTSAVE) || 0));
+  if (wait > 0) return `続けて送れません。あと${Math.ceil(wait / 1000)}秒待ってください。`;
+  if (dayCount() >= SAVE_DAY_MAX) return `この端末からは1日${SAVE_DAY_MAX}件までです。また明日お願いします。`;
+  return "";
+}
+function markSaved(rec) {
+  const s = savedSigs(); s.push(logSig(rec));
+  lsSet(LS_SAVED, JSON.stringify(s.slice(-50)));
+  lsSet(LS_LASTSAVE, String(Date.now()));
+  lsSet(LS_DAY, JSON.stringify({ d: todayKey(), n: dayCount() + 1 }));
+}
+const hideLogPanels = () => { ["urlAsk", "saveConfirm", "logDone"].forEach(id => $(id).classList.add("hide")); };
 
 async function doSaveLog(record) {
   if (!turnstileToken) {
     logMsg("上の認証（人間確認）が完了するまで少し待ってから、もう一度押してください。");
     return;
   }
+  const why = saveBlockReason(record);
+  if (why) { logMsg(why); return; }
   const btn = $("savelog");
-  btn.disabled = true;
-  logMsg("GitHub に風ログを保存中…");
+  saving = true;
+  btn.disabled = true; $("confYes").disabled = true;
+  logMsg("風ログを送信中…（画面を閉じずにお待ちください）");
   try {
     const res = await fetch(WORKER_URL, {
       method: "POST",
@@ -761,33 +847,59 @@ async function doSaveLog(record) {
     const data = await res.json().catch(() => null);
     if (!res.ok || !data || !data.ok) {
       const detail = (data && (data.detail || data.error)) || `HTTP ${res.status}`;
-      logMsg(`❌ 保存できませんでした（${detail}）。`);
+      logMsg(`❌ 共有できませんでした（${detail}）。`);
       return;
     }
-    logMsg(`✅ GitHub に保存されました（${data.log_id || record.log_id}）`);
+    markSaved(record);
+    hideLogPanels();
+    $("logDone").classList.remove("hide");
+    $("logDone").scrollIntoView({ block: "nearest" });
+    logMsg(`✅ 共有しました（${data.log_id || record.log_id}）`);
   } catch (e) {
     logMsg(`❌ 通信エラーが発生しました（${e && e.message ? e.message : "ネットワークを確認してください"}）。`);
   } finally {
-    btn.disabled = false;
+    saving = false;
+    btn.disabled = false; $("confYes").disabled = false;
     resetTurnstile();
   }
 }
 
+// 最終確認パネル（押し間違い防止）
+let pendingRec = null;
+function askConfirm(rec) {
+  const why = saveBlockReason(rec);
+  if (why) { logMsg(why); return; }
+  pendingRec = rec;
+  const hrs = Object.keys(rec.obs).length;
+  $("confSum").textContent = `場所: ${rec.spot_name}\n日付: ${rec.date}\n風の記録: ${hrs}時間分\nニックネーム: ${rec.author.name}\n公開URL: ${rec.url || "（なし）"}`;
+  logMsg("");
+  $("saveConfirm").classList.remove("hide");
+  $("saveConfirm").scrollIntoView({ block: "nearest" });
+}
+
 $("savelog").onclick = async () => {
-  $("urlAsk").classList.add("hide");
+  if (saving) return;
+  hideLogPanels();
   let rec;
   try { rec = await logPayload(); } catch (e) { logMsg(e.message); return; }
   if (revealNickBox()) return;
   if (!$("lurl").value.trim()) { logMsg(""); $("urlAsk").classList.remove("hide"); return; }
-  await doSaveLog(rec);
+  askConfirm(rec);
 };
 $("askSave").onclick = async () => {
   $("urlAsk").classList.add("hide");
   let rec;
   try { rec = await logPayload(); } catch (e) { logMsg(e.message); return; }
-  await doSaveLog(rec);
+  askConfirm(rec);
 };
 $("askBack").onclick = () => { $("urlAsk").classList.add("hide"); $("lurl").focus(); };
+$("confYes").onclick = async () => {
+  if (saving || !pendingRec) return;
+  const rec = pendingRec; pendingRec = null;
+  $("saveConfirm").classList.add("hide");
+  await doSaveLog(rec);
+};
+$("confNo").onclick = () => { pendingRec = null; $("saveConfirm").classList.add("hide"); logMsg("やめました。"); };
 
 const SESS_KEY = "wl_sess", SESS_MS = 5 * 60 * 1000;
 let sessReady = false, noSave = false, sessTimer = 0, tagsEdited = false, tagsFor = "";
@@ -1561,9 +1673,9 @@ $("copyH").onclick = () => copyTo($("h").value.trim(), "ハッシュタグをコ
 
 $("share").onclick = async () => {
   const f = new File([blob], `wind.${ext()}`, { type: blob.type.split(";")[0] });
-  if (!navigator.canShare || !navigator.canShare({ files: [f] })) return alert("この端末では共有できません。「動画を端末に保存」からYouTubeアプリで追加してください。");
+  if (!navigator.canShare || !navigator.canShare({ files: [f] })) return alert("この端末では共有できません。「動画を端末に保存」で保存してから、投稿したいアプリ（YouTube・Facebook・TikTokなど）で追加してください。");
   try { navigator.clipboard.writeText($("h").value.trim()).catch(() => {}); } catch (e) {}
-  $("msg").textContent = "ハッシュタグをコピー済みです。YouTubeの画面で貼り付けてください。";
+  $("msg").textContent = "ハッシュタグをコピー済みです。投稿画面で貼り付けてください。";
   try { await navigator.share({ files: [f], title: M.title, text: $("h").value.trim() }); } catch (e) {}
 };
 
@@ -1615,7 +1727,7 @@ async function upload() {
     SPOTS = parsed.all;
     MAIN_SPOTS = parsed.main;
     SPOT_META = parsed.metaMap;
-    $("spotLoadStatus").textContent = `スポット一覧（${SPOTS.length}件）を読み込みました`;
+    $("spotLoadStatus").textContent = parsed.fromCache ? `ネットに接続できなかったため、前回のスポット一覧（${SPOTS.length}件）を使っています` : `スポット一覧（${SPOTS.length}件）を読み込みました`;
     $("spotSearchBox").classList.toggle("hide", SPOTS.length === 0);
   } catch (e) {
     SPOTS = [];
