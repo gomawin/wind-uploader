@@ -355,10 +355,23 @@ let curSpot = "";
 let lastAtLoad = "";
 const isAllowedSpot = name => typeof name === "string" && name.length > 0 && SPOTS.includes(name);
 const spotName = () => isAllowedSpot(curSpot) ? curSpot : "";
+
+function idToEnglish(id) {
+  const raw = String(id || "").trim();
+  if (!raw) return "";
+  return raw
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .split(" ")
+    .map(w => w ? w[0].toUpperCase() + w.slice(1) : "")
+    .join(" ");
+}
+
 const spotEnName = name => {
   const m = SPOT_META.get(name);
   if (!m) return name;
-  return m.en || m.local || name;
+  return m.en || m.idEn || m.local || name;
 };
 const spotIdOf = name => {
   const m = SPOT_META.get(name);
@@ -424,6 +437,7 @@ function parseSportsJson(raw) {
   for (const item of items) {
     let name = "";
     let id = "";
+    let idEn = "";
     let tz = "Asia/Tokyo";
     let isMain = false;
     let subLabel = "";
@@ -437,19 +451,21 @@ function parseSportsJson(raw) {
     } else if (item && typeof item === "object") {
       name = String(item.name ?? item.spot ?? item.label ?? item.title ?? item.ja ?? "").trim();
       id = pickFirstString(item, ["id", "spot_id", "slug", "code"]);
+      idEn = idToEnglish(id);
       tz = pickFirstString(item, ["tz", "timezone"]) || "Asia/Tokyo";
       isMain = Boolean(item.main ?? item.isMain ?? item.featured ?? false);
       enLabel = pickFirstString(item, ["name_en", "en", "english", "nameEn", "English", "en_name", "name_english"]);
       if (!enLabel && item.names && typeof item.names === "object") {
         enLabel = pickFirstString(item.names, ["en", "english", "English"]);
       }
-      if (!enLabel && /^[A-Za-z0-9\s\-.,'()/]+$/.test(id) && id.includes("_")) {
-        enLabel = id.split("_").map(w => w ? w[0].toUpperCase() + w.slice(1) : "").join(" ");
+      if (!enLabel && idEn) {
+        enLabel = idEn;
       }
       localLabel = pickFirstString(item, ["local", "name_local", "local_name", "native", "nameLocal", "現地語"]);
       const alt = enLabel || localLabel || pickFirstString(item, ["region", "country"]);
       if (alt && alt !== name) subLabel = alt;
       collectStrings(item, searchTokens);
+      if (idEn) searchTokens.push(idEn);
     }
     if (!name || seen.has(name)) continue;
     seen.add(name);
@@ -457,6 +473,7 @@ function parseSportsJson(raw) {
     if (isMain) main.push(name);
     metaMap.set(name, {
       id: id || name,
+      idEn,
       tz,
       sub: subLabel,
       en: enLabel,
@@ -700,7 +717,7 @@ function getMeta() {
   const sp = spotName(), date = dateStr();
   const overlayHeader = $("commonText").value.trim();
   const title = overlayHeader || `${$("date").value || date} ${spotEnName(sp)}`.trim();
-  return { sp, date, title, overlayHeader, tags: [title, "WingFoil"] };
+  return { sp, date, title, overlayHeader, tags: [title, "WingFoil", "Kitesurfing"] };
 }
 
 function wrapO(ctx, text, maxW) {
@@ -1733,7 +1750,6 @@ async function burn(dst, faceTracks) {
       const i = S.idx;
       ctx.textAlign = "left"; ctx.textBaseline = "top";
 
-      // 1. 全動画共通のヘッダー枠（薄いグレー・半透明で後ろの動画が見える）
       if (headLs.length > 0) {
         const rx = headBx - pad, ry = by - pad, rw = headBw + 2 * pad, rh = headBh;
         ctx.fillStyle = "rgba(225, 230, 235, 0.48)";
@@ -1747,7 +1763,6 @@ async function burn(dst, faceTracks) {
         ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
       }
 
-      // 2. 動画固有のコメント枠（共通枠とは分離し、左アクセントバー＋別枠で固有コメントであることを明示）
       if (cmtLs[i].length > 0) {
         const cbw = cmtBwOf(i), cbh = cmtBhOf(i);
         const cbx = (W - cbw) / 2;
@@ -1758,7 +1773,6 @@ async function burn(dst, faceTracks) {
         ctx.beginPath(); ctx.roundRect ? ctx.roundRect(rx, ry, rw, rh, 12) : ctx.rect(rx, ry, rw, rh); ctx.fill();
         ctx.strokeStyle = "rgba(255, 255, 255, 0.45)"; ctx.lineWidth = 1.5; ctx.stroke();
 
-        // 左端のアクセントバー（動画ごとの固有コメントであることを視覚的に区別）
         ctx.fillStyle = "#ff8c38";
         ctx.beginPath();
         ctx.roundRect ? ctx.roundRect(rx + 4, ry + 6, 5, Math.max(8, rh - 12), 3) : ctx.rect(rx + 4, ry + 6, 5, Math.max(8, rh - 12));
@@ -1909,19 +1923,19 @@ function windSummaryRange() {
 
 function generateTitleForLang(lang, sp, isoDate) {
   const meta = SPOT_META.get(sp) || {};
-  const spotLabel = lang === "ja" ? sp : (meta.en || meta.local || sp);
+  const spotLabel = lang === "ja" ? sp : (meta.en || meta.idEn || meta.local || sp);
   const wRange = windSummaryRange();
   const wEn = wRange ? ` [${wRange}]` : "";
   const wJa = wRange ? `（${wRange}）` : "";
   const templates = {
-    ja: `【${spotLabel}】${isoDate} 今日の風速・コンディション記録${wJa}｜ウイングフォイル・ウインドサーフィン`,
-    en: `${spotLabel} Wind & Conditions Report (${isoDate})${wEn} | WingFoil & Windsurf`,
-    de: `${spotLabel} Wind- & Spotbericht (${isoDate})${wEn} | WingFoil & Windsurfen`,
-    fr: `${spotLabel} Conditions & Vent (${isoDate})${wEn} | WingFoil & Windsurf`,
-    es: `${spotLabel} Reporte de Viento y Condiciones (${isoDate})${wEn} | WingFoil y Windsurf`,
-    it: `${spotLabel} Report Vento e Condizioni (${isoDate})${wEn} | WingFoil e Windsurf`,
-    pt: `${spotLabel} Condições e Vento (${isoDate})${wEn} | WingFoil e Windsurf`,
-    vi: `${spotLabel} Báo cáo Gió & Điều kiện (${isoDate})${wEn} | WingFoil & Lướt ván buồm`
+    ja: `【${spotLabel}】${isoDate} 今日の風速・コンディション記録${wJa}｜ウイングフォイル・ウインドサーフィン・カイトサーフィン`,
+    en: `${spotLabel} Wind & Conditions Report (${isoDate})${wEn} | WingFoil, Windsurf & Kitesurfing`,
+    de: `${spotLabel} Wind- & Spotbericht (${isoDate})${wEn} | WingFoil, Windsurfen & Kitesurfing`,
+    fr: `${spotLabel} Conditions & Vent (${isoDate})${wEn} | WingFoil, Windsurf & Kitesurfing`,
+    es: `${spotLabel} Reporte de Viento y Condiciones (${isoDate})${wEn} | WingFoil, Windsurf & Kitesurfing`,
+    it: `${spotLabel} Report Vento e Condizioni (${isoDate})${wEn} | WingFoil, Windsurf & Kitesurfing`,
+    pt: `${spotLabel} Condições e Vento (${isoDate})${wEn} | WingFoil, Windsurf & Kitesurfing`,
+    vi: `${spotLabel} Báo cáo Gió & Điều kiện (${isoDate})${wEn} | WingFoil, Windsurf & Kitesurfing`
   };
   return (templates[lang] || templates.en).slice(0, 100);
 }
@@ -1981,7 +1995,7 @@ const tagClean = s => String(s || "")
   .trim();
 function spotTags(sp) {
   const meta = SPOT_META.get(sp) || {};
-  const rawList = [sp, meta.en, meta.local];
+  const rawList = [sp, meta.en, meta.idEn, meta.local];
   const out = [];
   const seen = new Set();
   for (const r of rawList) {
