@@ -1,0 +1,22 @@
+{
+  "app.title": {
+    "ja": "風情報アップローダー",
+    "en": "Wind Info Uploader",
+    "de": "Wind-Info-Uploader",
+    "fr": "Chargeur d'infos vent",
+    "es": "Cargador de info de viento",
+    "it": "Uploader info vento",
+    "pt": "Enviador de info de vento",
+    "vi": "Trình tải thông tin gió"
+  },
+  "btn.generate": {
+    "ja": "文字とグラフを焼き付ける",
+    "en": "Burn Text & Graph",
+    "de": "Text & Grafik einbrennen",
+    "fr": "Incruster texte et graphique",
+    "es": "Grabar texto y gráfico",
+    "it": "Imprimi testo e grafico",
+    "pt": "Gravar texto e gráfico",
+    "vi": "Ghi chữ và biểu đồ"
+  }
+}

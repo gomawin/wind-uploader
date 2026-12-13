@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>風情報アップローダー</title>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer onerror="window.__tsFail=1"></script>
+<title data-i18n="page.title">風情報アップローダー</title>
+<script src="[https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit](https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit)" async defer onerror="window.__tsFail=1"></script>
 <style>
 :root{--bg:#f4f6f8;--fg:#14202b;--card:#fff;--ac:#0a7ea4;--bd:#cfd8dc;--mut:#5b6b77}
 @media(prefers-color-scheme:dark){:root{--bg:#10161c;--fg:#e8eef2;--card:#1a232b;--ac:#4cc3e8;--bd:#33424d;--mut:#9fb0bb}}
@@ -12,7 +12,11 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;padding:12px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:max(12px,env(safe-area-inset-bottom));background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;max-width:560px;margin-inline:auto;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:contain}
 button,.btn,label.wc,label.chip,label.opt{touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
-h1{font-size:1.2rem;margin:4px 0 12px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 12px}
+h1{font-size:1.2rem;margin:0}
+.langbar{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.langbar label{font-size:.82rem;color:var(--mut);white-space:nowrap}
+.langbar select{width:auto;padding:6px 8px;font-size:.88rem;border-radius:8px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
 .card h2{font-size:.95rem;margin:0 0 8px;color:var(--mut)}
 label.chip{display:inline-block;margin:0 6px 6px 0}
@@ -80,169 +84,204 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
 </style>
 </head>
 <body>
-<h1>🌬 風情報アップローダー</h1>
-<div class="card intro">
-  <h2>このアプリでできること（無料・登録なし）</h2>
-  <ul>
-    <li><b>🎬 動画づくり</b>：顔ぼかし・ブレ補正・風グラフ・文字入れ・動画結合を自動で行い、<b>ご自身のYouTube・Facebook・TikTok・Instagramなどのアカウントにそのまま投稿して楽しめる記録動画</b>を手軽に作成できます。編集の手間なく、ご自身のSNS発信やライディングの振り返りに活用できます。</li>
-    <li><b>📝 風ログの共有</b>：その日の風（時間別の風速・風向き）を、みんなの風ログ一覧に残せます。</li>
-  </ul>
-  <p class="both">どちらか片方だけでも、両方使ってもOKです。まずはご自身の動画づくりにお気軽にお使いください。そして、できれば風ログも共有してもらえるとうれしいです。</p>
-  <div class="welcome-note">
-    <b>💡 同じ日・同じスポットが重なっても大歓迎です！</b><br>
-    「すでに他の人が同じ日の同じ場所を投稿しているかも…」と遠慮する必要はありません。<b>風の強さや乗れた感覚は人によって違うからこそ、複数の記録が重なるほど現地のリアルな状況が分かりやすくなります。</b>ぜひ気軽にお寄せください！
+<div class="topbar">
+  <h1 data-i18n="app.heading">🌬 風情報アップローダー</h1>
+  <div class="langbar">
+    <label for="langSelect" data-i18n="lang.label">表示言語</label>
+    <select id="langSelect" aria-label="Language">
+      <option value="en">English</option>
+      <option value="de">Deutsch</option>
+      <option value="fr">Français</option>
+      <option value="es">Español</option>
+      <option value="it">Italiano</option>
+      <option value="pt">Português</option>
+      <option value="ja">日本語</option>
+      <option value="vi">Tiếng Việt</option>
+    </select>
   </div>
-  <a class="logbtn" href="https://gomawin.github.io/wind-uploader/log.html">📊 みんなの風ログを見る（log.html）</a>
 </div>
+
+<div class="card intro">
+  <h2 data-i18n="intro.title">このアプリでできること（無料・登録なし）</h2>
+  <ul>
+    <li><b data-i18n="intro.b1_head">🎬 動画づくり</b><span data-i18n="intro.b1_body">：顔ぼかし・ブレ補正・風グラフ・文字入れ・動画結合を自動で行い、ご自身のYouTube・Facebook・TikTok・Instagramなどのアカウントにそのまま投稿して楽しめる記録動画を手軽に作成できます。編集の手間なく、ご自身のSNS発信やライディングの振り返りに活用できます。</span></li>
+    <li><b data-i18n="intro.b2_head">📝 風ログの共有</b><span data-i18n="intro.b2_body">：その日の風（時間別の風速・風向き）を、みんなの風ログ一覧に残せます。</span></li>
+  </ul>
+  <p class="both" data-i18n="intro.both">どちらか片方だけでも、両方使ってもOKです。まずはご自身の動画づくりにお気軽にお使いください。そして、できれば風ログも共有してもらえるとうれしいです。</p>
+  <div class="welcome-note">
+    <b data-i18n="intro.dup_head">💡 同じ日・同じスポットが重なっても大歓迎です！</b><br>
+    <span data-i18n="intro.dup_body">「すでに他の人が同じ日の同じ場所を投稿しているかも…」と遠慮する必要はありません。風の強さや乗れた感覚は人によって違うからこそ、複数の記録が重なるほど現地のリアルな状況が分かりやすくなります。ぜひ気軽にお寄せください！</span>
+  </div>
+  <a class="logbtn" href="[https://gomawin.github.io/wind-uploader/log.html](https://gomawin.github.io/wind-uploader/log.html)" data-i18n="btn.view_log">📊 みんなの風ログを見る（log.html）</a>
+</div>
+
 <div id="restored" class="card hide" style="border-color:var(--ac)">
-  <p class="mut" style="margin:0">5分以内に戻ってきたので、前の入力内容（場所・日付・コメント・風・ニックネーム・公開URL）を復元しました。動画は選び直してください（風ログの保存は、そのまま使えます）。</p>
-  <button id="clearSess" class="sub">最初からやり直す</button>
+  <p class="mut" style="margin:0" data-i18n="restored.msg">5分以内に戻ってきたので、前の入力内容（場所・日付・コメント・風・ニックネーム・公開URL）を復元しました。動画は選び直してください（風ログの保存は、そのまま使えます）。</p>
+  <button id="clearSess" class="sub" data-i18n="btn.clear_sess">最初からやり直す</button>
 </div>
 
 <div class="card">
-  <h2>① 動画を選ぶ（複数選べます。撮影時刻の古い順に自動でつなぎます）</h2>
+  <h2 data-i18n="sec1.title">① 動画を選ぶ（複数選べます。撮影時刻の古い順に自動でつなぎます）</h2>
   <input type="file" id="file" accept="video/*" multiple style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0" aria-hidden="true">
-  <label for="file" class="btn" id="pick" style="margin-top:0;cursor:pointer">📂 動画の一覧から選ぶ（複数OK）</label>
+  <label for="file" class="btn" id="pick" style="margin-top:0;cursor:pointer" data-i18n="btn.pick_video">📂 動画の一覧から選ぶ（複数OK）</label>
   <div id="fname" class="mut" style="white-space:pre-wrap"></div>
-  <label class="opt"><input type="checkbox" id="stab" checked>手ブレ補正する<span class="mut">（画面の端が約9%ずつ切れます）</span></label>
-  <label class="opt"><input type="checkbox" id="blurface" checked>人の顔をぼかす<span class="mut">（ネット接続が必要です。小さい顔も探すので、時間がかかります。横顔・後ろ向き・とても小さい顔は見つからないことがあります）</span></label>
+  <label class="opt"><input type="checkbox" id="stab" checked><span data-i18n="opt.stab">手ブレ補正する</span><span class="mut" data-i18n="opt.stab_note">（画面の端が約9%ずつ切れます）</span></label>
+  <label class="opt"><input type="checkbox" id="blurface" checked><span data-i18n="opt.blurface">人の顔をぼかす</span><span class="mut" data-i18n="opt.blurface_note">（ネット接続が必要です。小さい顔も探すので、時間がかかります。横顔・後ろ向き・とても小さい顔は見つからないことがあります）</span></label>
   <div id="faceStatus" class="mut"></div>
 </div>
 
 <div class="card">
-  <h2>② 場所・日付・コメント</h2>
+  <h2 data-i18n="sec2.title">② 場所・日付・コメント</h2>
   <div id="spotUI">
-    <div id="spotLoadStatus" class="mut" style="margin-bottom:6px">スポット一覧を読み込み中…</div>
+    <div id="spotLoadStatus" class="mut" style="margin-bottom:6px" data-i18n="spot.loading">スポット一覧を読み込み中…</div>
     <div id="spotSearchBox" class="spsearch hide">
-      <input type="search" id="spotSearch" placeholder="スポット検索（日本語・English・現地語・国名など）" autocomplete="off" spellcheck="false">
-      <button type="button" id="spotSearchClear" class="sub hide">クリア</button>
+      <input type="search" id="spotSearch" data-i18n-ph="spot.search_ph" placeholder="スポット検索（日本語・English・現地語・国名など）" autocomplete="off" spellcheck="false">
+      <button type="button" id="spotSearchClear" class="sub hide" data-i18n="btn.clear">クリア</button>
     </div>
     <div id="spotSearchResBox" class="hide">
       <div id="spotSearchHead" class="sph">▼検索結果</div>
       <div id="spotSearchList" class="spg"></div>
     </div>
     <div id="spotDefaultBox">
-      <div id="spotLastBox" class="hide"><div class="sph">▼前回選択</div><div id="spotLast" class="spl"></div></div>
-      <div id="spotMainBox" class="hide"><div class="sph">▼主要スポット</div><div id="spotMain" class="spl"></div></div>
-      <button type="button" id="spotMore" class="sub hide">すべて表示</button>
+      <div id="spotLastBox" class="hide"><div class="sph" data-i18n="spot.last_head">▼前回選択</div><div id="spotLast" class="spl"></div></div>
+      <div id="spotMainBox" class="hide"><div class="sph" data-i18n="spot.main_head">▼主要スポット</div><div id="spotMain" class="spl"></div></div>
+      <button type="button" id="spotMore" class="sub hide" data-i18n="btn.show_all">すべて表示</button>
       <div id="spotAll" class="hide">
-        <div id="spotAllHead" class="sph">▼スポット一覧</div>
+        <div id="spotAllHead" class="sph" data-i18n="spot.all_head">▼スポット一覧</div>
         <div id="spotAllList" class="spg"></div>
-        <button type="button" id="spotLess" class="sub spstick">閉じる</button>
+        <button type="button" id="spotLess" class="sub spstick" data-i18n="btn.close">閉じる</button>
       </div>
     </div>
     <div id="spotCur" class="mut" style="margin-top:8px"></div>
   </div>
-  <p class="mut" style="margin:8px 0 4px">日付（いちばん古い動画の撮影日が自動で入ります）</p>
+  <p class="mut" style="margin:8px 0 4px" data-i18n="date.label">日付（いちばん古い動画の撮影日が自動で入ります）</p>
   <input type="date" id="date">
 
-  <p class="mut" style="margin:12px 0 4px"><b>全動画に共通で表示する文字</b>（デフォルトで英語の日付・スポット名が入ります。後ろに文字を足したり、日付・スポットを消したりできます。空欄なら表示しません）</p>
-  <textarea id="commonText" rows="2" placeholder="例: 2026-12-13 Tsukuihama 最高の一日！"></textarea>
+  <p class="mut" style="margin:12px 0 4px"><b data-i18n="common.label">全動画に共通で表示する文字</b><span data-i18n="common.hint">（デフォルトで英語の日付・スポット名が入ります。後ろに文字を足したり、日付・スポットを消したりできます。空欄なら表示しません）</span></p>
+  <textarea id="commonText" rows="2" placeholder="例: 2026-12-13 Tsukuihama"></textarea>
 
-  <p class="mut" style="margin:12px 0 4px"><b>動画ごとの固有コメント</b>（上部共通枠とは別の専用枠で表示されます。デフォルトで時刻の clip が入ります）</p>
+  <p class="mut" style="margin:12px 0 4px"><b data-i18n="perclip.label">動画ごとの固有コメント</b><span data-i18n="perclip.hint">（上部共通枠とは別の専用枠で表示されます。デフォルトで時刻の clip が入ります）</span></p>
   <div id="perclipBox"></div>
 </div>
 
 <div class="card">
-  <h2>③ 時間別の風（8〜18時・上段: kn ／ 下段: m/s と風向き）</h2>
-  <p class="mut" style="margin:0 0 8px">時間ごとに、上の段で風速（kn／下段にm/s併記）、下の段で風向きをタップして選びます。選ばない時間は出ません（—）。グラフには左軸にノット（kn）、右軸にメートル毎秒（m/s）を表示し、風速を矢印の色、風向きを矢印の向きで焼き付けます。風向きは「風が吹いてくる方向」です（北西＝北西から吹く）。矢印は風が吹いていく向きで、上が北です。動画では、グラフは最後の動画が終わったあとに6秒間出ます。</p>
+  <h2 data-i18n="sec3.title">③ 時間別の風（8〜18時・上段: kn ／ 下段: m/s と風向き）</h2>
+  <p class="mut" style="margin:0 0 8px" data-i18n="sec3.desc">時間ごとに、上の段で風速（kn／下段にm/s併記）、下の段で風向きをタップして選びます。選ばない時間は出ません（—）。グラフには左軸にノット（kn）、右軸にメートル毎秒（m/s）を表示し、風速を矢印の色、風向きを矢印の向きで焼き付けます。風向きは「風が吹いてくる方向」です（北西＝北西から吹く）。矢印は風が吹いていく向きで、上が北です。動画では、グラフは最後の動画が終わったあとに6秒間出ます。</p>
   <div id="winds"></div>
   <div id="chart"></div>
 </div>
 
 <div class="card">
-  <h2>④ 動画をつくる</h2>
-  <button id="ok" disabled style="margin-top:0">🔥 文字とグラフを焼き付ける</button>
-  <p class="mut" style="margin:8px 0 0">※処理は「冒頭の静止画3秒＋動画の合計の長さ」と同じ時間かかります。画面を消さず、このタブを開いたままにしてください。</p>
+  <h2 data-i18n="sec4.title">④ 動画をつくる</h2>
+  <button id="ok" disabled style="margin-top:0" data-i18n="btn.burn">🔥 文字とグラフを焼き付ける</button>
+  <p class="mut" style="margin:8px 0 0" data-i18n="sec4.note">※処理は「冒頭の静止画3秒＋動画の合計の長さ」と同じ時間かかります。画面を消さず、このタブを開いたままにしてください。</p>
 </div>
 
 <div class="card" id="work" hidden>
-  <h2 id="state">処理中…</h2>
+  <h2 id="state" data-i18n="work.default">処理中…</h2>
   <canvas id="cv"></canvas>
 </div>
 
 <div class="card" id="result" hidden>
-  <h2>⑤ 確認してアップロード</h2>
+  <h2 data-i18n="sec5.title">⑤ 確認してアップロード</h2>
   <video id="out" controls playsinline></video>
   <div id="diag" class="mut" style="white-space:pre-wrap;margin-top:6px"></div>
 
   <div id="localTitleBox">
-    <p class="mut" style="margin:12px 0 4px"><b id="localTitleLabel">投稿タイトル</b>（お使いの端末の言語で自動作成しました。自由に修正できます）</p>
+    <p class="mut" style="margin:12px 0 4px"><b id="localTitleLabel">投稿タイトル</b><span data-i18n="title.local_hint">（お使いの言語で自動作成しました。自由に修正できます）</span></p>
     <input type="text" id="vtitle" maxlength="100" placeholder="動画タイトル">
-    <button type="button" id="copyT" class="sub">📋 タイトルをコピー</button>
+    <button type="button" id="copyT" class="sub" data-i18n="btn.copy_title">📋 タイトルをコピー</button>
   </div>
 
   <div id="enTitleBox">
-    <p class="mut" style="margin:12px 0 4px"><b>英語タイトル（English）</b>（海外の視聴者向けに spots.json の英語名で自動作成しました。自由に修正できます）</p>
+    <p class="mut" style="margin:12px 0 4px"><b data-i18n="title.en_label">英語タイトル（English）</b><span data-i18n="title.en_hint">（海外の視聴者向けに spots.json の英語名で自動作成しました。自由に修正できます）</span></p>
     <input type="text" id="vtitleEn" maxlength="100" placeholder="English Title">
-    <button type="button" id="copyTEn" class="sub">📋 英語タイトルをコピー</button>
+    <button type="button" id="copyTEn" class="sub" data-i18n="btn.copy_title_en">📋 英語タイトルをコピー</button>
   </div>
 
-  <p class="mut" style="margin:12px 0 4px"><b>ハッシュタグ</b>（世界各国の人が見つけやすいよう8言語で自動作成しました。自由に修正できます）</p>
+  <p class="mut" style="margin:12px 0 4px"><b data-i18n="tags.label">ハッシュタグ</b><span data-i18n="tags.hint">（世界各国の人が見つけやすいよう8言語で自動作成しました。自由に修正できます）</span></p>
   <textarea id="h" rows="4"></textarea>
-  <button type="button" id="copyH" class="sub">📋 ハッシュタグをコピー</button>
+  <button type="button" id="copyH" class="sub" data-i18n="btn.copy_tags">📋 ハッシュタグをコピー</button>
 
-  <button id="share" style="margin-top:12px">📤 ご自身のSNSアプリに投稿（YouTube・Facebook・TikTokなど）</button>
-  <p class="mut" style="margin:6px 0 0">共有画面で、投稿したいアプリ（YouTube / Facebook / TikTok / Instagram など）を選んでください。</p>
+  <button id="share" style="margin-top:12px" data-i18n="btn.share">📤 ご自身のSNSアプリに投稿（YouTube・Facebook・TikTokなど）</button>
+  <p class="mut" style="margin:6px 0 0" data-i18n="share.hint">共有画面で、投稿したいアプリ（YouTube / Facebook / TikTok / Instagram など）を選んでください。</p>
   <select id="priv" class="hide"><option value="private">非公開</option><option value="unlisted">限定公開</option><option value="public">公開</option></select>
   <button id="api" class="hide">⬆ YouTubeへ直接アップロード（API）</button>
-  <a id="save" class="btn sub" style="background:transparent;color:var(--ac);border:1px solid var(--ac)">動画を端末に保存</a>
-  <p class="mut" style="margin:8px 0 0">共有画面に投稿したいアプリが出ないときは、「動画を端末に保存」（iPhoneは共有画面の「ビデオを保存」）で写真アプリに保存してから、各アプリで動画を追加してください。</p>
+  <a id="save" class="btn sub" style="background:transparent;color:var(--ac);border:1px solid var(--ac)" data-i18n="btn.save_local">動画を端末に保存</a>
+  <p class="mut" style="margin:8px 0 0" data-i18n="save.hint">共有画面に投稿したいアプリが出ないときは、「動画を端末に保存」（iPhoneは共有画面の「ビデオを保存」）で写真アプリに保存してから、各アプリで動画を追加してください。</p>
   <div id="msg" class="mut"></div>
 </div>
 
 <div class="card" id="logbox">
-  <h2>⑥ 風ログを共有する（任意）</h2>
-  <p class="mut" style="margin:0 0 6px">上の③で選んだ風を、みんなの風ログ一覧（<a href="https://gomawin.github.io/wind-uploader/log.html">log.html</a>）に追加します。動画を作らずに、ログだけ共有してもOKです。</p>
+  <h2 data-i18n="sec6.title">⑥ 風ログを共有する（任意）</h2>
+  <p class="mut" style="margin:0 0 6px" data-i18n="sec6.desc">上の③で選んだ風を、みんなの風ログ一覧（log.html）に追加します。動画を作らずに、ログだけ共有してもOKです。</p>
   <div class="welcome-note" style="margin:0 0 8px">
-    <b>🙌 同じ日・同じスポットが重なっていても投稿大歓迎！</b><br>
-    風の感じ方やセイル・ウイングの感覚は人それぞれ違います。同じ日の同じスポットでも、一人ひとりの体感データが増えるほどみんなの参考になりますので、ぜひそのまま共有してください。
+    <b data-i18n="intro.dup_head">💡 同じ日・同じスポットが重なっても大歓迎です！</b><br>
+    <span data-i18n="intro.dup_body">「すでに他の人が同じ日の同じ場所を投稿しているかも…」と遠慮する必要はありません。風の強さや乗れた感覚は人によって違うからこそ、複数の記録が重なるほど現地のリアルな状況が分かりやすくなります。ぜひ気軽にお寄せください！</span>
   </div>
-  <p class="mut" style="margin:10px 0 4px">公開URL（ご自身のYouTubeやFacebookなどに投稿したURL。空欄でもOK）</p>
-  <input type="text" id="lurl" inputmode="url" placeholder="https://youtu.be/… や https://www.facebook.com/…">
+  <p class="mut" style="margin:10px 0 4px" data-i18n="lurl.label">公開URL（ご自身のYouTubeやFacebookなどに投稿したURL。空欄でもOK）</p>
+  <input type="text" id="lurl" inputmode="url" placeholder="[https://youtu.be/](https://youtu.be/)… や [https://www.facebook.com/](https://www.facebook.com/)…">
   <div id="nickBox" class="hide">
-    <p class="mut" style="margin:10px 0 4px">ニックネーム（空欄可・端末に保存されます。入力後もう一度「風ログを共有」を押してください）</p>
+    <p class="mut" style="margin:10px 0 4px" data-i18n="lnick.label">ニックネーム（空欄可・端末に保存されます。入力後もう一度「風ログを共有」を押してください）</p>
     <input type="text" id="lnick" maxlength="30" placeholder="例: Goma">
   </div>
-  <div id="tsStatus" class="mut tsstat">🔒 人間確認（ボット対策）は、「風ログを共有する」を押すと自動で始まります。</div>
-  <button type="button" id="tsRetry" class="sub hide">🔄 もう一度確認する</button>
+  <div id="tsStatus" class="mut tsstat" data-i18n="ts.idle">🔒 人間確認（ボット対策）は、「風ログを共有する」を押すと自動で始まります。</div>
+  <button type="button" id="tsRetry" class="sub hide" data-i18n="btn.ts_retry">🔄 もう一度確認する</button>
   <div id="turnstileWidget" class="tsbox"></div>
-  <button id="savelog">📝 風ログを共有する</button>
+  <button id="savelog" data-i18n="btn.share_log">📝 風ログを共有する</button>
   <div id="urlAsk" class="ask hide">
-    <p>可能な場合は、YouTubeやFacebookなどの公開URLを指定してください。</p>
-    <button id="askSave" class="sub">公開URLを指定しないで進む</button>
-    <button id="askBack">戻る</button>
+    <p data-i18n="urlask.msg">可能な場合は、YouTubeやFacebookなどの公開URLを指定してください。</p>
+    <button id="askSave" class="sub" data-i18n="btn.urlask_skip">公開URLを指定しないで進む</button>
+    <button id="askBack" data-i18n="btn.back">戻る</button>
   </div>
   <div id="saveConfirm" class="ask hide">
-    <p>この内容で共有します。よろしいですか？</p>
+    <p data-i18n="conf.msg">この内容で共有します。よろしいですか？</p>
     <div id="confSum" class="mut sum"></div>
-    <button id="confYes">✅ はい、共有する（1回だけ）</button>
-    <button id="confNo" class="sub">やめる</button>
+    <button id="confYes" data-i18n="btn.conf_yes">✅ はい、共有する（1回だけ）</button>
+    <button id="confNo" class="sub" data-i18n="btn.cancel">やめる</button>
   </div>
   <div id="logDone" class="done hide">
-    <p>✅ 風ログを共有しました。ありがとうございます！</p>
-    <a class="logbtn" id="logLink" href="https://gomawin.github.io/wind-uploader/log.html" target="_blank" rel="noopener">📊 log.html で見る</a>
-    <p class="mut" style="font-weight:400;margin-top:6px">一覧に表示されるまで、数分かかることがあります。</p>
+    <p data-i18n="done.msg">✅ 風ログを共有しました。ありがとうございます！</p>
+    <a class="logbtn" id="logLink" href="[https://gomawin.github.io/wind-uploader/log.html](https://gomawin.github.io/wind-uploader/log.html)" target="_blank" rel="noopener" data-i18n="btn.view_log_short">📊 log.html で見る</a>
+    <p class="mut" style="font-weight:400;margin-top:6px" data-i18n="done.wait">一覧に表示されるまで、数分かかることがあります。</p>
   </div>
-  <p class="mut" style="margin:8px 0 0">※共有した風ログは、みんなが見られる風ログ一覧に追加されます。同じ内容の重複送信や、短時間の連続送信はできないようにしています。</p>
+  <p class="mut" style="margin:8px 0 0" data-i18n="sec6.foot">※共有した風ログは、みんなが見られる風ログ一覧に追加されます。同じ内容の重複送信や、短時間の連続送信はできないようにしています。</p>
   <div id="lmsg" class="mut"></div>
-  <a class="logbtn" href="https://gomawin.github.io/wind-uploader/log.html" style="margin-top:10px">📊 みんなの風ログを見る（log.html）</a>
+  <a class="logbtn" href="[https://gomawin.github.io/wind-uploader/log.html](https://gomawin.github.io/wind-uploader/log.html)" style="margin-top:10px" data-i18n="btn.view_log">📊 みんなの風ログを見る（log.html）</a>
 </div>
 
 <video id="src" playsinline webkit-playsinline preload="auto" class="vhid"></video>
 
 <script>
-const WORKER_URL = "https://wind-log-worker.longzhix709.workers.dev";
+const WORKER_URL = "[https://wind-log-worker.longzhix709.workers.dev](https://wind-log-worker.longzhix709.workers.dev)";
 const TURNSTILE_SITE_KEY = "0x4AAAAAAGp5_mwMPItnrjOa";
 const CLIENT_ID = "";
 const AUTHOR_HASH_SALT = "wl3_salt_2026_default";
 const SPOTS_URLS = [
-  "https://gomawin.github.io/wind-uploader/spots.json",
+  "[https://gomawin.github.io/wind-uploader/spots.json](https://gomawin.github.io/wind-uploader/spots.json)",
   "./spots.json",
-  "https://raw.githubusercontent.com/gomawin/wind-uploader/main/spots.json",
-  "https://cdn.jsdelivr.net/gh/gomawin/wind-uploader@main/spots.json"
+  "[https://raw.githubusercontent.com/gomawin/wind-uploader/main/spots.json](https://raw.githubusercontent.com/gomawin/wind-uploader/main/spots.json)",
+  "[https://cdn.jsdelivr.net/gh/gomawin/wind-uploader@main/spots.json](https://cdn.jsdelivr.net/gh/gomawin/wind-uploader@main/spots.json)"
+];
+const I18N_URLS = [
+  "[https://gomawin.github.io/wind-uploader/i18n.json](https://gomawin.github.io/wind-uploader/i18n.json)",
+  "./i18n.json"
 ];
 const LS_SPOTS_CACHE = "wl_spots_cache";
+const LS_I18N_CACHE = "wl_i18n_cache";
+const LS_LANG = "wl_lang";
+
+const SUPPORTED_LANGS = ["en", "de", "fr", "es", "it", "pt", "ja", "vi"];
+const LANG_NAMES = {
+  en: "English",
+  de: "Deutsch",
+  fr: "Français",
+  es: "Español",
+  it: "Italiano",
+  pt: "Português",
+  ja: "日本語",
+  vi: "Tiếng Việt"
+};
 
 const WD = "日月火水木金土";
 const FONT = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP",Meiryo,sans-serif';
@@ -251,6 +290,73 @@ let blob, M, clips = [];
 let clipCmts = [];
 let faceScan = null, diag = {};
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+
+function detectOSLang() {
+  const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+  const allowed = new Set(SUPPORTED_LANGS);
+  for (const l of langs) {
+    const code = String(l || "").toLowerCase().split("-")[0];
+    if (allowed.has(code)) return code;
+  }
+  return "en";
+}
+
+let I18N_DICT = {};
+let curLang = detectOSLang();
+
+function resolveInitialLang() {
+  const saved = lsGet(LS_LANG);
+  if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+  return detectOSLang();
+}
+
+function t(key, fallbackText) {
+  const entry = I18N_DICT && I18N_DICT[key];
+  if (entry && typeof entry === "object") {
+    return entry[curLang] ?? entry.en ?? entry.ja ?? fallbackText ?? "";
+  }
+  return fallbackText ?? "";
+}
+
+function applyI18nToDOM() {
+  document.documentElement.lang = curLang;
+  if ($("langSelect")) $("langSelect").value = curLang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    const val = t(key, el.textContent);
+    if (val) el.textContent = val;
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+    const key = el.getAttribute("data-i18n-ph");
+    const val = t(key, el.getAttribute("placeholder") || "");
+    if (val) el.setAttribute("placeholder", val);
+  });
+}
+
+async function loadI18n() {
+  for (const url of I18N_URLS) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) continue;
+      const json = await res.json();
+      if (json && typeof json === "object") {
+        I18N_DICT = json;
+        lsSet(LS_I18N_CACHE, JSON.stringify(json));
+        return;
+      }
+    } catch (e) {}
+  }
+  try {
+    const cached = lsGet(LS_I18N_CACHE);
+    if (cached) {
+      const json = JSON.parse(cached);
+      if (json && typeof json === "object") I18N_DICT = json;
+    }
+  } catch (e) {}
+}
 
 let turnstileWidgetId = null;
 let turnstileToken = "";
@@ -317,7 +423,7 @@ function retryTurnstile() {
   tsSet("", "🔒 もう一度、人間確認をしています…", false);
   if (!(window.turnstile && typeof window.turnstile.render === "function")) {
     const sc = document.createElement("script");
-    sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    sc.src = "[https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit](https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit)";
     sc.async = true; sc.onerror = () => { window.__tsFail = 1; };
     document.head.appendChild(sc);
   }
@@ -330,7 +436,7 @@ function resetTurnstile() {
   turnstileWidgetId = null; tsTries = 0;
   $("turnstileWidget").replaceChildren();
   $("tsRetry").classList.add("hide");
-  tsSet("", "🔒 人間確認（ボット対策）は、「風ログを共有する」を押すと自動で始まります。", false);
+  tsSet("", t("ts.idle", "🔒 人間確認（ボット対策）は、「風ログを共有する」を押すと自動で始まります。"), false);
 }
 const waitToken = ms => new Promise(res => {
   const t0 = Date.now();
@@ -339,7 +445,7 @@ const waitToken = ms => new Promise(res => {
 
 if (CLIENT_ID) {
   $("api").classList.remove("hide"); $("priv").classList.remove("hide");
-  const gs = document.createElement("script"); gs.src = "https://accounts.google.com/gsi/client"; gs.async = true; document.head.appendChild(gs);
+  const gs = document.createElement("script"); gs.src = "[https://accounts.google.com/gsi/client](https://accounts.google.com/gsi/client)"; gs.async = true; document.head.appendChild(gs);
 }
 
 let SPOTS = [];
@@ -349,8 +455,6 @@ const MAX_RENDER_ITEMS = 80;
 const LS_SPOT = "wl_spot_last";
 const LS_NICK = "wl_nick";
 const LS_CLIENT_UID = "wl_client_uid";
-const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 let curSpot = "";
 let lastAtLoad = "";
 const isAllowedSpot = name => typeof name === "string" && name.length > 0 && SPOTS.includes(name);
@@ -567,12 +671,12 @@ function renderSpots() {
 
     const listSpots = MAIN_SPOTS.length > 0 ? SPOTS.filter(s => !MAIN_SPOTS.includes(s)) : SPOTS;
     $("spotMore").classList.toggle("hide", listSpots.length === 0);
-    $("spotMore").textContent = `すべて表示（全${SPOTS.length}件）`;
+    $("spotMore").textContent = `${t("btn.show_all", "すべて表示")} (${SPOTS.length})`;
 
     if (listSpots.length > 0) {
       const shownList = listSpots.slice(0, MAX_RENDER_ITEMS);
       $("spotAllHead").textContent = listSpots.length > MAX_RENDER_ITEMS
-        ? `▼スポット一覧（${listSpots.length}件中 ${MAX_RENDER_ITEMS}件を表示・残りは上の検索で絞り込めます）`
+        ? `▼スポット一覧（${listSpots.length}件中 ${MAX_RENDER_ITEMS}件を表示）`
         : `▼スポット一覧（${listSpots.length}件）`;
       $("spotAllList").replaceChildren(...shownList.map(spotBtn));
     } else {
@@ -582,11 +686,11 @@ function renderSpots() {
   }
 
   if (!SPOTS.length) {
-    $("spotCur").textContent = "選択できるスポットがありません（spots.json を確認してください）";
+    $("spotCur").textContent = "spots.json";
   } else if (curSpot) {
-    $("spotCur").textContent = `選択中: ${curSpot}`;
+    $("spotCur").textContent = `${curSpot} (${spotEnName(curSpot)})`;
   } else {
-    $("spotCur").textContent = "場所を選んでください";
+    $("spotCur").textContent = "—";
   }
 }
 
@@ -654,7 +758,7 @@ const metaReady = (v, timeout) => new Promise((res, rej) => {
   if (v.readyState >= 1) return res();
   const t = setTimeout(() => rej(new Error("動画を読み込めません")), timeout);
   v.onloadedmetadata = () => { clearTimeout(t); v.onloadedmetadata = v.onerror = null; res(); };
-  v.onerror = () => { clearTimeout(t); v.onloadedmetadata = v.onerror = null; rej(new Error("動画を読み込めません（再生できない形式かもしれません）")); };
+  v.onerror = () => { clearTimeout(t); v.onloadedmetadata = v.onerror = null; rej(new Error("動画を読み込めません")); };
 });
 const pad2 = n => String(n).padStart(2, "0");
 const hmText = d => `${pad2(d.getHours())}時${pad2(d.getMinutes())}分`;
@@ -682,7 +786,7 @@ $("file").onchange = async e => {
   const files = [...e.target.files];
   if (!files.length) return;
   e.target.value = "";
-  $("ok").disabled = true; $("fname").textContent = "読み込み中…";
+  $("ok").disabled = true; $("fname").textContent = t("work.default", "処理中…");
   clips.forEach(c => URL.revokeObjectURL(c.url)); clips = [];
   const arr = [], bad = [];
   for (const f of files) {
@@ -690,19 +794,17 @@ $("file").onchange = async e => {
     const url = URL.createObjectURL(f);
     probeErr = "";
     const m = await probe(url);
-    if (!m) { URL.revokeObjectURL(url); bad.push(`${f.name}（${probeErr || "再生できません"}）`); continue; }
-    arr.push({ file: f, t: r ? r.t : new Date(f.lastModified || Date.now()), src: r ? r.src : "日時を取得できず", url, dur: m.dur, w: m.w, h: m.h });
+    if (!m) { URL.revokeObjectURL(url); bad.push(`${f.name} (${probeErr || "err"})`); continue; }
+    arr.push({ file: f, t: r ? r.t : new Date(f.lastModified || Date.now()), src: r ? r.src : "", url, dur: m.dur, w: m.w, h: m.h });
   }
   arr.sort((a, b) => a.t - b.t);
   clips = arr;
-  if (!clips.length) { $("fname").textContent = "動画を読み込めませんでした。" + bad.join(", ") + "\n※「コード4」は、この端末・ブラウザがその動画の形式（H.265/HEVCなど）を再生できない場合に出ます。別のブラウザ（Chrome/Edge/Safari）か、H.264で書き出した動画でお試しください。"; return; }
+  if (!clips.length) { $("fname").textContent = bad.join(", "); return; }
   const first = clips[0].t;
   const sum = clips.reduce((a, c) => a + c.dur, 0);
-  let txt = clips.map((c, i) => `${i + 1}. ${c.t.getMonth() + 1}/${c.t.getDate()} ${hmText(c.t)} ${c.file.name}（${Math.round(c.dur)}秒・${c.src}）`).join("\n");
-  txt += `\n合計 約${Math.round(sum)}秒（冒頭の静止画3秒と、最後のグラフ6秒を加えた長さで書き出します）`;
-  if (clips.some(c => c.src === "ファイルの日時" || c.src === "日時を取得できず")) txt += "\n※撮影時刻を取得できなかった動画があります。並び順と時刻を確認してください。";
-  if (new Set(clips.map(c => ymd(c.t))).size > 1) txt += "\n※日付が違う動画が混ざっています。日付は一番古い動画のものを使います。";
-  if (bad.length) txt += "\n※読み込めなかった動画: " + bad.join(", ");
+  let txt = clips.map((c, i) => `${i + 1}. ${c.t.getMonth() + 1}/${c.t.getDate()} ${hmColon(c.t)} ${c.file.name} (${Math.round(c.dur)}s)`).join("\n");
+  txt += `\nTotal ~${Math.round(sum)}s`;
+  if (bad.length) txt += "\nErr: " + bad.join(", ");
   $("fname").textContent = txt;
   clipCmts = clips.map(c => `${hmColon(c.t)} clip`);
   renderClipCmts();
@@ -717,7 +819,7 @@ function getMeta() {
   const sp = spotName(), date = dateStr();
   const overlayHeader = $("commonText").value.trim();
   const title = overlayHeader || `${$("date").value || date} ${spotEnName(sp)}`.trim();
-  return { sp, date, title, overlayHeader, tags: [title, "WingFoil", "Kitesurfing"] };
+  return { sp, date, title, overlayHeader, tags: [title, "WingFoil", "Windsurfing", "Kitesurfing"] };
 }
 
 function wrapO(ctx, text, maxW) {
@@ -737,14 +839,14 @@ function wrapO(ctx, text, maxW) {
 
 const HRS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
 const LV = {
-  w: { l: "0", kn: "0", v: 0.6, c: "#FFFFFF", r: "ほぼ0kn (0m/s)" },
-  b: { l: "0-4", kn: "0-8", v: 2.5, c: "#378ADD", r: "〜8kn (〜4m/s)" },
-  "6": { l: "4-6", kn: "8-12", v: 5, c: "#2E9E4F", r: "8〜12kn (4〜6m/s)" },
-  "5": { l: "6-8", kn: "12-16", v: 7, c: "#F2C200", r: "12〜16kn (6〜8m/s)" },
-  "4": { l: "8-11", kn: "16-22", v: 9.5, c: "#F28C1E", r: "16〜22kn (8〜11m/s)" },
-  "3": { l: "11-14", kn: "22-28", v: 12.5, c: "#E24B4A", r: "22〜28kn (11〜14m/s)" },
-  "2": { l: "14-17", kn: "28-34", v: 15.5, c: "#5A5A5A", r: "28〜34kn (14〜17m/s)" },
-  "1": { l: "18+", kn: "35+", v: 18.5, c: "#111111", r: "35kn〜 (18m/s〜)" }
+  w: { l: "0", kn: "0", v: 0.6, c: "#FFFFFF", r: "0kn (0m/s)" },
+  b: { l: "0-4", kn: "0-8", v: 2.5, c: "#378ADD", r: "~8kn (~4m/s)" },
+  "6": { l: "4-6", kn: "8-12", v: 5, c: "#2E9E4F", r: "8-12kn (4-6m/s)" },
+  "5": { l: "6-8", kn: "12-16", v: 7, c: "#F2C200", r: "12-16kn (6-8m/s)" },
+  "4": { l: "8-11", kn: "16-22", v: 9.5, c: "#F28C1E", r: "16-22kn (8-11m/s)" },
+  "3": { l: "11-14", kn: "22-28", v: 12.5, c: "#E24B4A", r: "22-28kn (11-14m/s)" },
+  "2": { l: "14-17", kn: "28-34", v: 15.5, c: "#5A5A5A", r: "28-34kn (14-17m/s)" },
+  "1": { l: "18+", kn: "35+", v: 18.5, c: "#111111", r: "35kn+ (18m/s+)" }
 };
 const VMAX = 20;
 const OPTS = [["w", "#14202b"], ["b", "#fff"], ["6", "#fff"], ["5", "#14202b"], ["4", "#14202b"], ["3", "#fff"], ["2", "#fff"], ["1", "#fff"]];
@@ -753,12 +855,12 @@ const DIRS = [["NW", "北西", 315], ["N", "北", 0], ["NE", "北東", 45], ["E"
               ["SE", "南東", 135], ["S", "南", 180], ["SW", "南西", 225], ["W", "西", 270]];
 const DIR = Object.fromEntries(DIRS.map(([k, l, a]) => [k, { l, a }]));
 const ARROW_DOWNWIND = true;
-const ARROW_NOTE = ARROW_DOWNWIND ? "矢印＝風の吹く向き（上が北）" : "矢印＝風の来る向き（上が北）";
+const ARROW_NOTE = ARROW_DOWNWIND ? "Arrow = downwind (top = N)" : "Arrow = wind from (top = N)";
 const arrowDeg = k => (DIR[k].a + (ARROW_DOWNWIND ? 180 : 0)) % 360;
 const ARROW = [[0, -27], [19, 0], [8, 0], [8, 27], [-8, 27], [-8, 0], [-19, 0]];
 const GX = h => 46 + (h - 8) * 26.8, GY = v => 266 - 250 * v / VMAX;
 
-$("winds").innerHTML = HRS.map(h => `<div class="hg"><div class="hh">${h}時<small>上段: 風速 kn（下段小字: m/s） ／ 下段: 風向</small></div><div class="wr wsr">` +
+$("winds").innerHTML = HRS.map(h => `<div class="hg"><div class="hh">${h}h<small>kn / m/s · dir</small></div><div class="wr wsr">` +
   OPTS.map(([k, tc]) => `<label class="wc" style="--c:${LV[k].c};--tc:${tc}"><input type="radio" name="w${h}" value="${k}"><span><b>${LV[k].kn}</b><small>${LV[k].l}</small></span></label>`).join("") +
   `<label class="wc" style="--c:var(--bd);--tc:var(--fg)"><input type="radio" name="w${h}" value="" checked><span><b>—</b><small>&nbsp;</small></span></label></div>` +
   `<div class="wr dr">` +
@@ -784,7 +886,7 @@ function renderChart() {
   const pts = sc => ARROW.map(([px, py]) => `${f(px * sc)},${f(py * sc)}`).join(" ");
   const tx = (x, y, s, a, sz, st, w) => `<text x="${f(x)}" y="${f(y)}" text-anchor="${a}" font-size="${sz}"${w ? ' font-weight="500"' : ""} style="fill:var(--${st})">${s}</text>`;
   const L_X = 46, R_X = 314;
-  let o = `<svg viewBox="0 0 416 322" width="100%" role="img" aria-label="時間別の風の強さと風向きのグラフ">`;
+  let o = `<svg viewBox="0 0 416 322" width="100%" role="img" aria-label="Wind chart">`;
   [4, 6, 8, 11, 14, 18].forEach(v => o += `<line x1="${L_X}" y1="${f(GY(v))}" x2="${R_X}" y2="${f(GY(v))}" stroke-dasharray="3 3" style="stroke:var(--bd)"/>`);
   o += `<path d="M${L_X} 16V266H${R_X}V16" fill="none" style="stroke:var(--mut)"/>`;
   TICK_LEVELS.forEach(tk => {
@@ -795,7 +897,7 @@ function renderChart() {
   o += tx(R_X + 4, 10, "m/s", "start", 11, "mut");
   o += tx(412, 316, ARROW_NOTE, "end", 10, "mut");
   HRS.forEach(h => o += tx(GX(h), 284, h, "middle", 11, "mut"));
-  o += tx((L_X + R_X) / 2, 302, "時", "middle", 11, "mut");
+  o += tx((L_X + R_X) / 2, 302, "h", "middle", 11, "mut");
   let run = [];
   const flush = () => {
     if (run.length > 1) o += `<polyline points="${run.join(" ")}" fill="none" stroke-width="1.5" stroke-linejoin="round" style="stroke:var(--mut)"/>`;
@@ -829,11 +931,10 @@ function activeClipCmtsText() {
 
 function archiveText() {
   const m = getMeta();
-  const rows = HRS.map(h => `${h}時 ${wind[h] ? LV[wind[h]].r : "-"}${dir[h] ? ` 風向:${DIR[dir[h]].l}` : ""}`);
-  if (HRS.some(h => dir[h])) rows.push("※風向は、風が吹いてくる方向");
+  const rows = HRS.map(h => `${h}h ${wind[h] ? LV[wind[h]].r : "-"}${dir[h] ? ` (${DIR[dir[h]].l})` : ""}`);
   const cmtBlock = activeClipCmtsText();
-  const times = clips.length ? `\n\n[映像の時刻]\n${clips.map(c => hmText(c.t) + "の様子").join("\n")}` : "";
-  return `日付: ${m.date}\n場所: ${m.sp || "（未入力）"}\n\n[コメント]\n${cmtBlock || "（なし）"}${times}\n\n[風（時間別）]\n${rows.join("\n")}`;
+  const times = clips.length ? `\n\n[Clips]\n${clips.map(c => hmColon(c.t)).join("\n")}` : "";
+  return `Date: ${m.date}\nSpot: ${m.sp || "-"}\n\n[Notes]\n${cmtBlock || "-"}${times}\n\n[Wind]\n${rows.join("\n")}`;
 }
 
 const LOG_VER = "wl3";
@@ -871,10 +972,10 @@ function buildObsMap(wMap, dMap) {
   for (const h of HRS) {
     const k = wMap[h];
     if (!k) continue;
-    if (!(k in LV)) throw new Error("風の値が不正です。");
+    if (!(k in LV)) throw new Error("Invalid wind value.");
     const entry = { lv: k, ms_est: LV[k].v };
     if (dMap[h]) {
-      if (!(dMap[h] in DIR)) throw new Error("風向の値が不正です。");
+      if (!(dMap[h] in DIR)) throw new Error("Invalid direction value.");
       entry.dir = dMap[h];
     }
     obs[String(h)] = entry;
@@ -883,16 +984,16 @@ function buildObsMap(wMap, dMap) {
 }
 
 async function buildLogRecord(o) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date || "")) throw new Error("日付を入れてください。");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date || "")) throw new Error("Date required.");
   const spotNameVal = logClean(o.spotName, 60);
-  if (!spotNameVal || !isAllowedSpot(spotNameVal)) throw new Error("spots.json から場所を選んでください。");
+  if (!spotNameVal || !isAllowedSpot(spotNameVal)) throw new Error("Select a spot from spots.json.");
   const obs = buildObsMap(o.wind || {}, o.dir || {});
-  if (!Object.keys(obs).length) throw new Error("風を1つ以上選んでください。");
+  if (!Object.keys(obs).length) throw new Error("Select at least one wind hour.");
   const url = String(o.url || "").trim();
   if (url && (!isPublicUrl(url) || url.length > 200)) {
-    throw new Error("公開URLの形式ではありません（https:// で始まるURLを入れてください）。空欄にするか、貼り直してください。");
+    throw new Error("Invalid URL (must start with https://).");
   }
-  const nick = logClean(o.nickname, 30) || "匿名";
+  const nick = logClean(o.nickname, 30) || "Anon";
   const idHash = await computeAuthorHash();
   const timeHM = /^\d{4}$/.test(o.time || "") ? o.time : "";
   const spotId = logClean(o.spotId || spotIdOf(spotNameVal), 60);
@@ -945,7 +1046,7 @@ function revealNickBox() {
   if (wasHidden && !nickPromptedOnce) {
     nickPromptedOnce = true;
     $("lnick").focus();
-    logMsg("ニックネーム欄を表示しました（空欄でも可）。もう一度「風ログを共有する」を押してください。");
+    logMsg(t("lnick.label", "Nickname"));
     return true;
   }
   return false;
@@ -962,11 +1063,11 @@ function logSig(rec) {
   return [rec.date, rec.spot_id, JSON.stringify(rec.obs), rec.url, rec.note].join("|");
 }
 function saveBlockReason(rec) {
-  if (saving) return "送信中です。しばらくお待ちください。";
-  if (savedSigs().includes(logSig(rec))) return "この内容はすでに共有済みです。同じ内容は2回送れません。内容を変えるか、別の日のログを入力してください。";
+  if (saving) return t("work.default", "Processing…");
+  if (savedSigs().includes(logSig(rec))) return "Duplicate log.";
   const wait = SAVE_COOLDOWN_MS - (Date.now() - (+lsGet(LS_LASTSAVE) || 0));
-  if (wait > 0) return `続けて送れません。あと${Math.ceil(wait / 1000)}秒待ってください。`;
-  if (dayCount() >= SAVE_DAY_MAX) return `この端末からは1日${SAVE_DAY_MAX}件までです。また明日お願いします。`;
+  if (wait > 0) return `Wait ${Math.ceil(wait / 1000)}s.`;
+  if (dayCount() >= SAVE_DAY_MAX) return `Daily limit (${SAVE_DAY_MAX}) reached.`;
   return "";
 }
 function markSaved(rec) {
@@ -986,14 +1087,14 @@ async function doSaveLog(record) {
   btn.disabled = true; $("confYes").disabled = true;
   try {
     if (!turnstileToken) {
-      logMsg("⏳ 人間確認が終わるのを待っています…（最大30秒。終わり次第、自動で送信します）");
+      logMsg("⏳ …");
       if (!(await waitToken(30000))) {
-        logMsg("人間確認が終わりませんでした。通信が遅い可能性があります。上の「もう一度確認する」を押してから、もう一度お試しください。");
+        logMsg("Timeout.");
         $("tsRetry").classList.remove("hide");
         return;
       }
     }
-    logMsg("風ログを送信中…（画面を閉じずにお待ちください）");
+    logMsg(t("work.default", "Processing…"));
     sent = true;
     const res = await fetch(WORKER_URL, {
       method: "POST",
@@ -1003,16 +1104,16 @@ async function doSaveLog(record) {
     const data = await res.json().catch(() => null);
     if (!res.ok || !data || !data.ok) {
       const detail = (data && (data.detail || data.error)) || `HTTP ${res.status}`;
-      logMsg(`❌ 共有できませんでした（${detail}）。もう一度お試しください。`);
+      logMsg(`Error: ${detail}`);
       return;
     }
     markSaved(record);
     hideLogPanels();
     $("logDone").classList.remove("hide");
     $("logDone").scrollIntoView({ block: "nearest" });
-    logMsg(`✅ 共有しました（${data.log_id || record.log_id}）`);
+    logMsg(`OK (${data.log_id || record.log_id})`);
   } catch (e) {
-    logMsg(`❌ 通信エラーが発生しました（${e && e.message ? e.message : "ネットワークを確認してください"}）。`);
+    logMsg(`Network error: ${e && e.message ? e.message : ""}`);
   } finally {
     saving = false;
     btn.disabled = false; $("confYes").disabled = false;
@@ -1026,7 +1127,7 @@ function askConfirm(rec) {
   if (why) { logMsg(why); return; }
   pendingRec = rec;
   const hrs = Object.keys(rec.obs).length;
-  $("confSum").textContent = `場所: ${rec.spot_name}\n日付: ${rec.date}\n風の記録: ${hrs}時間分\nニックネーム: ${rec.author.name}\n公開URL: ${rec.url || "（なし）"}`;
+  $("confSum").textContent = `Spot: ${rec.spot_name}\nDate: ${rec.date}\nHours: ${hrs}\nName: ${rec.author.name}\nURL: ${rec.url || "-"}`;
   logMsg("");
   $("saveConfirm").classList.remove("hide");
   $("saveConfirm").scrollIntoView({ block: "nearest" });
@@ -1057,7 +1158,7 @@ $("confYes").onclick = async () => {
 };
 $("tsRetry").onclick = retryTurnstile;
 ["lurl", "lnick"].forEach(id => $(id).addEventListener("focus", () => initTurnstile()));
-$("confNo").onclick = () => { pendingRec = null; $("saveConfirm").classList.add("hide"); logMsg("やめました。"); };
+$("confNo").onclick = () => { pendingRec = null; $("saveConfirm").classList.add("hide"); logMsg(""); };
 
 const SESS_KEY = "wl_sess", SESS_MS = 5 * 60 * 1000;
 let sessReady = false, noSave = false, sessTimer = 0;
@@ -1067,11 +1168,11 @@ let tagsEdited = false, tagsFor = "";
 function renderClipCmts() {
   const box = $("perclipBox");
   box.replaceChildren();
-  if (!clips.length) { const p = document.createElement("p"); p.className = "mut"; p.textContent = "動画を選ぶと、ここに動画ごとの固有コメント欄が出ます。"; box.appendChild(p); return; }
+  if (!clips.length) { const p = document.createElement("p"); p.className = "mut"; p.textContent = "—"; box.appendChild(p); return; }
   clips.forEach((c, i) => {
     const lab = document.createElement("p"); lab.className = "mut"; lab.style.margin = "10px 0 4px";
-    lab.textContent = `${i + 1}. ${c.file.name}（${hmText(c.t)}）`;
-    const ta = document.createElement("textarea"); ta.rows = 2; ta.placeholder = "この動画だけのコメント（空欄なら出しません）"; ta.value = clipCmts[i] || "";
+    lab.textContent = `${i + 1}. ${c.file.name} (${hmColon(c.t)})`;
+    const ta = document.createElement("textarea"); ta.rows = 2; ta.value = clipCmts[i] || "";
     ta.addEventListener("input", () => { clipCmts[i] = ta.value; saveSessSoon(); });
     box.append(lab, ta);
   });
@@ -1168,7 +1269,7 @@ function graphCanvas(gw, lim, banner) {
   g.textAlign = "left"; g.font = font(23, 700); g.fillText("m/s", R + 8, 30);
   g.textAlign = "right"; g.font = font(22); g.fillText(ARROW_NOTE, 985, 488);
   g.textAlign = "center"; g.font = font(26);
-  HRS.forEach(h => g.fillText(h, X(h), B + 38)); g.fillText("時", R + 24, B + 38);
+  HRS.forEach(h => g.fillText(h, X(h), B + 38)); g.fillText("h", R + 24, B + 38);
   g.strokeStyle = "#666"; g.lineWidth = 3; g.lineJoin = "round";
   let on = false;
   HRS.forEach(h => {
@@ -1211,24 +1312,24 @@ function prepAudio(v) {
 }
 
 $("ok").onclick = async () => {
-  if (!clips.length) return alert("動画を選んでください");
+  if (!clips.length) return;
   M = getMeta();
-  if (!M.sp || !isAllowedSpot(M.sp)) return alert("spots.json から場所を選んでください");
+  if (!M.sp || !isAllowedSpot(M.sp)) return;
   const dst = prepAudio($("src"));
   $("ok").disabled = true; $("result").hidden = true; $("work").hidden = false;
   let fd = null;
   if ($("blurface").checked) {
-    $("state").textContent = "顔の検出を準備中…（初回は時間がかかります）";
+    $("state").textContent = t("work.default", "処理中…");
     fd = await getFaceDetector();
-    if (!fd && !confirm("顔のぼかしを準備できませんでした（ネット接続が必要です）。\n顔のぼかしなしで書き出しますか？")) { $("ok").disabled = false; $("work").hidden = true; return; }
+    if (!fd && !confirm("Continue without face blur?")) { $("ok").disabled = false; $("work").hidden = true; return; }
   }
   let tracks = null; faceScan = null;
   if (fd) {
-    try { const sc = await scanFaces(fd, f => { $("state").textContent = `顔を調べています… ${Math.round(f * 100)}%`; }); tracks = sc.tracks; faceScan = Object.assign(sc.stats, { kind: fd.kind }); }
-    catch (e) { tracks = null; if (!confirm("顔を調べる途中で失敗しました。顔のぼかしなしで書き出しますか？")) { $("ok").disabled = false; $("work").hidden = true; return; } }
+    try { const sc = await scanFaces(fd, f => { $("state").textContent = `${t("work.default", "処理中…")} ${Math.round(f * 100)}%`; }); tracks = sc.tracks; faceScan = Object.assign(sc.stats, { kind: fd.kind }); }
+    catch (e) { tracks = null; if (!confirm("Continue without face blur?")) { $("ok").disabled = false; $("work").hidden = true; return; } }
   }
-  $("state").textContent = "処理中… 0%";
-  try { await burn(dst, tracks); } catch (e) { alert("処理に失敗しました: " + e.message); $("ok").disabled = false; $("work").hidden = true; return; }
+  $("state").textContent = `${t("work.default", "処理中…")} 0%`;
+  try { await burn(dst, tracks); } catch (e) { alert(e.message); $("ok").disabled = false; $("work").hidden = true; return; }
   $("ok").disabled = false; $("work").hidden = true;
   showResult();
 };
@@ -1338,10 +1439,10 @@ function makeStabilizer(W, H) {
   return { st, stats, reset, update };
 }
 
-const MP_BASE = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+const MP_BASE = "[https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14](https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14)";
 const FACE_CONF = 0.25;
 const FACE_VERIFY = 0.6;
-const FACE_MODEL = "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite";
+const FACE_MODEL = "[https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite](https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite)";
 let faceDetP = null;
 const _dw = document.createElement("canvas"), _dt = document.createElement("canvas");
 async function detectTiled(one, video) {
@@ -1400,12 +1501,12 @@ function getFaceDetector() {
           kind = `MediaPipe(${delegate})`; break;
         } catch (e) { one = null; }
       }
-    } catch (e) { console.warn("MediaPipeを読み込めませんでした", e); }
+    } catch (e) {}
     if (!one && "FaceDetector" in window) {
       try {
         const fd = new window.FaceDetector({ fastMode: false, maxDetectedFaces: 10 });
         one = async c => (await fd.detect(c)).map(r => ({ x: r.boundingBox.x, y: r.boundingBox.y, w: r.boundingBox.width, h: r.boundingBox.height, score: 0.7 }));
-        kind = "ブラウザ内蔵";
+        kind = "Browser";
       } catch (e) {}
     }
     return one ? { kind, detect: video => detectTiled(one, video) } : null;
@@ -1415,8 +1516,8 @@ function getFaceDetector() {
 function prepFace() {
   const el = $("faceStatus");
   if (!$("blurface").checked) { el.textContent = ""; return; }
-  el.textContent = "顔の検出を準備中…（初回は数十秒かかることがあります）";
-  getFaceDetector().then(d => { el.textContent = !$("blurface").checked ? "" : d ? "顔のぼかし: 使えます" : "顔のぼかし: いまは使えません（ネット接続を確認してください）"; });
+  el.textContent = "…";
+  getFaceDetector().then(d => { el.textContent = !$("blurface").checked ? "" : d ? "✓" : "!"; });
 }
 async function scanFaces(faceDet, onProgress) {
   const v = $("src"), all = [];
@@ -1529,62 +1630,61 @@ const END_NOTE_BY_LANG = {
     "同じ日・同じ場所でも感じ方は人それぞれ！",
     "あなたの体感もぜひ気軽に投稿してください 🙌",
     "📊 みんなの風LOGは",
-    "https://gomawin.github.io/wind-uploader/log.html"
+    "[https://gomawin.github.io/wind-uploader/log.html](https://gomawin.github.io/wind-uploader/log.html)"
   ],
   en: [
     "*Wind speed is based on personal feel.",
     "Everyone feels the wind differently—even on the same day & spot!",
     "Feel free to share your own session log too 🙌",
     "📊 Check everyone's Wind LOG at:",
-    "https://gomawin.github.io/wind-uploader/log.html"
+    "[https://gomawin.github.io/wind-uploader/log.html](https://gomawin.github.io/wind-uploader/log.html)"
   ],
   de: [
     "*Die Windstärke basiert auf persönlichem Empfinden.",
     "Jeder empfindet den Wind anders – auch am selben Tag & Spot!",
     "Teile gerne auch deinen eigenen Wind-Log 🙌",
     "📊 Alle Wind-Logs findest du unter:",
-    "https://gomawin.github.io/wind-uploader/log.html"
+    "[https://gomawin.github.io/wind-uploader/log.html](https://gomawin.github.io/wind-uploader/log.html)"
   ],
   fr: [
     "*La force du vent est un ressenti personnel.",
     "Chacun ressent le vent différemment, même au même spot !",
     "N'hésitez pas à publier aussi votre ressenti 🙌",
     "📊 Consultez tous les Wind LOG sur :",
-    "https://gomawin.github.io/wind-uploader/log.html"
+    "[https://gomawin.github.io/wind-uploader/log.html](https://gomawin.github.io/wind-uploader/log.html)"
   ],
   es: [
     "*La velocidad del viento es una percepción personal.",
     "Cada persona siente el viento distinto, ¡incluso el mismo día!",
     "Anímate a compartir también tu propio registro 🙌",
     "📊 Mira el Wind LOG de todos en:",
-    "https://gomawin.github.io/wind-uploader/log.html"
+    "[https://gomawin.github.io/wind-uploader/log.html](https://gomawin.github.io/wind-uploader/log.html)"
   ],
   it: [
     "*La velocità del vento è una sensazione personale.",
     "Ognuno percepisce il vento in modo diverso, anche nello stesso spot!",
     "Condividi anche tu le tue sensazioni senza esitare 🙌",
     "📊 Guarda il Wind LOG di tutti su:",
-    "https://gomawin.github.io/wind-uploader/log.html"
+    "[https://gomawin.github.io/wind-uploader/log.html](https://gomawin.github.io/wind-uploader/log.html)"
   ],
   pt: [
     "*A velocidade do vento é uma sensação pessoal.",
     "Cada pessoa sente o vento de um jeito, mesmo no mesmo dia e pico!",
     "Sinta-se à vontade para postar o seu relato também 🙌",
     "📊 Veja o Wind LOG da galera em:",
-    "https://gomawin.github.io/wind-uploader/log.html"
+    "[https://gomawin.github.io/wind-uploader/log.html](https://gomawin.github.io/wind-uploader/log.html)"
   ],
   vi: [
     "*Tốc độ gió dựa trên cảm nhận cá nhân.",
     "Mỗi người cảm nhận gió khác nhau dù cùng ngày và cùng điểm chơi!",
     "Hãy thoải mái chia sẻ cảm nhận của riêng bạn nhé 🙌",
     "📊 Xem Wind LOG của mọi người tại:",
-    "https://gomawin.github.io/wind-uploader/log.html"
+    "[https://gomawin.github.io/wind-uploader/log.html](https://gomawin.github.io/wind-uploader/log.html)"
   ]
 };
 
 function makeEndCard(W, H, cw) {
-  const lang = detectOSLang();
-  const lines = END_NOTE_BY_LANG[lang] || END_NOTE_BY_LANG.en;
+  const lines = END_NOTE_BY_LANG[curLang] || END_NOTE_BY_LANG.en;
   const mc = document.createElement("canvas").getContext("2d");
   let fs = Math.max(13, Math.round(Math.min(W, H) * 0.031)), lh, pad;
   for (; ; fs--) {
@@ -1618,7 +1718,7 @@ function makeEndCard(W, H, cw) {
 
 async function burn(dst, faceTracks) {
   if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream)
-    throw new Error("このブラウザは動画の書き出しに対応していません（iPhoneは新しいiOS（目安: 14.5以降）のSafariが必要です）");
+    throw new Error("MediaRecorder unsupported");
   const v = $("src");
   const k = Math.min(1, 1080 / Math.min(clips[0].w, clips[0].h));
   const W = Math.round(clips[0].w * k / 2) * 2, H = Math.round(clips[0].h * k / 2) * 2;
@@ -1830,7 +1930,7 @@ async function burn(dst, faceTracks) {
     if (!alive) return;
     const t = (performance.now() - t0) / 1000;
     render(t);
-    $("state").textContent = `処理中… ${Math.min(99, Math.round(t / total * 100))}%`;
+    $("state").textContent = `${t("work.default", "処理中…")} ${Math.min(99, Math.round(t / total * 100))}%`;
     requestAnimationFrame(loop);
   };
   rec.start(1000); t0 = performance.now(); loop();
@@ -1875,42 +1975,17 @@ function ext() { return blob.type.includes("mp4") ? "mp4" : "webm"; }
 
 function diagText() {
   const out = [], d = diag;
-  if (!d.stabOn) out.push("手ブレ補正: オフ");
+  if (!d.stabOn) out.push("Stabilization: OFF");
   else {
     const s = d.stab, pct = s.frames ? Math.round(s.usable / s.frames * 100) : 0, avg = s.frames ? s.sum / s.frames : 0;
-    if (!s.frames) out.push("手ブレ補正: 画面の動きを調べられませんでした。");
-    else if (pct < 30) out.push(`手ブレ補正: 画面の動きを検出できたコマが ${pct}% だけでした（海や空だけで模様が少ない、または動きが大きすぎる可能性）。ほとんど補正されていません。`);
-    else out.push(`手ブレ補正: 動きを検出できたコマ ${pct}%、補正量は平均 ${avg.toFixed(1)}px（最大 ${s.max.toFixed(0)}px）` + (avg < 1.5 ? "。もともとの揺れが小さい（カメラ内の補正済みなど）ため、変化はわずかです。" : "。"));
+    out.push(`Stabilization: ${pct}% tracked, avg ${avg.toFixed(1)}px (max ${s.max.toFixed(0)}px)`);
   }
-  if (!d.faceOn) out.push("顔のぼかし: オフ（または使えませんでした）");
+  if (!d.faceOn) out.push("Face blur: OFF");
   else {
     const f = d.face || {}, pct = f.frames ? Math.round(f.blurred / f.frames * 100) : 0;
-    if (f.errors && !f.samples) out.push(`顔のぼかし: 顔の検出でエラーが出ました（${f.lastError}）。ぼかされていません。`);
-    else if (!f.tracks) out.push(`顔のぼかし: 顔が見つかりませんでした（${f.samples || 0}か所を調べました）。顔が映っていなければ問題ありません。映っているのにぼかされていないときは、小さすぎる・横向き・後ろ向きなどが考えられます。プレビューで必ず確認してください。`);
-    else out.push(`顔のぼかし: ${f.samples}か所中${f.withFace}か所で顔を見つけ、動画の ${pct}% のコマでぼかしました。顔でない場所をぼかすこともあります。プレビューで必ず確認してください。（検出: ${f.kind || "?"}）`);
+    out.push(`Face blur: ${f.withFace || 0}/${f.samples || 0} samples, ${pct}% frames (${f.kind || "?"})`);
   }
   return out.join("\n");
-}
-
-const LANG_NAMES = {
-  en: "English",
-  de: "Deutsch",
-  fr: "Français",
-  es: "Español",
-  it: "Italiano",
-  pt: "Português",
-  ja: "日本語",
-  vi: "Tiếng Việt"
-};
-
-function detectOSLang() {
-  const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
-  const supported = new Set(["en", "de", "fr", "es", "it", "pt", "ja", "vi"]);
-  for (const l of langs) {
-    const code = String(l || "").toLowerCase().split("-")[0];
-    if (supported.has(code)) return code;
-  }
-  return "en";
 }
 
 function windSummaryRange() {
@@ -1940,14 +2015,10 @@ function generateTitleForLang(lang, sp, isoDate) {
   return (templates[lang] || templates.en).slice(0, 100);
 }
 
-function showResult() {
-  $("diag").textContent = diagText();
-  const url = URL.createObjectURL(blob);
-  $("out").src = url; $("out").play().catch(() => {});
+function syncResultTitlesAndTags() {
+  if (!M || !blob) return;
   const isoDate = $("date").value || M.date.slice(0, 10).replace(/\//g, "-");
-  const osLang = detectOSLang();
-  const isEn = osLang === "en";
-
+  const isEn = curLang === "en";
   if (isEn) {
     $("localTitleBox").classList.add("hide");
     if (!(titleEnEdited && titleFor === M.sp)) {
@@ -1956,9 +2027,9 @@ function showResult() {
     }
   } else {
     $("localTitleBox").classList.remove("hide");
-    $("localTitleLabel").textContent = `投稿タイトル（${LANG_NAMES[osLang] || osLang}）`;
+    $("localTitleLabel").textContent = LANG_NAMES[curLang] || curLang;
     if (!(titleEdited && titleFor === M.sp)) {
-      $("vtitle").value = generateTitleForLang(osLang, M.sp, isoDate);
+      $("vtitle").value = generateTitleForLang(curLang, M.sp, isoDate);
       titleEdited = false;
     }
     if (!(titleEnEdited && titleFor === M.sp)) {
@@ -1967,21 +2038,26 @@ function showResult() {
     }
   }
   titleFor = M.sp;
-
   if (!(tagsEdited && tagsFor === M.sp)) {
     $("h").value = hashtags(M.sp);
     tagsEdited = false;
     tagsFor = M.sp;
   }
+}
+
+function showResult() {
+  $("diag").textContent = diagText();
+  const url = URL.createObjectURL(blob);
+  $("out").src = url; $("out").play().catch(() => {});
+  syncResultTitlesAndTags();
   $("save").href = url; $("save").download = `wind_${M.date.slice(0, 10).replace(/\//g, "")}.${ext()}`;
   $("result").hidden = false; $("result").scrollIntoView();
   saveSessSoon();
 }
 
 function combinedPostTitle() {
-  const osLang = detectOSLang();
   const enT = $("vtitleEn").value.trim();
-  if (osLang === "en") return enT || M.title;
+  if (curLang === "en") return enT || M.title;
   const locT = $("vtitle").value.trim();
   if (locT && enT && locT !== enT) return `${locT} / ${enT}`;
   return locT || enT || M.title;
@@ -1999,12 +2075,12 @@ function spotTags(sp) {
   const out = [];
   const seen = new Set();
   for (const r of rawList) {
-    const t = tagClean(r);
-    if (!t) continue;
-    const key = t.toLowerCase();
+    const tTag = tagClean(r);
+    if (!tTag) continue;
+    const key = tTag.toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push("#" + t);
+    out.push("#" + tTag);
   }
   return out.join(" ");
 }
@@ -2024,19 +2100,18 @@ const hashtags = sp => {
 };
 const copyTo = async (text, ok) => {
   try { await navigator.clipboard.writeText(text); $("msg").textContent = ok; }
-  catch (e) { $("msg").textContent = "自動コピーできませんでした。欄を長押ししてコピーしてください。"; }
+  catch (e) { $("msg").textContent = "Copy failed."; }
 };
-$("copyT").onclick = () => copyTo($("vtitle").value.trim(), "タイトルをコピーしました。");
-$("copyTEn").onclick = () => copyTo($("vtitleEn").value.trim(), "英語タイトルをコピーしました。");
-$("copyH").onclick = () => copyTo($("h").value.trim(), "ハッシュタグをコピーしました。");
+$("copyT").onclick = () => copyTo($("vtitle").value.trim(), "✓");
+$("copyTEn").onclick = () => copyTo($("vtitleEn").value.trim(), "✓");
+$("copyH").onclick = () => copyTo($("h").value.trim(), "✓");
 
 $("share").onclick = async () => {
   const postTitle = combinedPostTitle();
   const postTags = $("h").value.trim();
   const f = new File([blob], `wind.${ext()}`, { type: blob.type.split(";")[0] });
-  if (!navigator.canShare || !navigator.canShare({ files: [f] })) return alert("この端末では共有できません。「動画を端末に保存」で保存してから、投稿したいアプリ（YouTube・Facebook・TikTokなど）で追加してください。");
+  if (!navigator.canShare || !navigator.canShare({ files: [f] })) return alert("Share unsupported.");
   try { navigator.clipboard.writeText(`${postTitle}\n\n${postTags}`).catch(() => {}); } catch (e) {}
-  $("msg").textContent = "タイトルとハッシュタグをコピー済みです。投稿画面で貼り付けてください。";
   try { await navigator.share({ files: [f], title: postTitle, text: `${postTitle}\n\n${postTags}` }); } catch (e) {}
 };
 
@@ -2044,7 +2119,7 @@ let token;
 $("api").onclick = () => {
   if (token) return upload();
   google.accounts.oauth2.initTokenClient({
-    client_id: CLIENT_ID, scope: "https://www.googleapis.com/auth/youtube.upload",
+    client_id: CLIENT_ID, scope: "[https://www.googleapis.com/auth/youtube.upload](https://www.googleapis.com/auth/youtube.upload)",
     callback: r => { token = r.access_token; upload(); }
   }).requestAccessToken();
 };
@@ -2054,24 +2129,21 @@ async function upload() {
   const meta = { snippet: { title: T, description: `${archiveText()}\n\n${$("h").value.trim()}`, tags: [T, "WingFoil", "Windsurfing", "Kitesurfing"], categoryId: "17" },
                  recordingDetails: { locationDescription: spotShort(M.sp) },
                  status: { privacyStatus: $("priv").value, selfDeclaredMadeForKids: false } };
-  const init = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,recordingDetails", {
+  const init = await fetch("[https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,recordingDetails](https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,recordingDetails)", {
     method: "POST",
     headers: { Authorization: "Bearer " + token, "Content-Type": "application/json; charset=UTF-8",
                "X-Upload-Content-Length": blob.size, "X-Upload-Content-Type": type },
     body: JSON.stringify(meta)
   });
-  if (!init.ok) { token = null; return alert("開始に失敗: " + init.status + " " + await init.text()); }
+  if (!init.ok) { token = null; return; }
   const xhr = new XMLHttpRequest();
   xhr.open("PUT", init.headers.get("Location"));
   xhr.setRequestHeader("Content-Type", type);
-  xhr.upload.onprogress = e => $("msg").textContent = `アップロード中… ${Math.round(e.loaded / e.total * 100)}%`;
+  xhr.upload.onprogress = e => $("msg").textContent = `${Math.round(e.loaded / e.total * 100)}%`;
   xhr.onload = () => {
-    if (xhr.status >= 300) return $("msg").textContent = "失敗: " + xhr.status + " " + xhr.responseText;
-    const res = JSON.parse(xhr.responseText), st = res.status || {};
-    $("msg").textContent = `アップロード完了。指定: ${$("priv").value} / 応答: ${st.privacyStatus}。` +
-      (st.privacyStatus !== $("priv").value ? "指定と違う場合は未審査による非公開固定です。" : "") + "YouTube Studioで必ず確認してください。";
+    const res = JSON.parse(xhr.responseText || "{}");
+    $("msg").textContent = `${xhr.status}: ${(res.status && res.status.privacyStatus) || ""}`;
   };
-  xhr.onerror = () => $("msg").textContent = "通信エラー";
   xhr.send(blob);
 }
 
@@ -2080,20 +2152,35 @@ async function upload() {
   $(id).addEventListener("change", () => { lsSet("wl_" + id, $(id).checked ? "1" : "0"); if (id === "blurface") prepFace(); });
 });
 
+$("langSelect").addEventListener("change", e => {
+  const next = e.target.value;
+  if (!SUPPORTED_LANGS.includes(next)) return;
+  curLang = next;
+  lsSet(LS_LANG, next);
+  applyI18nToDOM();
+  renderSpots();
+  syncResultTitlesAndTags();
+});
+
 (async () => {
+  curLang = resolveInitialLang();
+  applyI18nToDOM();
+  await loadI18n();
+  applyI18nToDOM();
+
   const restored = restoreSess();
   try {
     const parsed = await fetchPublicSpots();
     SPOTS = parsed.all;
     MAIN_SPOTS = parsed.main;
     SPOT_META = parsed.metaMap;
-    $("spotLoadStatus").textContent = parsed.fromCache ? `ネットに接続できなかったため、前回のスポット一覧（${SPOTS.length}件）を使っています` : `スポット一覧（${SPOTS.length}件）を読み込みました`;
+    $("spotLoadStatus").textContent = `spots.json (${SPOTS.length})`;
     $("spotSearchBox").classList.toggle("hide", SPOTS.length === 0);
   } catch (e) {
     SPOTS = [];
     MAIN_SPOTS = [];
     SPOT_META = new Map();
-    $("spotLoadStatus").textContent = `スポット一覧を読み込めませんでした（${e.message}）。spots.json の公開設定や配置を確認してください。`;
+    $("spotLoadStatus").textContent = `spots.json error (${e.message})`;
     $("spotSearchBox").classList.add("hide");
   }
 
