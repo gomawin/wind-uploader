@@ -27,7 +27,9 @@ button:disabled{opacity:.5}
 .wr>span{width:34px;flex:none;font-weight:500;font-size:14px;display:flex;align-items:center;justify-content:center}
 .wc{flex:1;min-width:0}
 .wc input{display:none}
-.wc span{display:block;padding:9px 0;text-align:center;font-size:13px;border:1px solid var(--bd);border-radius:8px;white-space:nowrap;min-height:44px;display:flex;align-items:center;justify-content:center}
+.wc span{display:flex;flex-direction:column;padding:5px 0;text-align:center;font-size:12px;line-height:1.15;border:1px solid var(--bd);border-radius:8px;white-space:nowrap;min-height:46px;align-items:center;justify-content:center}
+.wc span b{font-weight:700;font-size:12px}
+.wc span small{font-size:9px;opacity:.85;margin-top:1px;font-weight:400}
 .wc input:checked+span{background:var(--c);color:var(--tc);border-color:#888780;font-weight:600}
 .dr{margin-bottom:0}
 .dr .wc span{padding:7px 0;font-size:12px;min-height:40px}
@@ -42,7 +44,7 @@ canvas,video{width:100%;border-radius:8px;background:#000;display:block}
 .mut{color:var(--mut);font-size:.85rem}
 .hh{font-weight:600;font-size:14px;margin-bottom:4px}
 .hh small{font-weight:400;color:var(--mut);font-size:11px;margin-left:6px}
-.wsr .wc span{font-size:11px;letter-spacing:-.2px}
+.wsr .wc span{letter-spacing:-.3px}
 .sph{font-weight:600;font-size:14px;margin:12px 0 6px;color:var(--mut)}
 .sph:first-child{margin-top:0}
 .spl{display:grid;gap:8px}
@@ -137,13 +139,13 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
   <p class="mut" style="margin:12px 0 4px"><b>全動画に共通で表示する文字</b>（デフォルトで英語の日付・スポット名が入ります。後ろに文字を足したり、日付・スポットを消したりできます。空欄なら表示しません）</p>
   <textarea id="commonText" rows="2" placeholder="例: 2026-12-13 Tsukuihama 最高の一日！"></textarea>
 
-  <p class="mut" style="margin:12px 0 4px"><b>動画ごとの表示文字</b>（デフォルトで時刻の clip が入ります。後ろにコメントを足したり、消したりできます）</p>
+  <p class="mut" style="margin:12px 0 4px"><b>動画ごとの固有コメント</b>（上部共通枠とは別の専用枠で表示されます。デフォルトで時刻の clip が入ります）</p>
   <div id="perclipBox"></div>
 </div>
 
 <div class="card">
-  <h2>③ 時間別の風（8〜18時・風速 m/s と風向き）</h2>
-  <p class="mut" style="margin:0 0 8px">時間ごとに、上の段で風速（m/s）、下の段で風向きをタップして選びます。選ばない時間は出ません（—）。グラフには、風速を矢印の色、風向きを矢印の向きで焼き付けます。風向きは「風が吹いてくる方向」です（北西＝北西から吹く）。矢印は風が吹いていく向きで、上が北です。風向きを選ばない時間は、矢印の代わりに丸になります。動画では、グラフは最後の動画が終わったあとに6秒間出ます（動画は止まったままです）。最初は「0% Played」と矢印なしで、0.2秒ごとに矢印が1つずつ出て、%が増えます。矢印が全部出たあと、グラフの下に案内メッセージを3秒間出します。</p>
+  <h2>③ 時間別の風（8〜18時・上段: kn ／ 下段: m/s と風向き）</h2>
+  <p class="mut" style="margin:0 0 8px">時間ごとに、上の段で風速（kn／下段にm/s併記）、下の段で風向きをタップして選びます。選ばない時間は出ません（—）。グラフには左軸にノット（kn）、右軸にメートル毎秒（m/s）を表示し、風速を矢印の色、風向きを矢印の向きで焼き付けます。風向きは「風が吹いてくる方向」です（北西＝北西から吹く）。矢印は風が吹いていく向きで、上が北です。動画では、グラフは最後の動画が終わったあとに6秒間出ます。</p>
   <div id="winds"></div>
   <div id="chart"></div>
 </div>
@@ -171,7 +173,7 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
   </div>
 
   <div id="enTitleBox">
-    <p class="mut" style="margin:12px 0 4px"><b>英語タイトル（English）</b>（海外の視聴者向けに自動作成しました。自由に修正できます）</p>
+    <p class="mut" style="margin:12px 0 4px"><b>英語タイトル（English）</b>（海外の視聴者向けに spots.json の英語名で自動作成しました。自由に修正できます）</p>
     <input type="text" id="vtitleEn" maxlength="100" placeholder="English Title">
     <button type="button" id="copyTEn" class="sub">📋 英語タイトルをコピー</button>
   </div>
@@ -355,7 +357,8 @@ const isAllowedSpot = name => typeof name === "string" && name.length > 0 && SPO
 const spotName = () => isAllowedSpot(curSpot) ? curSpot : "";
 const spotEnName = name => {
   const m = SPOT_META.get(name);
-  return (m && m.en) ? m.en : name;
+  if (!m) return name;
+  return m.en || m.local || name;
 };
 const spotIdOf = name => {
   const m = SPOT_META.get(name);
@@ -436,7 +439,13 @@ function parseSportsJson(raw) {
       id = pickFirstString(item, ["id", "spot_id", "slug", "code"]);
       tz = pickFirstString(item, ["tz", "timezone"]) || "Asia/Tokyo";
       isMain = Boolean(item.main ?? item.isMain ?? item.featured ?? false);
-      enLabel = pickFirstString(item, ["name_en", "en", "english", "nameEn", "English"]);
+      enLabel = pickFirstString(item, ["name_en", "en", "english", "nameEn", "English", "en_name", "name_english"]);
+      if (!enLabel && item.names && typeof item.names === "object") {
+        enLabel = pickFirstString(item.names, ["en", "english", "English"]);
+      }
+      if (!enLabel && /^[A-Za-z0-9\s\-.,'()/]+$/.test(id) && id.includes("_")) {
+        enLabel = id.split("_").map(w => w ? w[0].toUpperCase() + w.slice(1) : "").join(" ");
+      }
       localLabel = pickFirstString(item, ["local", "name_local", "local_name", "native", "nameLocal", "現地語"]);
       const alt = enLabel || localLabel || pickFirstString(item, ["region", "country"]);
       if (alt && alt !== name) subLabel = alt;
@@ -711,14 +720,14 @@ function wrapO(ctx, text, maxW) {
 
 const HRS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
 const LV = {
-  w: { l: "0", v: 0.6, c: "#FFFFFF", r: "ほぼ0m/s" },
-  b: { l: "0-4", v: 2.5, c: "#378ADD", r: "〜4m/s" },
-  "6": { l: "4-6", v: 5, c: "#2E9E4F", r: "4〜6m/s" },
-  "5": { l: "6-8", v: 7, c: "#F2C200", r: "6〜8m/s" },
-  "4": { l: "8-11", v: 9.5, c: "#F28C1E", r: "8〜11m/s" },
-  "3": { l: "11-14", v: 12.5, c: "#E24B4A", r: "11〜14m/s" },
-  "2": { l: "14-17", v: 15.5, c: "#5A5A5A", r: "14〜17m/s" },
-  "1": { l: "18+", v: 18.5, c: "#111111", r: "18m/s〜" }
+  w: { l: "0", kn: "0", v: 0.6, c: "#FFFFFF", r: "ほぼ0kn (0m/s)" },
+  b: { l: "0-4", kn: "0-8", v: 2.5, c: "#378ADD", r: "〜8kn (〜4m/s)" },
+  "6": { l: "4-6", kn: "8-12", v: 5, c: "#2E9E4F", r: "8〜12kn (4〜6m/s)" },
+  "5": { l: "6-8", kn: "12-16", v: 7, c: "#F2C200", r: "12〜16kn (6〜8m/s)" },
+  "4": { l: "8-11", kn: "16-22", v: 9.5, c: "#F28C1E", r: "16〜22kn (8〜11m/s)" },
+  "3": { l: "11-14", kn: "22-28", v: 12.5, c: "#E24B4A", r: "22〜28kn (11〜14m/s)" },
+  "2": { l: "14-17", kn: "28-34", v: 15.5, c: "#5A5A5A", r: "28〜34kn (14〜17m/s)" },
+  "1": { l: "18+", kn: "35+", v: 18.5, c: "#111111", r: "35kn〜 (18m/s〜)" }
 };
 const VMAX = 20;
 const OPTS = [["w", "#14202b"], ["b", "#fff"], ["6", "#fff"], ["5", "#14202b"], ["4", "#14202b"], ["3", "#fff"], ["2", "#fff"], ["1", "#fff"]];
@@ -730,11 +739,11 @@ const ARROW_DOWNWIND = true;
 const ARROW_NOTE = ARROW_DOWNWIND ? "矢印＝風の吹く向き（上が北）" : "矢印＝風の来る向き（上が北）";
 const arrowDeg = k => (DIR[k].a + (ARROW_DOWNWIND ? 180 : 0)) % 360;
 const ARROW = [[0, -27], [19, 0], [8, 0], [8, 27], [-8, 27], [-8, 0], [-19, 0]];
-const GX = h => 48 + (h - 8) * 28.6, GY = v => 266 - 250 * v / VMAX;
+const GX = h => 46 + (h - 8) * 26.8, GY = v => 266 - 250 * v / VMAX;
 
-$("winds").innerHTML = HRS.map(h => `<div class="hg"><div class="hh">${h}時<small>上段: 風速 m/s ／ 下段: 風向</small></div><div class="wr wsr">` +
-  OPTS.map(([k, tc]) => `<label class="wc" style="--c:${LV[k].c};--tc:${tc}"><input type="radio" name="w${h}" value="${k}"><span>${LV[k].l}</span></label>`).join("") +
-  `<label class="wc" style="--c:var(--bd);--tc:var(--fg)"><input type="radio" name="w${h}" value="" checked><span>—</span></label></div>` +
+$("winds").innerHTML = HRS.map(h => `<div class="hg"><div class="hh">${h}時<small>上段: 風速 kn（下段小字: m/s） ／ 下段: 風向</small></div><div class="wr wsr">` +
+  OPTS.map(([k, tc]) => `<label class="wc" style="--c:${LV[k].c};--tc:${tc}"><input type="radio" name="w${h}" value="${k}"><span><b>${LV[k].kn}</b><small>${LV[k].l}</small></span></label>`).join("") +
+  `<label class="wc" style="--c:var(--bd);--tc:var(--fg)"><input type="radio" name="w${h}" value="" checked><span><b>—</b><small>&nbsp;</small></span></label></div>` +
   `<div class="wr dr">` +
   DIRS.map(([k, l]) => `<label class="wc dc"><input type="radio" name="d${h}" value="${k}"><span>${l}</span></label>`).join("") +
   `<label class="wc" style="--c:var(--bd);--tc:var(--fg)"><input type="radio" name="d${h}" value="" checked><span>—</span></label></div></div>`).join("");
@@ -743,18 +752,33 @@ $("winds").onchange = e => {
   if (m) { (m[1] === "w" ? wind : dir)[m[2]] = e.target.value; renderChart(); saveSessSoon(); }
 };
 
+const TICK_LEVELS = [
+  { v: 0, kn: "0", ms: "0" },
+  { v: 4, kn: "8", ms: "4" },
+  { v: 6, kn: "12", ms: "6" },
+  { v: 8, kn: "16", ms: "8" },
+  { v: 11, kn: "22", ms: "11" },
+  { v: 14, kn: "28", ms: "14" },
+  { v: 18, kn: "35", ms: "18" }
+];
+
 function renderChart() {
   const f = n => n.toFixed(1);
   const pts = sc => ARROW.map(([px, py]) => `${f(px * sc)},${f(py * sc)}`).join(" ");
   const tx = (x, y, s, a, sz, st, w) => `<text x="${f(x)}" y="${f(y)}" text-anchor="${a}" font-size="${sz}"${w ? ' font-weight="500"' : ""} style="fill:var(--${st})">${s}</text>`;
-  let o = `<svg viewBox="0 0 396 322" width="100%" role="img" aria-label="時間別の風の強さと風向きのグラフ">`;
-  [4, 6, 8, 11, 14, 18].forEach(v => o += `<line x1="48" y1="${f(GY(v))}" x2="334" y2="${f(GY(v))}" stroke-dasharray="3 3" style="stroke:var(--bd)"/>`);
-  o += `<path d="M48 16V266H334" fill="none" style="stroke:var(--mut)"/>`;
-  [0, 4, 6, 8, 11, 14, 18].forEach(v => o += tx(40, GY(v) + 4, v, "end", 11, "mut"));
-  o += tx(48, 10, "風速 m/s", "start", 11, "mut");
-  o += tx(394, 316, ARROW_NOTE, "end", 10, "mut");
+  const L_X = 46, R_X = 314;
+  let o = `<svg viewBox="0 0 416 322" width="100%" role="img" aria-label="時間別の風の強さと風向きのグラフ">`;
+  [4, 6, 8, 11, 14, 18].forEach(v => o += `<line x1="${L_X}" y1="${f(GY(v))}" x2="${R_X}" y2="${f(GY(v))}" stroke-dasharray="3 3" style="stroke:var(--bd)"/>`);
+  o += `<path d="M${L_X} 16V266H${R_X}V16" fill="none" style="stroke:var(--mut)"/>`;
+  TICK_LEVELS.forEach(tk => {
+    o += tx(L_X - 6, GY(tk.v) + 4, tk.kn, "end", 11, "mut");
+    o += tx(R_X + 6, GY(tk.v) + 4, tk.ms, "start", 11, "mut");
+  });
+  o += tx(L_X - 4, 10, "kn", "end", 11, "mut");
+  o += tx(R_X + 4, 10, "m/s", "start", 11, "mut");
+  o += tx(412, 316, ARROW_NOTE, "end", 10, "mut");
   HRS.forEach(h => o += tx(GX(h), 284, h, "middle", 11, "mut"));
-  o += tx(191, 302, "時", "middle", 11, "mut");
+  o += tx((L_X + R_X) / 2, 302, "時", "middle", 11, "mut");
   let run = [];
   const flush = () => {
     if (run.length > 1) o += `<polyline points="${run.join(" ")}" fill="none" stroke-width="1.5" stroke-linejoin="round" style="stroke:var(--mut)"/>`;
@@ -766,14 +790,14 @@ function renderChart() {
     const k = wind[h]; if (!k) return;
     const L = LV[k], x = GX(h), y = GY(L.v), d = dir[h];
     if (d) {
-      o += `<polygon points="${pts(0.5)}" transform="translate(${f(x)} ${f(y)}) rotate(${arrowDeg(d)})" fill="${L.c}" stroke="#888780" stroke-width="1.5" stroke-linejoin="round"/>` + tx(x, y - 20, L.l, "middle", 10, "fg", 1);
+      o += `<polygon points="${pts(0.5)}" transform="translate(${f(x)} ${f(y)}) rotate(${arrowDeg(d)})" fill="${L.c}" stroke="#888780" stroke-width="1.5" stroke-linejoin="round"/>`;
     } else {
-      o += `<circle cx="${f(x)}" cy="${f(y)}" r="9" fill="${L.c}" stroke="#888780"/>` + tx(x, y - 14, L.l, "middle", 10, "fg", 1);
+      o += `<circle cx="${f(x)}" cy="${f(y)}" r="9" fill="${L.c}" stroke="#888780"/>`;
     }
   });
   ["1", "2", "3", "4", "5", "6", "b", "w"].forEach(k => {
     const L = LV[k], y = GY(L.v);
-    o += `<polygon points="${pts(0.26)}" transform="translate(357 ${f(y)})" fill="${L.c}" stroke="#888780" stroke-width="1" stroke-linejoin="round"/>` + tx(366, y + 4, L.l, "start", 10, "mut");
+    o += `<polygon points="${pts(0.24)}" transform="translate(348 ${f(y)})" fill="${L.c}" stroke="#888780" stroke-width="1" stroke-linejoin="round"/>` + tx(357, y + 4, `${L.kn}kn`, "start", 9.5, "mut");
   });
   $("chart").innerHTML = o + "</svg>";
 }
@@ -1026,11 +1050,11 @@ let tagsEdited = false, tagsFor = "";
 function renderClipCmts() {
   const box = $("perclipBox");
   box.replaceChildren();
-  if (!clips.length) { const p = document.createElement("p"); p.className = "mut"; p.textContent = "動画を選ぶと、ここに動画ごとの文字欄が出ます。"; box.appendChild(p); return; }
+  if (!clips.length) { const p = document.createElement("p"); p.className = "mut"; p.textContent = "動画を選ぶと、ここに動画ごとの固有コメント欄が出ます。"; box.appendChild(p); return; }
   clips.forEach((c, i) => {
     const lab = document.createElement("p"); lab.className = "mut"; lab.style.margin = "10px 0 4px";
     lab.textContent = `${i + 1}. ${c.file.name}（${hmText(c.t)}）`;
-    const ta = document.createElement("textarea"); ta.rows = 2; ta.placeholder = "動画に出す文字（空欄なら何も出しません）"; ta.value = clipCmts[i] || "";
+    const ta = document.createElement("textarea"); ta.rows = 2; ta.placeholder = "この動画だけのコメント（空欄なら出しません）"; ta.value = clipCmts[i] || "";
     ta.addEventListener("input", () => { clipCmts[i] = ta.value; saveSessSoon(); });
     box.append(lab, ta);
   });
@@ -1101,8 +1125,8 @@ function graphCanvas(gw, lim, banner) {
   c.width = Math.round(gw); c.height = Math.round((showB ? 500 + BANNER_H : 500) * k);
   const g = c.getContext("2d");
   g.scale(k, k);
-  const L = 70, R = 860, T = 56, B = 420;
-  const X = h => 100 + (h - 8) * 73, Y = v => B - (B - T) * v / VMAX;
+  const L = 76, R = 770, T = 56, B = 420;
+  const X = h => 104 + (h - 8) * 63.6, Y = v => B - (B - T) * v / VMAX;
   const font = (px, w) => `${w || 400} ${px}px ${FONT}`;
   g.fillStyle = "rgba(236,239,241,.86)";
   const PH = showB ? 500 + BANNER_H : 500;
@@ -1117,13 +1141,17 @@ function graphCanvas(gw, lim, banner) {
   g.strokeStyle = "rgba(0,0,0,.2)"; g.lineWidth = 2; g.setLineDash([8, 8]);
   [4, 6, 8, 11, 14, 18].forEach(v => { g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(R, Y(v)); g.stroke(); });
   g.setLineDash([]); g.strokeStyle = "#555"; g.lineWidth = 3;
-  g.beginPath(); g.moveTo(L, T - 10); g.moveTo(L, B); g.lineTo(R, B); g.stroke();
-  g.fillStyle = "#333"; g.font = font(24); g.textBaseline = "alphabetic";
-  g.textAlign = "right"; [0, 4, 6, 8, 11, 14, 18].forEach(v => g.fillText(v, L - 10, Y(v) + 8));
-  g.textAlign = "left"; g.fillText("風速 m/s", L, 30);
+  g.beginPath(); g.moveTo(L, T - 10); g.lineTo(L, B); g.lineTo(R, B); g.lineTo(R, T - 10); g.stroke();
+  g.fillStyle = "#333"; g.font = font(23); g.textBaseline = "alphabetic";
+  TICK_LEVELS.forEach(tk => {
+    g.textAlign = "right"; g.fillText(tk.kn, L - 10, Y(tk.v) + 8);
+    g.textAlign = "left"; g.fillText(tk.ms, R + 10, Y(tk.v) + 8);
+  });
+  g.textAlign = "right"; g.font = font(23, 700); g.fillText("kn", L - 8, 30);
+  g.textAlign = "left"; g.font = font(23, 700); g.fillText("m/s", R + 8, 30);
   g.textAlign = "right"; g.font = font(22); g.fillText(ARROW_NOTE, 985, 488);
   g.textAlign = "center"; g.font = font(26);
-  HRS.forEach(h => g.fillText(h, X(h), B + 38)); g.fillText("時", R + 6, B + 38);
+  HRS.forEach(h => g.fillText(h, X(h), B + 38)); g.fillText("時", R + 24, B + 38);
   g.strokeStyle = "#666"; g.lineWidth = 3; g.lineJoin = "round";
   let on = false;
   HRS.forEach(h => {
@@ -1143,14 +1171,13 @@ function graphCanvas(gw, lim, banner) {
       g.beginPath(); g.arc(x, y, 22, 0, 7); g.fillStyle = l.c; g.fill();
       g.strokeStyle = "#666"; g.lineWidth = 2; g.stroke();
     }
-    g.fillStyle = "#111"; g.font = font(24, 700); g.textAlign = "center"; g.fillText(l.l, x, y - (d ? 38 : 30));
   });
   ["1", "2", "3", "4", "5", "6", "b", "w"].forEach(kk => {
     const l = LV[kk];
-    arrowPath(g, 905, Y(l.v), 0, 0.5);
+    arrowPath(g, 855, Y(l.v), 0, 0.48);
     g.fillStyle = l.c; g.fill();
     g.strokeStyle = "#444"; g.lineWidth = 2; g.lineJoin = "round"; g.stroke();
-    g.fillStyle = "#333"; g.font = font(26); g.textAlign = "left"; g.fillText(l.l, 926, Y(l.v) + 9);
+    g.fillStyle = "#333"; g.font = font(22); g.textAlign = "left"; g.fillText(`${l.kn}kn`, 876, Y(l.v) + 8);
   });
   return c;
 }
@@ -1479,24 +1506,78 @@ function blurFace(g, x, y, w, h) {
   g.restore();
 }
 
-const END_NOTE_LINES = [
-  "※風速は個人的な感覚です。",
-  "同じ日・同じ場所でも感じ方は人それぞれ！",
-  "あなたの体感もぜひ気軽に投稿してください 🙌",
-  "📊 みんなの風LOGは",
-  "https://gomawin.github.io/wind-uploader/log.html"
-];
+const END_NOTE_BY_LANG = {
+  ja: [
+    "※風速は個人的な感覚です。",
+    "同じ日・同じ場所でも感じ方は人それぞれ！",
+    "あなたの体感もぜひ気軽に投稿してください 🙌",
+    "📊 みんなの風LOGは",
+    "https://gomawin.github.io/wind-uploader/log.html"
+  ],
+  en: [
+    "*Wind speed is based on personal feel.",
+    "Everyone feels the wind differently—even on the same day & spot!",
+    "Feel free to share your own session log too 🙌",
+    "📊 Check everyone's Wind LOG at:",
+    "https://gomawin.github.io/wind-uploader/log.html"
+  ],
+  de: [
+    "*Die Windstärke basiert auf persönlichem Empfinden.",
+    "Jeder empfindet den Wind anders – auch am selben Tag & Spot!",
+    "Teile gerne auch deinen eigenen Wind-Log 🙌",
+    "📊 Alle Wind-Logs findest du unter:",
+    "https://gomawin.github.io/wind-uploader/log.html"
+  ],
+  fr: [
+    "*La force du vent est un ressenti personnel.",
+    "Chacun ressent le vent différemment, même au même spot !",
+    "N'hésitez pas à publier aussi votre ressenti 🙌",
+    "📊 Consultez tous les Wind LOG sur :",
+    "https://gomawin.github.io/wind-uploader/log.html"
+  ],
+  es: [
+    "*La velocidad del viento es una percepción personal.",
+    "Cada persona siente el viento distinto, ¡incluso el mismo día!",
+    "Anímate a compartir también tu propio registro 🙌",
+    "📊 Mira el Wind LOG de todos en:",
+    "https://gomawin.github.io/wind-uploader/log.html"
+  ],
+  it: [
+    "*La velocità del vento è una sensazione personale.",
+    "Ognuno percepisce il vento in modo diverso, anche nello stesso spot!",
+    "Condividi anche tu le tue sensazioni senza esitare 🙌",
+    "📊 Guarda il Wind LOG di tutti su:",
+    "https://gomawin.github.io/wind-uploader/log.html"
+  ],
+  pt: [
+    "*A velocidade do vento é uma sensação pessoal.",
+    "Cada pessoa sente o vento de um jeito, mesmo no mesmo dia e pico!",
+    "Sinta-se à vontade para postar o seu relato também 🙌",
+    "📊 Veja o Wind LOG da galera em:",
+    "https://gomawin.github.io/wind-uploader/log.html"
+  ],
+  vi: [
+    "*Tốc độ gió dựa trên cảm nhận cá nhân.",
+    "Mỗi người cảm nhận gió khác nhau dù cùng ngày và cùng điểm chơi!",
+    "Hãy thoải mái chia sẻ cảm nhận của riêng bạn nhé 🙌",
+    "📊 Xem Wind LOG của mọi người tại:",
+    "https://gomawin.github.io/wind-uploader/log.html"
+  ]
+};
+
 function makeEndCard(W, H, cw) {
+  const lang = detectOSLang();
+  const lines = END_NOTE_BY_LANG[lang] || END_NOTE_BY_LANG.en;
   const mc = document.createElement("canvas").getContext("2d");
   let fs = Math.max(13, Math.round(Math.min(W, H) * 0.031)), lh, pad;
   for (; ; fs--) {
     pad = Math.round(fs * 0.75);
     lh = Math.round(fs * 1.45);
     mc.font = `700 ${fs}px ${FONT}`;
-    const maxLineW = Math.max(...END_NOTE_LINES.map(s => mc.measureText(s).width));
+    const maxLineW = Math.max(...lines.map(s => mc.measureText(s).width));
     if (maxLineW + pad * 2 <= cw || fs <= 11) break;
   }
-  const h = pad * 2 + lh * END_NOTE_LINES.length;
+  const h = pad * 2 + lh * lines.length;
   const cv = document.createElement("canvas");
   cv.width = Math.round(cw);
   cv.height = h;
@@ -1508,7 +1589,7 @@ function makeEndCard(W, H, cw) {
   g.textBaseline = "middle";
   g.textAlign = "center";
   let y = pad + lh / 2;
-  END_NOTE_LINES.forEach((s, idx) => {
+  lines.forEach((s, idx) => {
     const isUrl = s.startsWith("https://");
     g.fillStyle = isUrl ? "#0a7ea4" : "#111";
     g.font = (idx === 0 || isUrl) ? `700 ${fs}px ${FONT}` : `${fs}px ${FONT}`;
@@ -1555,24 +1636,24 @@ async function burn(dst, faceTracks) {
     composeFrame();
   };
 
-  const pad = 12, side = 20, by = H * 0.08, maxW = W - 2 * (pad + side);
+  const pad = 12, side = 20, by = H * 0.06, maxW = W - 2 * (pad + side);
   const commonClean = (M.overlayHeader || "").split("\n").map(l => l.trim()).filter(Boolean).join("\n");
   const cmts = clips.map((c, i) => (clipCmts[i] || "").split("\n").map(l => l.trim()).filter(Boolean).join("\n"));
   const fontN = n => `${n}px ${FONT}`, fontB = n => `700 ${n}px ${FONT}`;
-  const panelMax = H * 0.5;
-  let fs, lh, headLs, cmtLs, bw, wHead;
+  const panelMax = H * 0.42;
+  let fs, lh, headLs, cmtLs, wHead;
   for (let sc = 1; sc >= 0.5; sc -= 0.05) {
-    fs = Math.round(Math.min(W, H) * 0.045 * sc); lh = fs * 1.25;
+    fs = Math.round(Math.min(W, H) * 0.043 * sc); lh = fs * 1.25;
     ctx.font = fontB(fs);
     headLs = commonClean ? wrapO(ctx, commonClean, maxW).map(l => l.s) : [];
     wHead = headLs.length ? Math.max(...headLs.map(t => ctx.measureText(t).width)) : 0;
     ctx.font = fontN(fs);
-    cmtLs = cmts.map(c => c ? wrapO(ctx, c, maxW).map(l => l.s) : []);
+    cmtLs = cmts.map(c => c ? wrapO(ctx, c, maxW - 14).map(l => l.s) : []);
     const maxRows = Math.max(...cmtLs.map(c => headLs.length + c.length));
-    if (maxRows === 0 || by + maxRows * lh + pad - (lh - fs) <= panelMax) break;
+    if (maxRows === 0 || by + maxRows * lh + pad * 2 <= panelMax) break;
   }
   {
-    const allowed = Math.floor((panelMax - by - pad + (lh - fs)) / lh);
+    const allowed = Math.floor((panelMax - by - pad) / lh);
     if (headLs.length > allowed) {
       ctx.font = fontB(fs);
       headLs = headLs.slice(0, Math.max(0, allowed));
@@ -1587,17 +1668,23 @@ async function burn(dst, faceTracks) {
       const room = Math.max(0, allowed - headLs.length);
       if (c.length <= room) return c;
       const cut = c.slice(0, room);
-      if (cut.length) { let t = cut[cut.length - 1]; while (t && ctx.measureText(t + "…").width > maxW) t = t.slice(0, -1); cut[cut.length - 1] = t + "…"; }
+      if (cut.length) { let t = cut[cut.length - 1]; while (t && ctx.measureText(t + "…").width > maxW - 14) t = t.slice(0, -1); cut[cut.length - 1] = t + "…"; }
       return cut;
     });
   }
   ctx.font = fontB(fs);
   wHead = headLs.length ? Math.max(...headLs.map(t => ctx.measureText(t).width)) : 0;
+  const headBw = Math.min(maxW, wHead);
+  const headBx = (W - headBw) / 2;
+  const headBh = headLs.length ? headLs.length * lh + 2 * pad - (lh - fs) : 0;
+
   ctx.font = fontN(fs);
-  bw = Math.min(maxW, Math.max(wHead, ...cmtLs.flat().map(t => ctx.measureText(t).width)));
-  const bx = (W - bw) / 2;
-  const rowsOf = i => headLs.length + cmtLs[i].length;
-  const bhOf = i => rowsOf(i) * lh + 2 * pad - (lh - fs);
+  const cmtBwOf = i => {
+    if (!cmtLs[i].length) return 0;
+    const w = Math.max(...cmtLs[i].map(t => ctx.measureText(t).width)) + 14;
+    return Math.min(maxW, w);
+  };
+  const cmtBhOf = i => cmtLs[i].length ? cmtLs[i].length * lh + 2 * pad - (lh - fs) : 0;
 
   const hasWind = HRS.some(h => wind[h]);
   const hasGraphHeader = hasWind && headLs.length > 0;
@@ -1644,15 +1731,44 @@ async function burn(dst, faceTracks) {
     const gt = t - gStart;
     if (gt < 0) {
       const i = S.idx;
-      if (rowsOf(i) > 0) {
-        ctx.textAlign = "left"; ctx.textBaseline = "top";
-        ctx.fillStyle = "rgba(236,239,241,.72)";
-        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx - pad, by - pad, bw + 2 * pad, bhOf(i), 12) : ctx.rect(bx - pad, by - pad, bw + 2 * pad, bhOf(i)); ctx.fill();
-        let r = 0;
-        ctx.font = fontB(fs); ctx.fillStyle = "#111";
-        headLs.forEach(tx => ctx.fillText(tx, bx, by + r++ * lh));
-        ctx.font = fontN(fs); ctx.fillStyle = "#111";
-        cmtLs[i].forEach(tx => ctx.fillText(tx, bx, by + r++ * lh));
+      ctx.textAlign = "left"; ctx.textBaseline = "top";
+
+      // 1. 全動画共通のヘッダー枠（薄いグレー・半透明で後ろの動画が見える）
+      if (headLs.length > 0) {
+        const rx = headBx - pad, ry = by - pad, rw = headBw + 2 * pad, rh = headBh;
+        ctx.fillStyle = "rgba(225, 230, 235, 0.48)";
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(rx, ry, rw, rh, 12) : ctx.rect(rx, ry, rw, rh); ctx.fill();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.55)"; ctx.lineWidth = 1.5; ctx.stroke();
+
+        ctx.font = fontB(fs);
+        ctx.shadowColor = "rgba(255,255,255,0.75)"; ctx.shadowBlur = 4;
+        ctx.fillStyle = "#0e1720";
+        headLs.forEach((tx, idx) => ctx.fillText(tx, headBx, by + idx * lh));
+        ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
+      }
+
+      // 2. 動画固有のコメント枠（共通枠とは分離し、左アクセントバー＋別枠で固有コメントであることを明示）
+      if (cmtLs[i].length > 0) {
+        const cbw = cmtBwOf(i), cbh = cmtBhOf(i);
+        const cbx = (W - cbw) / 2;
+        const cby = headLs.length > 0 ? (by + headBh + 10) : by;
+        const rx = cbx - pad, ry = cby - pad, rw = cbw + 2 * pad, rh = cbh;
+
+        ctx.fillStyle = "rgba(20, 32, 43, 0.44)";
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(rx, ry, rw, rh, 12) : ctx.rect(rx, ry, rw, rh); ctx.fill();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.45)"; ctx.lineWidth = 1.5; ctx.stroke();
+
+        // 左端のアクセントバー（動画ごとの固有コメントであることを視覚的に区別）
+        ctx.fillStyle = "#ff8c38";
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(rx + 4, ry + 6, 5, Math.max(8, rh - 12), 3) : ctx.rect(rx + 4, ry + 6, 5, Math.max(8, rh - 12));
+        ctx.fill();
+
+        ctx.font = fontN(fs);
+        ctx.shadowColor = "rgba(0,0,0,0.65)"; ctx.shadowBlur = 4;
+        ctx.fillStyle = "#ffffff";
+        cmtLs[i].forEach((tx, idx) => ctx.fillText(tx, cbx + 10, cby + idx * lh));
+        ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
       }
     } else if (gcs[0]) {
       if (headLs.length > 0) {
@@ -1660,9 +1776,10 @@ async function burn(dst, faceTracks) {
         ctx.font = fontB(fs);
         const tw = Math.min(maxW, wHead);
         const tbx = (W - tw) / 2;
-        ctx.fillStyle = "rgba(236,239,241,.86)";
+        ctx.fillStyle = "rgba(225, 230, 235, 0.55)";
         ctx.beginPath(); ctx.roundRect ? ctx.roundRect(tbx - pad, by - pad / 2, tw + 2 * pad, headLs.length * lh + pad, 12) : ctx.rect(tbx - pad, by - pad / 2, tw + 2 * pad, headLs.length * lh + pad); ctx.fill();
-        ctx.fillStyle = "#111";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.6)"; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = "#0e1720";
         headLs.forEach((tx, idx) => ctx.fillText(tx, tbx, by + idx * lh + (lh - fs) / 2, maxW));
       }
 
@@ -1785,17 +1902,17 @@ function detectOSLang() {
 function windSummaryRange() {
   const active = HRS.filter(h => wind[h] && wind[h] !== "w").map(h => LV[wind[h]]);
   if (!active.length) return "";
-  if (active.length === 1) return `${active[0].l}m/s`;
-  const first = active[0].l, last = active[active.length - 1].l;
-  return first === last ? `${first}m/s` : `${first}〜${last}m/s`;
+  if (active.length === 1) return `${active[0].kn}kn (${active[0].l}m/s)`;
+  const first = active[0], last = active[active.length - 1];
+  return first.kn === last.kn ? `${first.kn}kn (${first.l}m/s)` : `${first.kn}〜${last.kn}kn (${first.l}〜${last.l}m/s)`;
 }
 
 function generateTitleForLang(lang, sp, isoDate) {
   const meta = SPOT_META.get(sp) || {};
   const spotLabel = lang === "ja" ? sp : (meta.en || meta.local || sp);
   const wRange = windSummaryRange();
-  const wEn = wRange ? ` (${wRange})` : "";
-  const wJa = wRange ? `（風速 ${wRange}）` : "";
+  const wEn = wRange ? ` [${wRange}]` : "";
+  const wJa = wRange ? `（${wRange}）` : "";
   const templates = {
     ja: `【${spotLabel}】${isoDate} 今日の風速・コンディション記録${wJa}｜ウイングフォイル・ウインドサーフィン`,
     en: `${spotLabel} Wind & Conditions Report (${isoDate})${wEn} | WingFoil & Windsurf`,
