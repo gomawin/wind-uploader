@@ -3,7 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title data-i18n="page.title">風情報アップローダー</title>
+<title data-i18n="page.title">RideLog | WindFoil, Windsurfing, Kitesurfing &amp; Paragliding Wind Log &amp; Video Maker</title>
+<meta name="description" content="RideLog - Free wind log &amp; video editor with wind speed/direction chart overlay, face blur, and stabilization for WingFoil, Windsurfing, Kitesurfing, Wingfoiling, and Paragliding. ウイングフォイル・ウインドサーフィン・カイトサーフィン・パラグライダーの風速記録・風ログ共有＆動画作成無料アプリ。">
+<meta name="keywords" content="RideLog, WingFoil, Windsurfing, Windsurf, Kitesurfing, Kitesurf, Paragliding, Parapente, Gleitschirm, Parapendio, Parapente, Dù lượn, ウイングフォイル, ウインドサーフィン, カイトサーフィン, パラグライダー, 風速, 風ログ, Wingfoilen, Windsurfen, Kitesurfen, Planche à voile, Lướt ván cánh, Lướt ván buồm, Lướt ván diều">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://gomawin.github.io/wind-uploader/">
+<meta property="og:title" content="RideLog - WindFoil, Windsurfing, Kitesurfing &amp; Paragliding Wind Log &amp; Video Maker">
+<meta property="og:description" content="Auto-blur faces, stabilize clips, overlay hourly wind speed &amp; direction charts, and share session wind logs for WingFoil, Windsurfing, Kitesurfing, and Paragliding.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gomawin.github.io/wind-uploader/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "RideLog",
+  "alternateName": [
+    "RideLog Wind Log & Video Maker",
+    "RideLog ウイングフォイル・ウインドサーフィン・カイトサーフィン・パラグライダー風ログ"
+  ],
+  "url": "https://gomawin.github.io/wind-uploader/",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "Web",
+  "inLanguage": ["ja", "en", "de", "fr", "es", "it", "pt", "vi"],
+  "keywords": "RideLog, WingFoil, Windsurfing, Kitesurfing, Paragliding, ウイングフォイル, ウインドサーフィン, カイトサーフィン, パラグライダー, Wingfoilen, Windsurfen, Kitesurfen, Gleitschirm, Planche à voile, Parapente, Parapendio, Lướt ván cánh, Lướt ván buồm, Lướt ván diều, Dù lượn",
+  "description": "Free browser-based wind log and session video maker with face blurring, stabilization, and hourly wind chart overlay for WingFoil, Windsurfing, Kitesurfing, and Paragliding.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer onerror="window.__tsFail=1"></script>
 <style>
 :root{--bg:#f4f6f8;--fg:#14202b;--card:#fff;--ac:#0a7ea4;--bd:#cfd8dc;--mut:#5b6b77}
@@ -13,7 +43,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;padding:12px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:max(12px,env(safe-area-inset-bottom));background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;max-width:560px;margin-inline:auto;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:contain}
 button,.btn,label.wc,label.chip,label.opt{touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 12px}
-h1{font-size:1.2rem;margin:0}
+h1{font-size:1.25rem;margin:0;letter-spacing:-.01em}
 .langbar{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .langbar label{font-size:.82rem;color:var(--mut);white-space:nowrap}
 .langbar select{width:auto;padding:6px 8px;font-size:.88rem;border-radius:8px}
@@ -81,11 +111,17 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
 .done p{margin:0 0 4px;font-weight:600}
 .done a.logbtn{background:var(--ac);color:#fff;border-color:var(--ac)}
 .sum{white-space:pre-wrap;font-weight:400!important;font-size:.9rem;margin:4px 0 6px!important}
+.errbox{margin-top:10px;padding:12px 14px;border-radius:10px;background:#fdecea;border:2px solid #d93025;color:#8c1d18;font-weight:700;font-size:.95rem;line-height:1.5}
+.errbox small{display:block;margin-top:4px;font-weight:400;font-size:.85rem}
+@media(prefers-color-scheme:dark){.errbox{background:#3b1816;border-color:#f28b82;color:#fad2cf}}
+.field-err{border:2px solid #d93025!important;box-shadow:0 0 0 3px rgba(217,48,37,.18)}
+.card-err{border:2px solid #d93025!important;box-shadow:0 0 0 3px rgba(217,48,37,.14)}
+.seo-sports{margin-top:10px;padding-top:8px;border-top:1px dashed var(--bd);font-size:.78rem;color:var(--mut);line-height:1.5}
 </style>
 </head>
 <body>
 <div class="topbar">
-  <h1 data-i18n="app.heading">🌬 風情報アップローダー</h1>
+  <h1 data-i18n="app.heading">🌬 RideLog</h1>
   <div class="langbar">
     <label for="langSelect" data-i18n="lang.label">表示言語</label>
     <select id="langSelect" aria-label="Language">
@@ -102,7 +138,7 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
 </div>
 
 <div class="card intro">
-  <h2 data-i18n="intro.title">このアプリでできること（無料・登録なし）</h2>
+  <h2 data-i18n="intro.title">RideLog でできること（無料・登録なし）</h2>
   <ul>
     <li><b data-i18n="intro.b1_head">🎬 動画づくり</b><span data-i18n="intro.b1_body">：顔ぼかし・ブレ補正・風グラフ・文字入れ・動画結合を自動で行い、ご自身のYouTube・Facebook・TikTok・Instagramなどのアカウントにそのまま投稿して楽しめる記録動画を手軽に作成できます。</span></li>
     <li><b data-i18n="intro.b2_head">📝 風ログの共有</b><span data-i18n="intro.b2_body">：その日の風（時間別の風速・風向き）を、みんなの風ログ一覧に残せます。</span></li>
@@ -113,6 +149,7 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
     <span data-i18n="intro.dup_body">風の強さや乗れた感覚は人によって違うからこそ、複数の記録が重なるほど現地のリアルな状況が分かりやすくなります。</span>
   </div>
   <a class="logbtn" href="https://gomawin.github.io/wind-uploader/log.html" data-i18n="btn.view_log">📊 みんなの風ログを見る（log.html）</a>
+  <p class="seo-sports" data-i18n="seo.sports">対応スポーツ：ウイングフォイル (WingFoil / Wingfoilen) ・ ウインドサーフィン (Windsurfing / Windsurfen / Planche à voile) ・ カイトサーフィン (Kitesurfing / Kitesurfen / Kitesurf) ・ パラグライダー (Paragliding / Gleitschirm / Parapente / Parapendio / Dù lượn)</p>
 </div>
 
 <div id="restored" class="card hide" style="border-color:var(--ac)">
@@ -130,7 +167,7 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
   <div id="faceStatus" class="mut"></div>
 </div>
 
-<div class="card">
+<div class="card" id="sec2Card">
   <h2 data-i18n="sec2.title">② 場所・日付・コメント</h2>
   <div id="spotUI">
     <div id="spotLoadStatus" class="mut" style="margin-bottom:6px" data-i18n="spot.loading">スポット一覧を読み込み中…</div>
@@ -164,7 +201,7 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
   <div id="perclipBox"></div>
 </div>
 
-<div class="card">
+<div class="card" id="sec3Card">
   <h2 data-i18n="sec3.title">③ 時間別の風（8〜18時・上段: kn ／ 下段: m/s と風向き）</h2>
   <p class="mut" style="margin:0 0 8px" data-i18n="sec3.desc">時間ごとに風速と風向きをタップして選びます。動画では最後の動画のあとに6秒間グラフが出ます。</p>
   <div id="winds"></div>
@@ -228,6 +265,7 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
   <div id="tsStatus" class="mut tsstat" data-i18n="ts.idle">🔒 人間確認は「風ログを共有する」を押すと始まります。</div>
   <button type="button" id="tsRetry" class="sub hide" data-i18n="btn.ts_retry">🔄 もう一度確認する</button>
   <div id="turnstileWidget" class="tsbox"></div>
+  <div id="logErrBox" class="errbox hide" role="alert"></div>
   <button id="savelog" data-i18n="btn.share_log">📝 風ログを共有する</button>
   <div id="urlAsk" class="ask hide">
     <p data-i18n="urlask.msg">可能な場合は公開URLを指定してください。</p>
@@ -285,24 +323,29 @@ const LANG_NAMES = {
 
 const BUILTIN_I18N = {
   "page.title": {
-    ja: "風情報アップローダー", en: "Wind Info Uploader", de: "Wind-Info-Uploader",
-    fr: "Chargeur d'infos vent", es: "Cargador de viento", it: "Uploader info vento",
-    pt: "Enviador de vento", vi: "Trình tải thông tin gió"
+    ja: "RideLog | ウイングフォイル・ウインドサーフィン・カイトサーフィン・パラグライダー風ログ＆動画作成",
+    en: "RideLog | WingFoil, Windsurfing, Kitesurfing & Paragliding Wind Log & Video Maker",
+    de: "RideLog | Wingfoilen, Windsurfen, Kitesurfen & Gleitschirm Wind-Log & Video",
+    fr: "RideLog | WingFoil, Planche à voile, Kitesurf & Parapente Journal Vent & Vidéo",
+    es: "RideLog | WingFoil, Windsurf, Kitesurf & Parapente Registro de Viento y Video",
+    it: "RideLog | WingFoil, Windsurf, Kitesurf & Parapendio Log Vento e Video",
+    pt: "RideLog | WingFoil, Windsurf, Kitesurf & Parapente Log de Vento e Vídeo",
+    vi: "RideLog | Lướt ván cánh, Lướt ván buồm, Lướt ván diều & Dù lượn Nhật ký gió & Video"
   },
   "app.heading": {
-    ja: "🌬 風情報アップローダー", en: "🌬 Wind Info Uploader", de: "🌬 Wind-Info-Uploader",
-    fr: "🌬 Chargeur d'infos vent", es: "🌬 Cargador de viento", it: "🌬 Uploader info vento",
-    pt: "🌬 Enviador de vento", vi: "🌬 Trình tải thông tin gió"
+    ja: "🌬 RideLog", en: "🌬 RideLog", de: "🌬 RideLog",
+    fr: "🌬 RideLog", es: "🌬 RideLog", it: "🌬 RideLog",
+    pt: "🌬 RideLog", vi: "🌬 RideLog"
   },
   "lang.label": {
     ja: "表示言語", en: "Language", de: "Sprache", fr: "Langue",
     es: "Idioma", it: "Lingua", pt: "Idioma", vi: "Ngôn ngữ"
   },
   "intro.title": {
-    ja: "このアプリでできること（無料・登録なし）", en: "What You Can Do (Free, No Sign-up)",
-    de: "Funktionen (Kostenlos, ohne Konto)", fr: "Fonctionnalités (Gratuit, sans compte)",
-    es: "Funciones (Gratis, sin registro)", it: "Funzioni (Gratis, senza account)",
-    pt: "Recursos (Grátis, sem cadastro)", vi: "Tính năng (Miễn phí, không cần đăng ký)"
+    ja: "RideLog でできること（無料・登録なし）", en: "What You Can Do with RideLog (Free, No Sign-up)",
+    de: "Funktionen von RideLog (Kostenlos, ohne Konto)", fr: "Fonctionnalités de RideLog (Gratuit, sans compte)",
+    es: "Funciones de RideLog (Gratis, sin registro)", it: "Funzioni di RideLog (Gratis, senza account)",
+    pt: "Recursos do RideLog (Grátis, sem cadastro)", vi: "Tính năng của RideLog (Miễn phí, không cần đăng ký)"
   },
   "intro.b1_head": {
     ja: "🎬 動画づくり", en: "🎬 Video Maker", de: "🎬 Video-Erstellung",
@@ -359,6 +402,16 @@ const BUILTIN_I18N = {
     it: "Ognuno sente il vento diversamente; più log chiariscono le condizioni reali.",
     pt: "Cada um sente o vento de um jeito; mais relatos deixam tudo mais claro.",
     vi: "Cảm nhận gió mỗi người mỗi khác; càng nhiều ghi nhận càng rõ thực tế."
+  },
+  "seo.sports": {
+    ja: "対応スポーツ：ウイングフォイル (WingFoil) ・ ウインドサーフィン (Windsurfing) ・ カイトサーフィン (Kitesurfing) ・ パラグライダー (Paragliding)",
+    en: "Sports: WingFoil · Windsurfing · Kitesurfing · Paragliding",
+    de: "Sportarten: Wingfoilen (WingFoil) · Windsurfen (Windsurfing) · Kitesurfen (Kitesurfing) · Gleitschirmfliegen (Paragliding)",
+    fr: "Sports : WingFoil · Planche à voile (Windsurfing) · Kitesurf (Kitesurfing) · Parapente (Paragliding)",
+    es: "Deportes: WingFoil · Windsurf (Windsurfing) · Kitesurf (Kitesurfing) · Parapente (Paragliding)",
+    it: "Sport: WingFoil · Windsurf (Windsurfing) · Kitesurf (Kitesurfing) · Parapendio (Paragliding)",
+    pt: "Esportes: WingFoil · Windsurf (Windsurfing) · Kitesurf (Kitesurfing) · Parapente (Paragliding)",
+    vi: "Môn thể thao: Lướt ván cánh (WingFoil) · Lướt ván buồm (Windsurfing) · Lướt ván diều (Kitesurfing) · Dù lượn (Paragliding)"
   },
   "btn.view_log": {
     ja: "📊 みんなの風ログを見る（log.html）", en: "📊 View Wind Logs (log.html)",
@@ -763,7 +816,7 @@ function initTurnstile() {
     try {
       turnstileWidgetId = window.turnstile.render("#turnstileWidget", {
         sitekey: TURNSTILE_SITE_KEY,
-        callback: token => { turnstileToken = token || ""; clearTimeout(tsTimer); tsSet("ok", "✅ OK", false); },
+        callback: token => { turnstileToken = token || ""; clearTimeout(tsTimer); tsSet("ok", "✅ OK", false); clearLogError(); },
         "expired-callback": () => { turnstileToken = ""; tsSet("", "🔒 …", false); tsStartWatch(); },
         "error-callback": code => { turnstileToken = ""; clearTimeout(tsTimer); tsSet("bad", "⚠ " + (code || ""), true); return true; }
       });
@@ -1063,6 +1116,7 @@ function chooseSpot(name) {
   if (!isAllowedSpot(name)) return;
   curSpot = name;
   lsSet(LS_SPOT, name);
+  clearLogError();
   syncCommonText(false);
   renderSpots(); saveSessSoon();
 }
@@ -1169,7 +1223,7 @@ function getMeta() {
   const sp = spotName(), date = dateStr();
   const overlayHeader = $("commonText").value.trim();
   const title = overlayHeader || `${$("date").value || date} ${spotEnName(sp)}`.trim();
-  return { sp, date, title, overlayHeader, tags: [title, "WingFoil", "Windsurfing", "Kitesurfing"] };
+  return { sp, date, title, overlayHeader, tags: [title, "WingFoil", "Windsurfing", "Kitesurfing", "Paragliding"] };
 }
 
 function wrapO(ctx, text, maxW) {
@@ -1218,7 +1272,7 @@ $("winds").innerHTML = HRS.map(h => `<div class="hg"><div class="hh">${h}h<small
   `<label class="wc" style="--c:var(--bd);--tc:var(--fg)"><input type="radio" name="d${h}" value="" checked><span>—</span></label></div></div>`).join("");
 $("winds").onchange = e => {
   const m = e.target.name.match(/^([wd])(\d+)$/);
-  if (m) { (m[1] === "w" ? wind : dir)[m[2]] = e.target.value; renderChart(); saveSessSoon(); }
+  if (m) { (m[1] === "w" ? wind : dir)[m[2]] = e.target.value; clearLogError(); renderChart(); saveSessSoon(); }
 };
 
 const TICK_LEVELS = [
@@ -1291,6 +1345,48 @@ const LOG_VER = "wl3";
 const isPublicUrl = u => { try { const x = new URL(u); return x.protocol === "https:" && x.hostname.includes(".") && !/\s/.test(u); } catch (e) { return false; } };
 const logClean = (s, max) => String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 
+function clearLogError() {
+  const box = $("logErrBox");
+  if (box) { box.classList.add("hide"); box.replaceChildren(); }
+  $("date").classList.remove("field-err");
+  $("lurl").classList.remove("field-err");
+  $("lnick").classList.remove("field-err");
+  $("sec2Card").classList.remove("card-err");
+  $("sec3Card").classList.remove("card-err");
+  $("lmsg").textContent = "";
+  $("msg").textContent = "";
+}
+
+function showLogError(title, hint, targetEl, scrollCard) {
+  clearLogError();
+  const box = $("logErrBox");
+  const main = document.createElement("div");
+  main.textContent = "⚠️ " + title;
+  box.appendChild(main);
+  if (hint) {
+    const sub = document.createElement("small");
+    sub.textContent = hint;
+    box.appendChild(sub);
+  }
+  box.classList.remove("hide");
+  $("lmsg").textContent = title;
+  $("msg").textContent = title;
+
+  if (targetEl === $("date")) $("date").classList.add("field-err");
+  if (targetEl === $("lurl")) $("lurl").classList.add("field-err");
+  if (targetEl === $("lnick")) $("lnick").classList.add("field-err");
+  if (scrollCard === "spot") $("sec2Card").classList.add("card-err");
+  if (scrollCard === "wind") $("sec3Card").classList.add("card-err");
+
+  if (targetEl && typeof targetEl.focus === "function") {
+    try { targetEl.focus({ preventScroll: true }); } catch (e) {}
+  }
+  const anchor = scrollCard === "spot" ? $("sec2Card") : scrollCard === "wind" ? $("sec3Card") : box;
+  if (anchor && typeof anchor.scrollIntoView === "function") {
+    anchor.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
 function getOrCreateClientUid() {
   let uid = lsGet(LS_CLIENT_UID) || "";
   if (!uid) {
@@ -1334,14 +1430,36 @@ function buildObsMap(wMap, dMap) {
 }
 
 async function buildLogRecord(o) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date || "")) throw new Error("Date required.");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date || "")) {
+    const err = new Error("日付が入力されていません。");
+    err.code = "NO_DATE";
+    err.hint = "②の「日付」を選んでからもう一度押してください。";
+    err.target = $("date");
+    throw err;
+  }
   const spotNameVal = logClean(o.spotName, 60);
-  if (!spotNameVal || !isAllowedSpot(spotNameVal)) throw new Error("Select a spot.");
+  if (!spotNameVal || !isAllowedSpot(spotNameVal)) {
+    const err = new Error("スポットが選ばれていません。");
+    err.code = "NO_SPOT";
+    err.hint = "②のスポット一覧または検索から場所を1つタップしてください。";
+    err.scrollCard = "spot";
+    throw err;
+  }
   const obs = buildObsMap(o.wind || {}, o.dir || {});
-  if (!Object.keys(obs).length) throw new Error("Select at least one wind hour.");
+  if (!Object.keys(obs).length) {
+    const err = new Error("時間別の風が1つも選ばれていません。");
+    err.code = "NO_WIND";
+    err.hint = "③の「時間別の風」で、少なくとも1つの時間帯の風速をタップしてください。";
+    err.scrollCard = "wind";
+    throw err;
+  }
   const url = String(o.url || "").trim();
   if (url && (!isPublicUrl(url) || url.length > 200)) {
-    throw new Error("Invalid URL (https://).");
+    const err = new Error("公開URLの形式が正しくありません。");
+    err.code = "BAD_URL";
+    err.hint = "https:// から始まるURLを入力するか、空欄のままにしてください。";
+    err.target = $("lurl");
+    throw err;
   }
   const nick = logClean(o.nickname, 30) || "Anon";
   const idHash = await computeAuthorHash();
@@ -1372,7 +1490,10 @@ async function buildLogRecord(o) {
 
 let shotHM = "";
 const hmOf = d => String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0");
-const logMsg = t => { $("lmsg").textContent = t; $("msg").textContent = t; };
+const logMsg = txt => {
+  if (!txt) { clearLogError(); return; }
+  showLogError(txt, "", null, "");
+};
 async function logPayload() {
   const sp = spotName();
   const o = {
@@ -1395,8 +1516,12 @@ function revealNickBox() {
   $("nickBox").classList.remove("hide");
   if (wasHidden && !nickPromptedOnce) {
     nickPromptedOnce = true;
-    $("lnick").focus();
-    logMsg(t("lnick.label", "Nickname"));
+    showLogError(
+      "ニックネーム欄を表示しました（空欄でもOKです）。",
+      "入力するか、そのままもう一度「風ログを共有する」を押してください。",
+      $("lnick"),
+      ""
+    );
     return true;
   }
   return false;
@@ -1413,12 +1538,12 @@ function logSig(rec) {
   return [rec.date, rec.spot_id, JSON.stringify(rec.obs), rec.url, rec.note].join("|");
 }
 function saveBlockReason(rec) {
-  if (saving) return t("work.default", "Processing…");
-  if (savedSigs().includes(logSig(rec))) return "Duplicate log.";
+  if (saving) return { msg: "送信処理中です。しばらくお待ちください。", hint: "" };
+  if (savedSigs().includes(logSig(rec))) return { msg: "同じ内容の風ログはすでに共有済みです。", hint: "重複送信を防ぐため制限されています。" };
   const wait = SAVE_COOLDOWN_MS - (Date.now() - (+lsGet(LS_LASTSAVE) || 0));
-  if (wait > 0) return `${Math.ceil(wait / 1000)}s`;
-  if (dayCount() >= SAVE_DAY_MAX) return `${SAVE_DAY_MAX}/day`;
-  return "";
+  if (wait > 0) return { msg: `連続送信の制限中です（あと${Math.ceil(wait / 1000)}秒お待ちください）。`, hint: "" };
+  if (dayCount() >= SAVE_DAY_MAX) return { msg: `本日の共有上限（1日${SAVE_DAY_MAX}回）に達しました。`, hint: "" };
+  return null;
 }
 function markSaved(rec) {
   const s = savedSigs(); s.push(logSig(rec));
@@ -1430,21 +1555,27 @@ const hideLogPanels = () => { ["urlAsk", "saveConfirm", "logDone"].forEach(id =>
 
 async function doSaveLog(record) {
   const why = saveBlockReason(record);
-  if (why) { logMsg(why); return; }
+  if (why) { showLogError(why.msg, why.hint, null, ""); return; }
   const btn = $("savelog");
   saving = true;
   let sent = false;
   btn.disabled = true; $("confYes").disabled = true;
+  clearLogError();
   try {
     if (!turnstileToken) {
-      logMsg("⏳ …");
+      $("lmsg").textContent = "⏳ 人間確認を完了しています…";
       if (!(await waitToken(30000))) {
-        logMsg("Timeout");
+        showLogError(
+          "人間確認がタイムアウトしました。",
+          "「🔄 もう一度確認する」を押してから再度お試しください。",
+          null,
+          ""
+        );
         $("tsRetry").classList.remove("hide");
         return;
       }
     }
-    logMsg(t("work.default", "Processing…"));
+    $("lmsg").textContent = "送信中…";
     sent = true;
     const res = await fetch(WORKER_URL, {
       method: "POST",
@@ -1454,16 +1585,27 @@ async function doSaveLog(record) {
     const data = await res.json().catch(() => null);
     if (!res.ok || !data || !data.ok) {
       const detail = (data && (data.detail || data.error)) || `HTTP ${res.status}`;
-      logMsg(`${detail}`);
+      showLogError(
+        `共有に失敗しました（${detail}）`,
+        "通信状態やサーバー側の設定を確認して、時間をおいて再度お試しください。",
+        null,
+        ""
+      );
       return;
     }
+    clearLogError();
     markSaved(record);
     hideLogPanels();
     $("logDone").classList.remove("hide");
     $("logDone").scrollIntoView({ block: "nearest" });
-    logMsg(`OK (${data.log_id || record.log_id})`);
+    $("lmsg").textContent = `OK (${data.log_id || record.log_id})`;
   } catch (e) {
-    logMsg(`${e && e.message ? e.message : "Error"}`);
+    showLogError(
+      `通信エラーが発生しました（${e && e.message ? e.message : "Error"}）`,
+      "インターネット接続を確認して、もう一度お試しください。",
+      null,
+      ""
+    );
   } finally {
     saving = false;
     btn.disabled = false; $("confYes").disabled = false;
@@ -1474,11 +1616,11 @@ async function doSaveLog(record) {
 let pendingRec = null;
 function askConfirm(rec) {
   const why = saveBlockReason(rec);
-  if (why) { logMsg(why); return; }
+  if (why) { showLogError(why.msg, why.hint, null, ""); return; }
+  clearLogError();
   pendingRec = rec;
   const hrs = Object.keys(rec.obs).length;
   $("confSum").textContent = `${rec.spot_name} · ${rec.date} · ${hrs}h · ${rec.author.name}`;
-  logMsg("");
   $("saveConfirm").classList.remove("hide");
   $("saveConfirm").scrollIntoView({ block: "nearest" });
 }
@@ -1488,15 +1630,23 @@ $("savelog").onclick = async () => {
   initTurnstile();
   hideLogPanels();
   let rec;
-  try { rec = await logPayload(); } catch (e) { logMsg(e.message); return; }
+  try { rec = await logPayload(); }
+  catch (e) {
+    showLogError(e.message, e.hint || "", e.target || null, e.scrollCard || "");
+    return;
+  }
   if (revealNickBox()) return;
-  if (!$("lurl").value.trim()) { logMsg(""); $("urlAsk").classList.remove("hide"); return; }
+  if (!$("lurl").value.trim()) { clearLogError(); $("urlAsk").classList.remove("hide"); return; }
   askConfirm(rec);
 };
 $("askSave").onclick = async () => {
   $("urlAsk").classList.add("hide");
   let rec;
-  try { rec = await logPayload(); } catch (e) { logMsg(e.message); return; }
+  try { rec = await logPayload(); }
+  catch (e) {
+    showLogError(e.message, e.hint || "", e.target || null, e.scrollCard || "");
+    return;
+  }
   askConfirm(rec);
 };
 $("askBack").onclick = () => { $("urlAsk").classList.add("hide"); $("lurl").focus(); };
@@ -1508,7 +1658,7 @@ $("confYes").onclick = async () => {
 };
 $("tsRetry").onclick = retryTurnstile;
 ["lurl", "lnick"].forEach(id => $(id).addEventListener("focus", () => initTurnstile()));
-$("confNo").onclick = () => { pendingRec = null; $("saveConfirm").classList.add("hide"); logMsg(""); };
+$("confNo").onclick = () => { pendingRec = null; $("saveConfirm").classList.add("hide"); clearLogError(); };
 
 const SESS_KEY = "wl_sess", SESS_MS = 5 * 60 * 1000;
 let sessReady = false, noSave = false, sessTimer = 0;
@@ -1568,10 +1718,10 @@ function restoreSess() {
   renderClipCmts();
   return s;
 }
-$("lnick").addEventListener("input", () => { lsSet(LS_NICK, $("lnick").value); saveSessSoon(); });
-$("date").addEventListener("input", () => { syncCommonText(false); saveSessSoon(); });
+$("lnick").addEventListener("input", () => { lsSet(LS_NICK, $("lnick").value); clearLogError(); saveSessSoon(); });
+$("date").addEventListener("input", () => { clearLogError(); syncCommonText(false); saveSessSoon(); });
 $("commonText").addEventListener("input", () => { commonTextEdited = true; saveSessSoon(); });
-$("lurl").addEventListener("input", saveSessSoon);
+$("lurl").addEventListener("input", () => { clearLogError(); saveSessSoon(); });
 $("vtitle").addEventListener("input", () => { titleEdited = true; titleFor = M ? M.sp : curSpot; saveSessSoon(); });
 $("vtitleEn").addEventListener("input", () => { titleEnEdited = true; titleFor = M ? M.sp : curSpot; saveSessSoon(); });
 $("h").addEventListener("input", () => { tagsEdited = true; tagsFor = M ? M.sp : curSpot; saveSessSoon(); });
@@ -1979,56 +2129,56 @@ const END_NOTE_BY_LANG = {
     "※風速は個人的な感覚です。",
     "同じ日・同じ場所でも感じ方は人それぞれ！",
     "あなたの体感もぜひ気軽に投稿してください 🙌",
-    "📊 みんなの風LOGは",
+    "📊 RideLog みんなの風LOGは",
     "https://gomawin.github.io/wind-uploader/log.html"
   ],
   en: [
     "*Wind speed is based on personal feel.",
     "Everyone feels the wind differently—even on the same day & spot!",
     "Feel free to share your own session log too 🙌",
-    "📊 Check everyone's Wind LOG at:",
+    "📊 Check everyone's RideLog Wind LOG at:",
     "https://gomawin.github.io/wind-uploader/log.html"
   ],
   de: [
     "*Die Windstärke basiert auf persönlichem Empfinden.",
     "Jeder empfindet den Wind anders – auch am selben Tag & Spot!",
     "Teile gerne auch deinen eigenen Wind-Log 🙌",
-    "📊 Alle Wind-Logs findest du unter:",
+    "📊 Alle RideLog Wind-Logs findest du unter:",
     "https://gomawin.github.io/wind-uploader/log.html"
   ],
   fr: [
     "*La force du vent est un ressenti personnel.",
     "Chacun ressent le vent différemment, même au même spot !",
     "N'hésitez pas à publier aussi votre ressenti 🙌",
-    "📊 Consultez tous les Wind LOG sur :",
+    "📊 Consultez tous les Wind LOG RideLog sur :",
     "https://gomawin.github.io/wind-uploader/log.html"
   ],
   es: [
     "*La velocidad del viento es una percepción personal.",
     "Cada persona siente el viento distinto, ¡incluso el mismo día!",
     "Anímate a compartir también tu propio registro 🙌",
-    "📊 Mira el Wind LOG de todos en:",
+    "📊 Mira el Wind LOG de RideLog en:",
     "https://gomawin.github.io/wind-uploader/log.html"
   ],
   it: [
     "*La velocità del vento è una sensazione personale.",
     "Ognuno percepisce il vento in modo diverso, anche nello stesso spot!",
     "Condividi anche tu le tue sensazioni senza esitare 🙌",
-    "📊 Guarda il Wind LOG di tutti su:",
+    "📊 Guarda il Wind LOG di RideLog su:",
     "https://gomawin.github.io/wind-uploader/log.html"
   ],
   pt: [
     "*A velocidade do vento é uma sensação pessoal.",
     "Cada pessoa sente o vento de um jeito, mesmo no mesmo dia e pico!",
     "Sinta-se à vontade para postar o seu relato também 🙌",
-    "📊 Veja o Wind LOG da galera em:",
+    "📊 Veja o Wind LOG do RideLog em:",
     "https://gomawin.github.io/wind-uploader/log.html"
   ],
   vi: [
     "*Tốc độ gió dựa trên cảm nhận cá nhân.",
     "Mỗi người cảm nhận gió khác nhau dù cùng ngày và cùng điểm chơi!",
     "Hãy thoải mái chia sẻ cảm nhận của riêng bạn nhé 🙌",
-    "📊 Xem Wind LOG của mọi người tại:",
+    "📊 Xem Wind LOG RideLog của mọi người tại:",
     "https://gomawin.github.io/wind-uploader/log.html"
   ]
 };
@@ -2353,14 +2503,14 @@ function generateTitleForLang(lang, sp, isoDate) {
   const wEn = wRange ? ` [${wRange}]` : "";
   const wJa = wRange ? `（${wRange}）` : "";
   const templates = {
-    ja: `【${spotLabel}】${isoDate} 今日の風速・コンディション記録${wJa}｜ウイングフォイル・ウインドサーフィン・カイトサーフィン`,
-    en: `${spotLabel} Wind & Conditions Report (${isoDate})${wEn} | WingFoil, Windsurf & Kitesurfing`,
-    de: `${spotLabel} Wind- & Spotbericht (${isoDate})${wEn} | WingFoil, Windsurfen & Kitesurfing`,
-    fr: `${spotLabel} Conditions & Vent (${isoDate})${wEn} | WingFoil, Windsurf & Kitesurfing`,
-    es: `${spotLabel} Reporte de Viento y Condiciones (${isoDate})${wEn} | WingFoil, Windsurf & Kitesurfing`,
-    it: `${spotLabel} Report Vento e Condizioni (${isoDate})${wEn} | WingFoil, Windsurf & Kitesurfing`,
-    pt: `${spotLabel} Condições e Vento (${isoDate})${wEn} | WingFoil, Windsurf & Kitesurfing`,
-    vi: `${spotLabel} Báo cáo Gió & Điều kiện (${isoDate})${wEn} | WingFoil, Windsurf & Kitesurfing`
+    ja: `【${spotLabel}】${isoDate} 風速・コンディション記録${wJa}｜ウイングフォイル・ウインドサーフィン・カイトサーフィン・パラグライダー | RideLog`,
+    en: `${spotLabel} Wind & Conditions (${isoDate})${wEn} | WingFoil, Windsurfing, Kitesurfing & Paragliding | RideLog`,
+    de: `${spotLabel} Wind- & Spotbericht (${isoDate})${wEn} | Wingfoilen, Windsurfen, Kitesurfen & Gleitschirm | RideLog`,
+    fr: `${spotLabel} Conditions & Vent (${isoDate})${wEn} | WingFoil, Planche à voile, Kitesurf & Parapente | RideLog`,
+    es: `${spotLabel} Reporte de Viento (${isoDate})${wEn} | WingFoil, Windsurf, Kitesurf & Parapente | RideLog`,
+    it: `${spotLabel} Report Vento (${isoDate})${wEn} | WingFoil, Windsurf, Kitesurf & Parapendio | RideLog`,
+    pt: `${spotLabel} Condições e Vento (${isoDate})${wEn} | WingFoil, Windsurf, Kitesurf & Parapente | RideLog`,
+    vi: `${spotLabel} Báo cáo Gió (${isoDate})${wEn} | Lướt ván cánh, Lướt ván buồm, Lướt ván diều & Dù lượn | RideLog`
   };
   return (templates[lang] || templates.en).slice(0, 100);
 }
@@ -2400,7 +2550,7 @@ function showResult() {
   const url = URL.createObjectURL(blob);
   $("out").src = url; $("out").play().catch(() => {});
   syncResultTitlesAndTags();
-  $("save").href = url; $("save").download = `wind_${M.date.slice(0, 10).replace(/\//g, "")}.${ext()}`;
+  $("save").href = url; $("save").download = `ridelog_${M.date.slice(0, 10).replace(/\//g, "")}.${ext()}`;
   $("result").hidden = false; $("result").scrollIntoView();
   saveSessSoon();
 }
@@ -2437,14 +2587,14 @@ function spotTags(sp) {
 const hashtags = sp => {
   const st = spotTags(sp);
   const multiLangTags = [
-    "#WingFoil #Windsurfing #Kitesurfing #WindReport #FoilSurfing #Shorts",
-    "#Wingfoilen #Windsurfen #Kitesurfen #Windbericht",
-    "#WingFoilFrance #PlancheAVoile #Kitesurf #BulletinVent",
-    "#WingFoilEspaña #Windsurf #Kitesurf #ParteDeViento",
-    "#WingFoilItalia #WindsurfItalia #KitesurfItalia #PrevisioniVento",
-    "#WingFoilBrasil #WindsurfBrasil #KitesurfBrasil #PrevisaoDoVento",
-    "#ウイングフォイル #ウインドサーフィン #カイトサーフィン #風情報 #今日の風",
-    "#LuotVanCanh #LuotVanBuom #LuotVanDieu #ThongTinGio"
+    "#RideLog #WingFoil #Windsurfing #Kitesurfing #Paragliding #WindReport #FoilSurfing #Shorts",
+    "#Wingfoilen #Windsurfen #Kitesurfen #Gleitschirm #Windbericht",
+    "#WingFoilFrance #PlancheAVoile #Kitesurf #Parapente #BulletinVent",
+    "#WingFoilEspaña #Windsurf #Kitesurf #Parapente #ParteDeViento",
+    "#WingFoilItalia #WindsurfItalia #KitesurfItalia #Parapendio #PrevisioniVento",
+    "#WingFoilBrasil #WindsurfBrasil #KitesurfBrasil #Parapente #PrevisaoDoVento",
+    "#ウイングフォイル #ウインドサーフィン #カイトサーフィン #パラグライダー #風情報 #今日の風",
+    "#LuotVanCanh #LuotVanBuom #LuotVanDieu #DuLuon #ThongTinGio"
   ].join(" ");
   return `${multiLangTags}${st ? " " + st : ""} #wing-log-goma`;
 };
@@ -2459,7 +2609,7 @@ $("copyH").onclick = () => copyTo($("h").value.trim(), "✓");
 $("share").onclick = async () => {
   const postTitle = combinedPostTitle();
   const postTags = $("h").value.trim();
-  const f = new File([blob], `wind.${ext()}`, { type: blob.type.split(";")[0] });
+  const f = new File([blob], `ridelog.${ext()}`, { type: blob.type.split(";")[0] });
   if (!navigator.canShare || !navigator.canShare({ files: [f] })) return alert("Share unsupported.");
   try { navigator.clipboard.writeText(`${postTitle}\n\n${postTags}`).catch(() => {}); } catch (e) {}
   try { await navigator.share({ files: [f], title: postTitle, text: `${postTitle}\n\n${postTags}` }); } catch (e) {}
@@ -2476,7 +2626,7 @@ $("api").onclick = () => {
 async function upload() {
   const type = blob.type.split(";")[0];
   const T = combinedPostTitle().slice(0, 100);
-  const meta = { snippet: { title: T, description: `${archiveText()}\n\n${$("h").value.trim()}`, tags: [T, "WingFoil", "Windsurfing", "Kitesurfing"], categoryId: "17" },
+  const meta = { snippet: { title: T, description: `${archiveText()}\n\n${$("h").value.trim()}`, tags: [T, "RideLog", "WingFoil", "Windsurfing", "Kitesurfing", "Paragliding"], categoryId: "17" },
                  recordingDetails: { locationDescription: spotShort(M.sp) },
                  status: { privacyStatus: $("priv").value, selfDeclaredMadeForKids: false } };
   const init = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,recordingDetails", {
