@@ -2428,9 +2428,9 @@ async function burn(dst, faceTracks) {
   let alive = true, t0 = 0;
   const loop = () => {
     if (!alive) return;
-    const t = (performance.now() - t0) / 1000;
-    render(t);
-    $("state").textContent = `${t("work.default", "Processing…")} ${Math.min(99, Math.round(t / total * 100))}%`;
+    const elapsed = (performance.now() - t0) / 1000;
+    render(elapsed);
+    $("state").textContent = `${t("work.default", "Processing…")} ${Math.min(99, Math.round(elapsed / total * 100))}%`;
     requestAnimationFrame(loop);
   };
   rec.start(1000); t0 = performance.now(); loop();
