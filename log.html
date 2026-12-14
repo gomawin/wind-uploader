@@ -82,6 +82,11 @@ h1{font-size:1.15rem;margin:0}
 .filter-panel{margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd)}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
 .fg label{display:block;font-size:.78rem;color:var(--mut);margin-bottom:3px;font-weight:600}
+.periodfg{grid-column:1/-1}
+.prange{display:flex;align-items:flex-start;gap:6px}
+.prange>div{flex:1;min-width:0;max-width:260px}
+.psep{padding-top:9px;color:var(--mut)}
+.fg label.sublbl{font-weight:400;font-size:.72rem;margin:3px 0 0}
 .fg-hint{font-size:.74rem;color:var(--mut);margin:6px 0 0}
 input[type=text],input[type=search],input[type=date],select{
   width:100%;padding:8px 10px;font:inherit;font-size:14px;
@@ -193,6 +198,12 @@ table.wtbl td{vertical-align:middle;height:68px}
 }
 
 .pager{display:flex;justify-content:center;margin-top:14px}
+.autotr{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:.78rem;color:var(--mut);cursor:pointer}
+.autotr input{width:auto}
+.tr-row{margin-top:4px}
+.tr-btn{font-size:11.5px!important;padding:3px 9px!important}
+.log-note-tr{border-left:3px solid var(--ac);margin-top:4px!important}
+.log-note-tr a{color:var(--ac)}
 .seo-sports{font-size:.72rem;color:var(--mut);margin:18px 0 0;line-height:1.5}
 </style>
 </head>
@@ -244,13 +255,19 @@ table.wtbl td{vertical-align:middle;height:68px}
 
   <div id="filterPanel" class="filter-panel hide">
     <div class="fgrid">
-      <div class="fg">
-        <label for="fFrom" data-i18n="log.date_from">Start date</label>
-        <input type="date" id="fFrom">
-      </div>
-      <div class="fg">
-        <label for="fTo" data-i18n="log.date_to">End date</label>
-        <input type="date" id="fTo">
+      <div class="fg periodfg">
+        <label data-i18n="log.period">Period</label>
+        <div class="prange">
+          <div>
+            <input type="date" id="fFrom">
+            <label for="fFrom" class="sublbl" data-i18n="log.date_from">From (empty = all)</label>
+          </div>
+          <span class="psep">〜</span>
+          <div>
+            <input type="date" id="fTo">
+            <label for="fTo" class="sublbl" data-i18n="log.date_to">To (default: today)</label>
+          </div>
+        </div>
       </div>
       <div class="fg spotfg">
         <label for="fSpotSearch" data-i18n="log.spot">Spot</label>
@@ -263,7 +280,7 @@ table.wtbl td{vertical-align:middle;height:68px}
         <datalist id="nickList"></datalist>
       </div>
     </div>
-    <p class="fg-hint" data-i18n="log.date_hint">Leave the start date empty to show all periods (the end date defaults to today). Pick dates from the calendar.</p>
+    <p class="fg-hint" data-i18n="log.date_hint">Pick dates from the calendar.</p>
     <div class="factions">
       <button type="button" id="btnReset" class="sub" data-i18n="log.reset_all">Clear all</button>
     </div>
@@ -272,6 +289,7 @@ table.wtbl td{vertical-align:middle;height:68px}
 
 <div class="legend" id="legendBox"></div>
 
+<label id="autoTrBox" class="autotr hide"><input type="checkbox" id="autoTr"><span data-i18n="log.tr_auto">Auto-translate comments written in other languages (browser translation)</span></label>
 <div id="status" class="mut" style="margin-bottom:8px" data-i18n="log.loading">Loading logs…</div>
 <div id="logList" class="log-list"></div>
 <div id="pager" class="pager hide">
@@ -412,34 +430,34 @@ const BUILTIN_I18N = {
   "vi": "↻ Làm mới"
  },
  "log.date_from": {
-  "ja": "開始日",
-  "en": "Start date",
-  "de": "Startdatum",
-  "fr": "Date de début",
-  "es": "Fecha de inicio",
-  "it": "Data di inizio",
-  "pt": "Data de início",
-  "vi": "Ngày bắt đầu"
+  "ja": "から（空欄＝すべて）",
+  "en": "From (empty = all)",
+  "de": "Von (leer = alle)",
+  "fr": "Du (vide = tout)",
+  "es": "Desde (vacío = todo)",
+  "it": "Dal (vuoto = tutto)",
+  "pt": "De (vazio = tudo)",
+  "vi": "Từ (để trống = tất cả)"
  },
  "log.date_to": {
-  "ja": "終了日",
-  "en": "End date",
-  "de": "Enddatum",
-  "fr": "Date de fin",
-  "es": "Fecha de fin",
-  "it": "Data di fine",
-  "pt": "Data de fim",
-  "vi": "Ngày kết thúc"
+  "ja": "まで（初期値：今日）",
+  "en": "To (default: today)",
+  "de": "Bis (Standard: heute)",
+  "fr": "Au (par défaut : aujourd’hui)",
+  "es": "Hasta (por defecto: hoy)",
+  "it": "Al (predefinito: oggi)",
+  "pt": "Até (predefinido: hoje)",
+  "vi": "Đến (mặc định: hôm nay)"
  },
  "log.date_hint": {
-  "ja": "開始日を空にするとすべての期間を表示します（終了日の初期値は今日）。カレンダーから選べます。",
-  "en": "Leave the start date empty to show all periods (the end date defaults to today). Pick dates from the calendar.",
-  "de": "Startdatum leer lassen, um alle Zeiträume anzuzeigen (Enddatum standardmäßig heute). Datum per Kalender wählbar.",
-  "fr": "Laissez la date de début vide pour tout afficher (la date de fin est aujourd’hui par défaut). Choisissez dans le calendrier.",
-  "es": "Deja la fecha de inicio vacía para ver todo (la fecha de fin es hoy por defecto). Elige en el calendario.",
-  "it": "Lascia vuota la data di inizio per mostrare tutto (la data di fine è oggi per impostazione predefinita). Scegli dal calendario.",
-  "pt": "Deixe a data de início vazia para mostrar tudo (a data de fim é hoje por defeito). Escolha no calendário.",
-  "vi": "Để trống ngày bắt đầu để hiện tất cả (ngày kết thúc mặc định là hôm nay). Chọn ngày từ lịch."
+  "ja": "日付はカレンダーから選べます。",
+  "en": "Pick dates from the calendar.",
+  "de": "Das Datum kann im Kalender gewählt werden.",
+  "fr": "Choisissez les dates dans le calendrier.",
+  "es": "Elige las fechas en el calendario.",
+  "it": "Scegli le date dal calendario.",
+  "pt": "Escolha as datas no calendário.",
+  "vi": "Chọn ngày từ lịch."
  },
  "log.spot": {
   "ja": "スポット",
@@ -760,6 +778,86 @@ const BUILTIN_I18N = {
   "it": "NO",
   "pt": "NO",
   "vi": "TB"
+ },
+ "log.period": {
+  "ja": "期間",
+  "en": "Period",
+  "de": "Zeitraum",
+  "fr": "Période",
+  "es": "Período",
+  "it": "Periodo",
+  "pt": "Período",
+  "vi": "Khoảng thời gian"
+ },
+ "log.tr_btn": {
+  "ja": "🌐 翻訳",
+  "en": "🌐 Translate",
+  "de": "🌐 Übersetzen",
+  "fr": "🌐 Traduire",
+  "es": "🌐 Traducir",
+  "it": "🌐 Traduci",
+  "pt": "🌐 Traduzir",
+  "vi": "🌐 Dịch"
+ },
+ "log.tr_hide": {
+  "ja": "🌐 翻訳を閉じる",
+  "en": "🌐 Hide translation",
+  "de": "🌐 Übersetzung ausblenden",
+  "fr": "🌐 Masquer la traduction",
+  "es": "🌐 Ocultar traducción",
+  "it": "🌐 Nascondi traduzione",
+  "pt": "🌐 Ocultar tradução",
+  "vi": "🌐 Ẩn bản dịch"
+ },
+ "log.tr_loading": {
+  "ja": "翻訳中…",
+  "en": "Translating…",
+  "de": "Wird übersetzt …",
+  "fr": "Traduction…",
+  "es": "Traduciendo…",
+  "it": "Traduzione…",
+  "pt": "A traduzir…",
+  "vi": "Đang dịch…"
+ },
+ "log.tr_dl": {
+  "ja": "翻訳データを準備中… {p}%",
+  "en": "Preparing translation data… {p}%",
+  "de": "Übersetzungsdaten werden vorbereitet … {p}%",
+  "fr": "Préparation des données de traduction… {p}%",
+  "es": "Preparando datos de traducción… {p}%",
+  "it": "Preparazione dei dati di traduzione… {p}%",
+  "pt": "A preparar dados de tradução… {p}%",
+  "vi": "Đang chuẩn bị dữ liệu dịch… {p}%"
+ },
+ "log.tr_fail": {
+  "ja": "翻訳できませんでした。",
+  "en": "Could not translate.",
+  "de": "Übersetzung nicht möglich.",
+  "fr": "Traduction impossible.",
+  "es": "No se pudo traducir.",
+  "it": "Impossibile tradurre.",
+  "pt": "Não foi possível traduzir.",
+  "vi": "Không thể dịch."
+ },
+ "log.tr_ext": {
+  "ja": "このブラウザ内では翻訳できません。外部の翻訳サイトで開く ↗",
+  "en": "Can’t translate inside this browser. Open in an external translator ↗",
+  "de": "In diesem Browser nicht übersetzbar. In externem Übersetzer öffnen ↗",
+  "fr": "Traduction impossible dans ce navigateur. Ouvrir dans un traducteur externe ↗",
+  "es": "No se puede traducir en este navegador. Abrir en un traductor externo ↗",
+  "it": "Impossibile tradurre in questo browser. Apri in un traduttore esterno ↗",
+  "pt": "Não é possível traduzir neste navegador. Abrir num tradutor externo ↗",
+  "vi": "Trình duyệt này không dịch được. Mở bằng trình dịch bên ngoài ↗"
+ },
+ "log.tr_auto": {
+  "ja": "他の言語のコメントを自動で翻訳する（ブラウザの翻訳機能）",
+  "en": "Auto-translate comments written in other languages (browser translation)",
+  "de": "Kommentare in anderen Sprachen automatisch übersetzen (Browser-Übersetzung)",
+  "fr": "Traduire automatiquement les commentaires dans d’autres langues (traduction du navigateur)",
+  "es": "Traducir automáticamente los comentarios en otros idiomas (traducción del navegador)",
+  "it": "Traduci automaticamente i commenti in altre lingue (traduzione del browser)",
+  "pt": "Traduzir automaticamente comentários noutros idiomas (tradução do navegador)",
+  "vi": "Tự động dịch bình luận bằng ngôn ngữ khác (dịch của trình duyệt)"
  },
  "lang.label": {
   "ja": "表示言語",
@@ -1253,6 +1351,102 @@ async function hydrateOgpThumbnails() {
   }
 }
 
+/* ===== コメント翻訳（ブラウザ内蔵の Translator / LanguageDetector API を使用。非対応ブラウザは外部翻訳リンクにフォールバック） ===== */
+const LS_AUTOTR = "wl_autotr";
+const HAS_TRANSLATOR = typeof self.Translator !== "undefined";
+const HAS_DETECTOR = typeof self.LanguageDetector !== "undefined";
+let RENDER_TOKEN = 0;
+let TR_DETECTOR = null;
+const TR_CACHE = new Map();       // "src>dst|text" → 訳文
+const TR_ENGINES = new Map();     // "src>dst" → Translator
+
+function heuristicLang(text) {
+  if (/[\u3040-\u30ff]/.test(text)) return "ja";
+  if (/[\uac00-\ud7af]/.test(text)) return "ko";
+  if (/[\u4e00-\u9fff]/.test(text)) return "zh";
+  if (/[ạảãàáâậầấẩẫăắằặẳẵẹẻẽèéêếềệểễịỉĩìíọỏõòóôộồốổỗơớờợởỡụủũùúưựừứửữỳỵỷỹđ]/i.test(text)) return "vi";
+  if (/[\u0400-\u04ff]/.test(text)) return "ru";
+  return "";
+}
+async function detectLang(text) {
+  if (HAS_DETECTOR) {
+    try {
+      if (!TR_DETECTOR) TR_DETECTOR = await self.LanguageDetector.create();
+      const r = await TR_DETECTOR.detect(text);
+      if (r && r[0] && r[0].detectedLanguage && r[0].detectedLanguage !== "und" && r[0].confidence >= 0.4) {
+        return String(r[0].detectedLanguage).toLowerCase().split("-")[0];
+      }
+    } catch (e) {}
+  }
+  return heuristicLang(text);
+}
+async function getEngine(src, dst, onProgress) {
+  const key = `${src}>${dst}`;
+  if (TR_ENGINES.has(key)) return TR_ENGINES.get(key);
+  const av = await self.Translator.availability({ sourceLanguage: src, targetLanguage: dst });
+  if (av === "unavailable") return null;
+  const eng = await self.Translator.create({
+    sourceLanguage: src, targetLanguage: dst,
+    monitor(m) { m.addEventListener("downloadprogress", ev => onProgress && onProgress(Math.round((ev.loaded || 0) * 100))); }
+  });
+  TR_ENGINES.set(key, eng);
+  return eng;
+}
+function extLinkHtml(text) {
+  const g = `https://translate.google.com/?sl=auto&tl=${encodeURIComponent(curLang)}&text=${encodeURIComponent(text.slice(0, 1500))}&op=translate`;
+  return `<a href="${escapeHtml(g)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("log.tr_ext", ""))}</a>`;
+}
+async function translateNote(wrap, forceShow) {
+  const btn = wrap.querySelector("[data-tr]");
+  const out = wrap.querySelector(".log-note-tr");
+  if (!btn || !out) return;
+  if (!forceShow && !out.classList.contains("hide")) {          // 表示中 → 閉じる
+    out.classList.add("hide");
+    btn.textContent = t("log.tr_btn", "Translate");
+    return;
+  }
+  const text = wrap.querySelector(".ntxt").textContent;
+  btn.disabled = true;
+  btn.textContent = t("log.tr_loading", "…");
+  try {
+    const src = await detectLang(text);
+    if (!src) { out.innerHTML = extLinkHtml(text); out.classList.remove("hide"); return; }
+    if (src === curLang) return;
+    const ck = `${src}>${curLang}|${text}`;
+    let tr = TR_CACHE.get(ck);
+    if (tr === undefined) {
+      const eng = await getEngine(src, curLang, p => { btn.textContent = tf("log.tr_dl", { p }); });
+      if (!eng) { out.innerHTML = extLinkHtml(text); out.classList.remove("hide"); return; }
+      btn.textContent = t("log.tr_loading", "…");
+      tr = await eng.translate(text);
+      TR_CACHE.set(ck, tr);
+    }
+    out.textContent = "🌐 " + tr;
+    out.classList.remove("hide");
+  } catch (e) {
+    out.textContent = t("log.tr_fail", "");
+    out.classList.remove("hide");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = out.classList.contains("hide") || out.querySelector("a") || out.textContent === t("log.tr_fail", "")
+      ? t("log.tr_btn", "Translate") : t("log.tr_hide", "Hide translation");
+  }
+}
+// 描画後：コメントの言語を判定し、自分の言語と違うものだけに翻訳ボタンを出す
+async function setupNoteTranslation(token) {
+  if (!HAS_TRANSLATOR) return;
+  const auto = $("autoTr").checked;
+  for (const wrap of document.querySelectorAll("#logList .note-wrap")) {
+    if (token !== RENDER_TOKEN) return;
+    const text = wrap.querySelector(".ntxt").textContent;
+    const src = await detectLang(text);
+    if (token !== RENDER_TOKEN) return;
+    if (src && src === curLang) continue;                       // すでに自分の言語
+    wrap.querySelector(".tr-row").classList.remove("hide");
+    if (auto) await translateNote(wrap, true);
+  }
+}
+
 function renderLogs() {
   const total = ALL_LOGS.length;
   const hit = FILTERED_LOGS.length;
@@ -1320,7 +1514,19 @@ function renderLogs() {
     }
 
     const cleanedNote = cleanCommentText(r.note);
-    const noteHtml = cleanedNote ? `<p class="log-note">💬 ${escapeHtml(cleanedNote)}</p>` : "";
+    let noteHtml = "";
+    if (cleanedNote) {
+      const trLabel = escapeHtml(t("log.tr_btn", "Translate"));
+      const gUrl = `https://translate.google.com/?sl=auto&tl=${encodeURIComponent(curLang)}&text=${encodeURIComponent(cleanedNote.slice(0, 1500))}&op=translate`;
+      const trCtl = HAS_TRANSLATOR
+        ? `<button type="button" class="sub tr-btn" data-tr>${trLabel}</button>`
+        : `<a class="btn sub tr-btn" href="${escapeHtml(gUrl)}" target="_blank" rel="noopener noreferrer">${trLabel} ↗</a>`;
+      noteHtml = `<div class="note-wrap">
+          <p class="log-note" translate="yes">💬 <span class="ntxt">${escapeHtml(cleanedNote)}</span></p>
+          <div class="tr-row${HAS_TRANSLATOR ? " hide" : ""}">${trCtl}</div>
+          <p class="log-note log-note-tr hide" translate="no"></p>
+        </div>`;
+    }
 
     return `
       <article class="log-item">
@@ -1349,6 +1555,7 @@ function renderLogs() {
 
   $("pager").classList.toggle("hide", hit <= RENDER_LIMIT);
   hydrateOgpThumbnails();
+  setupNoteTranslation(++RENDER_TOKEN);
 }
 
 /* 言語変更時：静的テキスト＋動的描画をまとめて更新 */
@@ -1420,6 +1627,8 @@ $("btnCopyUrl").onclick = async () => {
 $("btnMore").onclick = () => { RENDER_LIMIT += PAGE_STEP; renderLogs(); };
 
 $("logList").addEventListener("click", e => {
+  const trBtn = e.target.closest("[data-tr]");
+  if (trBtn) { translateNote(trBtn.closest(".note-wrap"), false); return; }
   const spBtn = e.target.closest("[data-set-spot]");
   if (spBtn) {
     setSpot(spBtn.getAttribute("data-set-spot"));
@@ -1473,6 +1682,14 @@ $("btnBannerReload").onclick = init;
 applyI18nToDOM();
 renderLegend();
 $("fTo").value = todayStr();
+if (HAS_TRANSLATOR) {
+  $("autoTrBox").classList.remove("hide");
+  $("autoTr").checked = lsGet(LS_AUTOTR) === "1";
+  $("autoTr").addEventListener("change", () => {
+    lsSet(LS_AUTOTR, $("autoTr").checked ? "1" : "0");
+    renderLogs();
+  });
+}
 loadI18n().then(rerenderAll);
 init();
 </script>

@@ -830,34 +830,34 @@
     "vi": "↻ Làm mới"
   },
   "log.date_from": {
-    "ja": "開始日",
-    "en": "Start date",
-    "de": "Startdatum",
-    "fr": "Date de début",
-    "es": "Fecha de inicio",
-    "it": "Data di inizio",
-    "pt": "Data de início",
-    "vi": "Ngày bắt đầu"
+    "ja": "から（空欄＝すべて）",
+    "en": "From (empty = all)",
+    "de": "Von (leer = alle)",
+    "fr": "Du (vide = tout)",
+    "es": "Desde (vacío = todo)",
+    "it": "Dal (vuoto = tutto)",
+    "pt": "De (vazio = tudo)",
+    "vi": "Từ (để trống = tất cả)"
   },
   "log.date_to": {
-    "ja": "終了日",
-    "en": "End date",
-    "de": "Enddatum",
-    "fr": "Date de fin",
-    "es": "Fecha de fin",
-    "it": "Data di fine",
-    "pt": "Data de fim",
-    "vi": "Ngày kết thúc"
+    "ja": "まで（初期値：今日）",
+    "en": "To (default: today)",
+    "de": "Bis (Standard: heute)",
+    "fr": "Au (par défaut : aujourd’hui)",
+    "es": "Hasta (por defecto: hoy)",
+    "it": "Al (predefinito: oggi)",
+    "pt": "Até (predefinido: hoje)",
+    "vi": "Đến (mặc định: hôm nay)"
   },
   "log.date_hint": {
-    "ja": "開始日を空にするとすべての期間を表示します（終了日の初期値は今日）。カレンダーから選べます。",
-    "en": "Leave the start date empty to show all periods (the end date defaults to today). Pick dates from the calendar.",
-    "de": "Startdatum leer lassen, um alle Zeiträume anzuzeigen (Enddatum standardmäßig heute). Datum per Kalender wählbar.",
-    "fr": "Laissez la date de début vide pour tout afficher (la date de fin est aujourd’hui par défaut). Choisissez dans le calendrier.",
-    "es": "Deja la fecha de inicio vacía para ver todo (la fecha de fin es hoy por defecto). Elige en el calendario.",
-    "it": "Lascia vuota la data di inizio per mostrare tutto (la data di fine è oggi per impostazione predefinita). Scegli dal calendario.",
-    "pt": "Deixe a data de início vazia para mostrar tudo (a data de fim é hoje por defeito). Escolha no calendário.",
-    "vi": "Để trống ngày bắt đầu để hiện tất cả (ngày kết thúc mặc định là hôm nay). Chọn ngày từ lịch."
+    "ja": "日付はカレンダーから選べます。",
+    "en": "Pick dates from the calendar.",
+    "de": "Das Datum kann im Kalender gewählt werden.",
+    "fr": "Choisissez les dates dans le calendrier.",
+    "es": "Elige las fechas en el calendario.",
+    "it": "Scegli le date dal calendario.",
+    "pt": "Escolha as datas no calendário.",
+    "vi": "Chọn ngày từ lịch."
   },
   "log.spot": {
     "ja": "スポット",
@@ -1178,5 +1178,85 @@
     "it": "NO",
     "pt": "NO",
     "vi": "TB"
+  },
+  "log.period": {
+    "ja": "期間",
+    "en": "Period",
+    "de": "Zeitraum",
+    "fr": "Période",
+    "es": "Período",
+    "it": "Periodo",
+    "pt": "Período",
+    "vi": "Khoảng thời gian"
+  },
+  "log.tr_btn": {
+    "ja": "🌐 翻訳",
+    "en": "🌐 Translate",
+    "de": "🌐 Übersetzen",
+    "fr": "🌐 Traduire",
+    "es": "🌐 Traducir",
+    "it": "🌐 Traduci",
+    "pt": "🌐 Traduzir",
+    "vi": "🌐 Dịch"
+  },
+  "log.tr_hide": {
+    "ja": "🌐 翻訳を閉じる",
+    "en": "🌐 Hide translation",
+    "de": "🌐 Übersetzung ausblenden",
+    "fr": "🌐 Masquer la traduction",
+    "es": "🌐 Ocultar traducción",
+    "it": "🌐 Nascondi traduzione",
+    "pt": "🌐 Ocultar tradução",
+    "vi": "🌐 Ẩn bản dịch"
+  },
+  "log.tr_loading": {
+    "ja": "翻訳中…",
+    "en": "Translating…",
+    "de": "Wird übersetzt …",
+    "fr": "Traduction…",
+    "es": "Traduciendo…",
+    "it": "Traduzione…",
+    "pt": "A traduzir…",
+    "vi": "Đang dịch…"
+  },
+  "log.tr_dl": {
+    "ja": "翻訳データを準備中… {p}%",
+    "en": "Preparing translation data… {p}%",
+    "de": "Übersetzungsdaten werden vorbereitet … {p}%",
+    "fr": "Préparation des données de traduction… {p}%",
+    "es": "Preparando datos de traducción… {p}%",
+    "it": "Preparazione dei dati di traduzione… {p}%",
+    "pt": "A preparar dados de tradução… {p}%",
+    "vi": "Đang chuẩn bị dữ liệu dịch… {p}%"
+  },
+  "log.tr_fail": {
+    "ja": "翻訳できませんでした。",
+    "en": "Could not translate.",
+    "de": "Übersetzung nicht möglich.",
+    "fr": "Traduction impossible.",
+    "es": "No se pudo traducir.",
+    "it": "Impossibile tradurre.",
+    "pt": "Não foi possível traduzir.",
+    "vi": "Không thể dịch."
+  },
+  "log.tr_ext": {
+    "ja": "このブラウザ内では翻訳できません。外部の翻訳サイトで開く ↗",
+    "en": "Can’t translate inside this browser. Open in an external translator ↗",
+    "de": "In diesem Browser nicht übersetzbar. In externem Übersetzer öffnen ↗",
+    "fr": "Traduction impossible dans ce navigateur. Ouvrir dans un traducteur externe ↗",
+    "es": "No se puede traducir en este navegador. Abrir en un traductor externo ↗",
+    "it": "Impossibile tradurre in questo browser. Apri in un traduttore esterno ↗",
+    "pt": "Não é possível traduzir neste navegador. Abrir num tradutor externo ↗",
+    "vi": "Trình duyệt này không dịch được. Mở bằng trình dịch bên ngoài ↗"
+  },
+  "log.tr_auto": {
+    "ja": "他の言語のコメントを自動で翻訳する（ブラウザの翻訳機能）",
+    "en": "Auto-translate comments written in other languages (browser translation)",
+    "de": "Kommentare in anderen Sprachen automatisch übersetzen (Browser-Übersetzung)",
+    "fr": "Traduire automatiquement les commentaires dans d’autres langues (traduction du navigateur)",
+    "es": "Traducir automáticamente los comentarios en otros idiomas (traducción del navegador)",
+    "it": "Traduci automaticamente i commenti in altre lingue (traduzione del browser)",
+    "pt": "Traduzir automaticamente comentários noutros idiomas (tradução do navegador)",
+    "vi": "Tự động dịch bình luận bằng ngôn ngữ khác (dịch của trình duyệt)"
   }
 }
