@@ -1,12 +1,34 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>風ログ一覧（Wind Logs）</title>
+<title data-i18n="log.title">RideLog List | WingFoil, Windsurfing, Kitesurfing, Parawing &amp; Paragliding</title>
+<meta id="metaDesc" name="description" content="A free board to post and browse RideLog (hourly wind speed &amp; direction) for WingFoil, Windsurfing, Kitesurfing, Parawing and Paragliding. No video required. ウイングフォイル・ウインドサーフィン・カイトサーフィン・パラウイング・パラグライダーのRideLog投稿・閲覧。">
+<meta name="keywords" content="RideLog, WingFoil, Wingfoiling, Windsurfing, Windsurf, Kitesurfing, Kitesurf, Kiteboarding, Parawing, Parawing foil, Paragliding, wind log, session log, post RideLog, ウイングフォイル, ウインドサーフィン, カイトサーフィン, パラウイング, パラグライダー, ライドログ, 風速, 投稿, Wingfoilen, Windsurfen, Kitesurfen, Gleitschirm, Planche à voile, Parapente, Parapendio, Lướt ván cánh, Lướt ván buồm, Lướt ván diều, Dù lượn, 윙포일, 윈드서핑, 카이트서핑, 패러윙, 패러글라이딩, 翼板冲浪, 风帆冲浪, 风筝冲浪, 滑翔伞, 风速记录">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://gomawin.github.io/wind-uploader/log.html">
+<meta property="og:title" content="RideLog List - WingFoil, Windsurfing, Kitesurfing, Parawing &amp; Paragliding">
+<meta property="og:description" content="Post and browse session RideLog (hourly wind speed &amp; direction) for WingFoil, Windsurfing, Kitesurfing, Parawing and Paragliding.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gomawin.github.io/wind-uploader/log.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "RideLog List",
+  "alternateName": ["RideLog一覧", "RideLog-Liste", "Liste RideLog", "Lista de RideLog", "Elenco RideLog", "Danh sách RideLog"],
+  "url": "https://gomawin.github.io/wind-uploader/log.html",
+  "description": "Post and browse session RideLog (hourly wind speed and direction) for WingFoil, Windsurfing, Kitesurfing, Parawing and Paragliding.",
+  "inLanguage": ["ja", "en", "de", "fr", "es", "it", "pt", "vi"],
+  "keywords": "RideLog, WingFoil, Windsurfing, Kitesurfing, Parawing, Paragliding, ウイングフォイル, ウインドサーフィン, カイトサーフィン, パラウイング, パラグライダー, Wingfoilen, Windsurfen, Kitesurfen, Gleitschirm, Planche à voile, Parapente, Parapendio, Lướt ván cánh, Lướt ván buồm, Lướt ván diều, Dù lượn, 윙포일, 윈드서핑, 카이트서핑, 패러글라이딩, 风帆冲浪, 风筝冲浪, 滑翔伞",
+  "isPartOf": { "@type": "WebSite", "name": "RideLog", "url": "https://gomawin.github.io/wind-uploader/" }
+}
+</script>
 <style>
 :root{
   --bg:#f4f6f8;--fg:#14202b;--card:#fff;--ac:#0a7ea4;--bd:#cfd8dc;--mut:#5b6b77;--subbg:#eef2f5;--intro:#e8f4f8;
+  color-scheme:light dark;
 }
 @media(prefers-color-scheme:dark){
   :root{--bg:#10161c;--fg:#e8eef2;--card:#1a232b;--ac:#4cc3e8;--bd:#33424d;--mut:#9fb0bb;--subbg:#222d37;--intro:#152834}
@@ -23,8 +45,12 @@ body{
   max-width:920px;margin-inline:auto;
   -webkit-tap-highlight-color:transparent;
 }
-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px;flex-wrap:wrap}
 h1{font-size:1.15rem;margin:0}
+.hright{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.langbar{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.langbar label{font-size:.78rem;color:var(--mut);white-space:nowrap}
+.langbar select{width:auto;padding:6px 8px;font-size:.85rem;border-radius:8px}
 .navlink{
   font-size:.82rem;color:#fff;background:var(--ac);text-decoration:none;
   border:1px solid var(--ac);padding:6px 11px;border-radius:8px;font-weight:700;white-space:nowrap;
@@ -33,7 +59,6 @@ h1{font-size:1.15rem;margin:0}
 .mut{color:var(--mut);font-size:.8rem}
 .hide{display:none!important}
 
-/* ウェルカム・安心投稿案内カード */
 .welcome-card{
   background:var(--intro);border:1px solid var(--ac);border-radius:12px;
   padding:10px 12px;margin-bottom:10px;display:flex;flex-direction:column;gap:6px;
@@ -42,7 +67,6 @@ h1{font-size:1.15rem;margin:0}
 .welcome-text{font-size:.82rem;color:var(--fg);margin:0;line-height:1.5}
 .welcome-note{font-size:.76rem;color:var(--mut);margin:0}
 
-/* アコーディオン式フィルター */
 .filter-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .filter-toggle{
   background:var(--subbg);color:var(--fg);border:1px solid var(--bd);
@@ -58,10 +82,12 @@ h1{font-size:1.15rem;margin:0}
 .filter-panel{margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd)}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
 .fg label{display:block;font-size:.78rem;color:var(--mut);margin-bottom:3px;font-weight:600}
+.fg-hint{font-size:.74rem;color:var(--mut);margin:6px 0 0}
 input[type=text],input[type=search],input[type=date],select{
   width:100%;padding:8px 10px;font:inherit;font-size:14px;
   border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);
 }
+input[type=date]{min-height:38px}
 .factions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center}
 button,.btn{
   -webkit-appearance:none;appearance:none;cursor:pointer;touch-action:manipulation;
@@ -72,49 +98,68 @@ button,.btn{
 button.sub,.btn.sub{background:transparent;color:var(--ac);border:1px solid var(--ac)}
 button:disabled{opacity:.5;cursor:default}
 
-/* コンパクト凡例 */
+/* スポット検索（index.htmlと同じ：名前＋英語名） */
+.spotfg{position:relative}
+.spot-pick{
+  margin-top:6px;max-height:280px;overflow:auto;border:1px solid var(--bd);border-radius:8px;
+  background:var(--card);display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;padding:6px;
+}
+button.sp{
+  flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;gap:0;
+  background:var(--subbg);color:var(--fg);border:1px solid var(--bd);font-weight:600;font-size:13px;line-height:1.25;
+  padding:7px 9px;border-radius:8px;min-width:0;
+}
+button.sp .spmain{word-break:break-word}
+button.sp .spsub{display:block;font-size:11px;font-weight:400;color:var(--mut);margin-top:2px;word-break:break-word}
+button.sp .spcnt{font-size:10.5px;font-weight:400;color:var(--mut);margin-left:4px}
+button.sp.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+button.sp.on .spsub,button.sp.on .spcnt{color:rgba(255,255,255,.85)}
+
 .legend{
-  display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;
+  display:flex;flex-wrap:wrap;gap:6px 10px;align-items:flex-start;
   font-size:11px;margin-bottom:8px;padding:7px 9px;background:var(--subbg);border-radius:8px;
 }
-.leg-item{display:inline-flex;align-items:center;gap:2px}
+.leg-item{display:inline-flex;flex-direction:column;align-items:center;gap:0;line-height:1.2;min-width:38px}
+.leg-item b{font-size:11px}
+.leg-item small{font-size:10px;color:var(--mut)}
 .leg-sub{width:100%;font-size:11px;color:var(--mut);margin-top:2px}
 
-/* 保存直後バナー */
 .saved-banner{
   background:var(--card);border:2px solid var(--ac);border-radius:10px;
   padding:8px 10px;margin-bottom:10px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:8px;
 }
 
-/* ログカード */
 .log-list{display:grid;gap:10px}
 .log-item{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 11px;display:grid;gap:8px}
 .log-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 .log-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .badge-date{font-weight:700;font-size:.95rem}
-.badge-spot{background:var(--ac);color:#fff;padding:2px 9px;border-radius:999px;font-size:.8rem;font-weight:700;cursor:pointer;border:0}
+.badge-spot{
+  background:var(--ac);color:#fff;padding:3px 10px;border-radius:12px;font-size:.8rem;font-weight:700;cursor:pointer;border:0;
+  display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1.2;text-align:left;
+}
+.badge-spot small{font-size:.68rem;font-weight:400;opacity:.88}
 .badge-nick{background:var(--subbg);color:var(--fg);border:1px solid var(--bd);padding:2px 8px;border-radius:999px;font-size:.78rem;cursor:pointer}
 .log-note{margin:0;font-size:.86rem;white-space:pre-wrap;background:var(--subbg);padding:7px 9px;border-radius:7px;line-height:1.45}
 
-/* メインレイアウト */
 .log-body{display:grid;grid-template-columns:1fr;gap:8px}
 @media(min-width:740px){
   .log-body.has-media{grid-template-columns:1fr 210px;align-items:start}
 }
 
-/* 時間別風テーブル */
 .wtbl-wrap{border:1px solid var(--bd);border-radius:8px;overflow:hidden}
 table.wtbl{width:100%;border-collapse:collapse;text-align:center;table-layout:fixed}
 table.wtbl th,table.wtbl td{border-right:1px solid var(--bd);padding:3px 0}
 table.wtbl th:last-child,table.wtbl td:last-child{border-right:0}
 table.wtbl th{background:var(--subbg);color:var(--mut);font-weight:700;font-size:10.5px;border-bottom:1px solid var(--bd)}
-table.wtbl td{vertical-align:middle;height:54px}
+table.wtbl td{vertical-align:middle;height:68px}
 .wcell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-.wspd{font-weight:700;font-size:9.5px;line-height:1.05;letter-spacing:-0.3px}
+.wkn{font-weight:700;font-size:9.5px;line-height:1.05;letter-spacing:-0.3px}
+.wms{font-weight:500;font-size:9px;line-height:1.05;letter-spacing:-0.3px;color:var(--mut)}
 .wdir{font-size:9px;color:var(--mut);line-height:1.05}
 .wempty{color:var(--bd);font-size:12px}
+.unit-cap{text-align:right;font-size:10px;color:var(--mut);margin-top:2px}
 
-/* サムネイル・リンクカード */
 .media-box{border:1px solid var(--bd);border-radius:9px;overflow:hidden;background:var(--subbg)}
 .media-link{text-decoration:none;color:inherit;display:flex;align-items:stretch;min-height:60px}
 .thumb-wrap{
@@ -148,38 +193,50 @@ table.wtbl td{vertical-align:middle;height:54px}
 }
 
 .pager{display:flex;justify-content:center;margin-top:14px}
+.seo-sports{font-size:.72rem;color:var(--mut);margin:18px 0 0;line-height:1.5}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>🌬 風ログ一覧</h1>
-  <a href="./index.html" class="navlink">＋ 風ログを投稿する</a>
+  <h1 data-i18n="log.heading">🌬 RideLog List</h1>
+  <div class="hright">
+    <div class="langbar">
+      <label for="langSelect" data-i18n="lang.label">Language</label>
+      <select id="langSelect" aria-label="Language">
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option value="it">Italiano</option>
+        <option value="pt">Português</option>
+        <option value="ja">日本語</option>
+        <option value="vi">Tiếng Việt</option>
+      </select>
+    </div>
+    <a href="./index.html" class="navlink" data-i18n="log.post_btn">+ Post a RideLog</a>
+  </div>
 </header>
 
 <div class="welcome-card">
-  <p class="welcome-title">🤝 だれでも気軽に風ログを投稿できます！みんなで情報共有しよう</p>
-  <p class="welcome-text">
-    「今日はこれくらい吹いていたよ！」という現地のリアルな体感をみんなで持ち寄る掲示板です。動画がなくても、風データだけの投稿も大歓迎です。
-  </p>
-  <p class="welcome-note">
-    ※風速や風向きは厳密な数値でなくても大丈夫です。すべて<strong>投稿者本人の感覚による目安</strong>として気軽に入力してください。
-  </p>
+  <p class="welcome-title" data-i18n="log.welcome_title">🤝 Anyone can post a RideLog! Let's share info together</p>
+  <p class="welcome-text" data-i18n="log.welcome_text">A board where everyone shares real on-site impressions like “Here’s how I enjoyed today!” Posts with wind data only, without any video, are very welcome.</p>
+  <p class="welcome-note" data-i18n="log.welcome_note">* Wind speed and direction don’t need to be exact. Everything is the poster’s own rough estimate, so feel free to enter it casually.</p>
 </div>
 
 <div id="savedBanner" class="saved-banner hide">
-  <span>✅ 保存直後のため、反映に数秒〜数十秒かかる場合があります。見当たらない場合は再読込を押してください。</span>
-  <button type="button" id="btnBannerReload" style="white-space:nowrap">↻ 再読込</button>
+  <span data-i18n="log.saved_banner">✅ Just saved. It may take a few seconds to a minute to appear. If you can’t see it, press Reload.</span>
+  <button type="button" id="btnBannerReload" style="white-space:nowrap" data-i18n="log.reload">↻ Reload</button>
 </div>
 
 <div class="card">
   <div class="filter-bar">
     <button type="button" id="btnToggleFilter" class="filter-toggle" aria-expanded="false">
-      🔍 絞り込み（日付・スポット・ニックネーム） <span id="filterArrow">▼</span>
+      <span data-i18n="log.filter_btn">🔍 Filter (period, spot, nickname)</span> <span id="filterArrow">▼</span>
     </button>
     <div style="display:flex;gap:6px">
-      <button type="button" id="btnCopyUrl" class="sub">🔗 URLコピー</button>
-      <button type="button" id="btnReload" class="sub">↻ 更新</button>
+      <button type="button" id="btnCopyUrl" class="sub" data-i18n="log.copy_url">🔗 Copy URL</button>
+      <button type="button" id="btnReload" class="sub" data-i18n="log.update">↻ Refresh</button>
     </div>
   </div>
   <div id="activeChips" class="active-chips hide"></div>
@@ -188,72 +245,661 @@ table.wtbl td{vertical-align:middle;height:54px}
   <div id="filterPanel" class="filter-panel hide">
     <div class="fgrid">
       <div class="fg">
-        <label for="fDate">日付</label>
-        <input type="date" id="fDate">
+        <label for="fFrom" data-i18n="log.date_from">Start date</label>
+        <input type="date" id="fFrom">
       </div>
       <div class="fg">
-        <label for="fSpot">スポット</label>
-        <select id="fSpot">
-          <option value="">すべてのスポット</option>
-        </select>
+        <label for="fTo" data-i18n="log.date_to">End date</label>
+        <input type="date" id="fTo">
+      </div>
+      <div class="fg spotfg">
+        <label for="fSpotSearch" data-i18n="log.spot">Spot</label>
+        <input type="search" id="fSpotSearch" data-i18n-ph="log.spot_ph" placeholder="Search spots (Japanese, English, local name, country…)" autocomplete="off" spellcheck="false">
+        <div id="spotPick" class="spot-pick hide"></div>
       </div>
       <div class="fg">
-        <label for="fNick">ニックネーム</label>
-        <input type="search" id="fNick" list="nickList" placeholder="ニックネームで絞り込み…" autocomplete="off">
+        <label for="fNick" data-i18n="log.nick">Nickname</label>
+        <input type="search" id="fNick" list="nickList" data-i18n-ph="log.nick_ph" placeholder="Filter by nickname…" autocomplete="off">
         <datalist id="nickList"></datalist>
       </div>
     </div>
+    <p class="fg-hint" data-i18n="log.date_hint">Leave the start date empty to show all periods (the end date defaults to today). Pick dates from the calendar.</p>
     <div class="factions">
-      <button type="button" id="btnReset" class="sub">すべて解除</button>
+      <button type="button" id="btnReset" class="sub" data-i18n="log.reset_all">Clear all</button>
     </div>
   </div>
 </div>
 
 <div class="legend" id="legendBox"></div>
 
-<div id="status" class="mut" style="margin-bottom:8px">ログを読み込み中…</div>
+<div id="status" class="mut" style="margin-bottom:8px" data-i18n="log.loading">Loading logs…</div>
 <div id="logList" class="log-list"></div>
 <div id="pager" class="pager hide">
-  <button type="button" id="btnMore" class="sub">さらに表示する</button>
+  <button type="button" id="btnMore" class="sub" data-i18n="log.more">Show more</button>
 </div>
 
+<p class="seo-sports" id="seoSports" data-i18n="log.seo_sports">WingFoil / Wingfoilen / ウイングフォイル / Windsurfing / Windsurfen / Planche à voile / ウインドサーフィン / Kitesurfing / Kitesurfen / Kitesurf / カイトサーフィン / Parawing / パラウイング / Paragliding / Gleitschirm / Parapente / Parapendio / パラグライダー / Dù lượn — RideLog</p>
+
 <script>
+/* ===== 多言語（index.htmlと同じ仕組み・同じ localStorage キー wl_lang を共有） ===== */
+const I18N_URLS = [
+  "https://gomawin.github.io/wind-uploader/i18n.json",
+  "./i18n.json"
+];
+const LS_I18N_CACHE = "wl_i18n_cache";
+const LS_LANG = "wl_lang";
+const SUPPORTED_LANGS = ["en", "de", "fr", "es", "it", "pt", "ja", "vi"];
+
+const BUILTIN_I18N = {
+ "log.title": {
+  "ja": "RideLog一覧｜ウイングフォイル・ウインドサーフィン・カイトサーフィン・パラウイング",
+  "en": "RideLog List | WingFoil, Windsurfing, Kitesurfing, Parawing & Paragliding",
+  "de": "RideLog-Liste | Wingfoilen, Windsurfen, Kitesurfen, Parawing & Gleitschirm",
+  "fr": "Liste RideLog | WingFoil, Planche à voile, Kitesurf, Parawing & Parapente",
+  "es": "Lista de RideLog | WingFoil, Windsurf, Kitesurf, Parawing y Parapente",
+  "it": "Elenco RideLog | WingFoil, Windsurf, Kitesurf, Parawing e Parapendio",
+  "pt": "Lista de RideLog | WingFoil, Windsurf, Kitesurf, Parawing e Parapente",
+  "vi": "Danh sách RideLog | Lướt ván cánh, Lướt ván buồm, Lướt ván diều, Parawing & Dù lượn"
+ },
+ "log.meta_desc": {
+  "ja": "ウイングフォイル・ウインドサーフィン・カイトサーフィン・パラウイング・パラグライダーのRideLog（時間別の風速・風向き）を投稿・閲覧できる無料の掲示板です。動画がなくても投稿OK。",
+  "en": "A free board to post and browse RideLog (hourly wind speed & direction) for WingFoil, Windsurfing, Kitesurfing, Parawing and Paragliding. No video required.",
+  "de": "Kostenlose Übersicht zum Posten und Ansehen von RideLog (Wind pro Stunde) für Wingfoilen, Windsurfen, Kitesurfen, Parawing und Gleitschirm. Kein Video nötig.",
+  "fr": "Tableau gratuit pour publier et consulter des RideLog (vent horaire) de WingFoil, planche à voile, kitesurf, parawing et parapente. Vidéo non requise.",
+  "es": "Tablero gratuito para publicar y ver RideLog (viento por hora) de WingFoil, windsurf, kitesurf, parawing y parapente. No hace falta vídeo.",
+  "it": "Bacheca gratuita per pubblicare e consultare RideLog (vento orario) di WingFoil, windsurf, kitesurf, parawing e parapendio. Il video non è obbligatorio.",
+  "pt": "Quadro gratuito para publicar e ver RideLog (vento por hora) de WingFoil, windsurf, kitesurf, parawing e parapente. Vídeo não é obrigatório.",
+  "vi": "Bảng miễn phí để đăng và xem RideLog (gió theo giờ) cho lướt ván cánh, lướt ván buồm, lướt ván diều, parawing và dù lượn. Không cần video."
+ },
+ "log.heading": {
+  "ja": "🌬 RideLog一覧",
+  "en": "🌬 RideLog List",
+  "de": "🌬 RideLog-Liste",
+  "fr": "🌬 Liste RideLog",
+  "es": "🌬 Lista de RideLog",
+  "it": "🌬 Elenco RideLog",
+  "pt": "🌬 Lista de RideLog",
+  "vi": "🌬 Danh sách RideLog"
+ },
+ "log.post_btn": {
+  "ja": "＋ RideLogを投稿する",
+  "en": "+ Post a RideLog",
+  "de": "+ RideLog posten",
+  "fr": "+ Publier un RideLog",
+  "es": "+ Publicar un RideLog",
+  "it": "+ Pubblica un RideLog",
+  "pt": "+ Publicar um RideLog",
+  "vi": "+ Đăng RideLog"
+ },
+ "log.welcome_title": {
+  "ja": "🤝 だれでも気軽にRideLogを投稿できます！みんなで情報共有しよう",
+  "en": "🤝 Anyone can post a RideLog! Let's share info together",
+  "de": "🤝 Jeder kann ein RideLog posten! Teilen wir unser Wissen",
+  "fr": "🤝 Tout le monde peut publier un RideLog ! Partageons nos infos",
+  "es": "🤝 ¡Cualquiera puede publicar un RideLog! Compartamos información",
+  "it": "🤝 Chiunque può pubblicare un RideLog! Condividiamo le informazioni",
+  "pt": "🤝 Qualquer pessoa pode publicar um RideLog! Vamos partilhar informação",
+  "vi": "🤝 Ai cũng có thể đăng RideLog! Cùng chia sẻ thông tin nhé"
+ },
+ "log.welcome_text": {
+  "ja": "「今日はこんな感じで楽しんでたよ！」という現地のリアルな体感をみんなで持ち寄る掲示板です。動画がなくても、風データだけの投稿も大歓迎です。",
+  "en": "A board where everyone shares real on-site impressions like “Here’s how I enjoyed today!” Posts with wind data only, without any video, are very welcome.",
+  "de": "Eine Übersicht, in der alle ihre echten Eindrücke vor Ort teilen, nach dem Motto „So habe ich den Tag genossen!“. Beiträge nur mit Winddaten, ganz ohne Video, sind herzlich willkommen.",
+  "fr": "Un tableau où chacun partage son ressenti réel sur place : « Voilà comment j’ai profité de la journée ! ». Les publications avec uniquement des données de vent, sans vidéo, sont les bienvenues.",
+  "es": "Un tablero donde todos comparten sus sensaciones reales en el spot: «¡Así disfruté hoy!». Las publicaciones solo con datos de viento, sin vídeo, son muy bienvenidas.",
+  "it": "Una bacheca dove tutti condividono le sensazioni reali sul posto: «Ecco come mi sono divertito oggi!». Sono benvenuti anche i post con soli dati sul vento, senza video.",
+  "pt": "Um quadro onde todos partilham as sensações reais no local: «Foi assim que aproveitei hoje!». Publicações só com dados de vento, sem vídeo, são muito bem-vindas.",
+  "vi": "Bảng nơi mọi người chia sẻ cảm nhận thực tế tại điểm chơi: “Hôm nay mình đã chơi như thế này!”. Bài đăng chỉ có dữ liệu gió, không cần video, đều được hoan nghênh."
+ },
+ "log.welcome_note": {
+  "ja": "※風速や風向きは厳密な数値でなくても大丈夫です。すべて投稿者本人の感覚による目安として気軽に入力してください。",
+  "en": "* Wind speed and direction don’t need to be exact. Everything is the poster’s own rough estimate, so feel free to enter it casually.",
+  "de": "* Windstärke und -richtung müssen nicht exakt sein. Alles ist eine grobe Einschätzung der Poster, trage es also ganz entspannt ein.",
+  "fr": "* La vitesse et la direction du vent n’ont pas besoin d’être exactes. Tout est une estimation personnelle de l’auteur, saisissez-les sans pression.",
+  "es": "* La velocidad y la dirección del viento no tienen que ser exactas. Todo es una estimación personal de quien publica, así que introdúcelo con tranquilidad.",
+  "it": "* Velocità e direzione del vento non devono essere precise. Sono tutte stime personali di chi pubblica, quindi inseriscile con tranquillità.",
+  "pt": "* A velocidade e a direção do vento não precisam de ser exatas. Tudo é uma estimativa pessoal de quem publica, por isso preencha à vontade.",
+  "vi": "* Tốc độ và hướng gió không cần chính xác tuyệt đối. Tất cả chỉ là ước lượng theo cảm nhận của người đăng, cứ nhập thoải mái nhé."
+ },
+ "log.saved_banner": {
+  "ja": "✅ 保存直後のため、反映に数秒〜数十秒かかる場合があります。見当たらない場合は再読込を押してください。",
+  "en": "✅ Just saved. It may take a few seconds to a minute to appear. If you can’t see it, press Reload.",
+  "de": "✅ Gerade gespeichert. Es kann einige Sekunden bis eine Minute dauern, bis der Eintrag erscheint. Falls nicht, tippe auf Neu laden.",
+  "fr": "✅ Enregistré à l’instant. L’affichage peut prendre quelques secondes à une minute. Sinon, appuyez sur Recharger.",
+  "es": "✅ Guardado hace un momento. Puede tardar de unos segundos a un minuto en aparecer. Si no lo ves, pulsa Recargar.",
+  "it": "✅ Appena salvato. Potrebbero volerci da pochi secondi a un minuto. Se non lo vedi, premi Ricarica.",
+  "pt": "✅ Acabou de ser guardado. Pode demorar de alguns segundos a um minuto a aparecer. Se não vir, carregue em Recarregar.",
+  "vi": "✅ Vừa lưu xong. Có thể mất vài giây đến một phút để hiển thị. Nếu chưa thấy, hãy bấm Tải lại."
+ },
+ "log.reload": {
+  "ja": "↻ 再読込",
+  "en": "↻ Reload",
+  "de": "↻ Neu laden",
+  "fr": "↻ Recharger",
+  "es": "↻ Recargar",
+  "it": "↻ Ricarica",
+  "pt": "↻ Recarregar",
+  "vi": "↻ Tải lại"
+ },
+ "log.filter_btn": {
+  "ja": "🔍 絞り込み（期間・スポット・ニックネーム）",
+  "en": "🔍 Filter (period, spot, nickname)",
+  "de": "🔍 Filter (Zeitraum, Spot, Spitzname)",
+  "fr": "🔍 Filtrer (période, spot, pseudo)",
+  "es": "🔍 Filtrar (periodo, spot, apodo)",
+  "it": "🔍 Filtra (periodo, spot, nickname)",
+  "pt": "🔍 Filtrar (período, spot, apelido)",
+  "vi": "🔍 Lọc (thời gian, điểm chơi, biệt danh)"
+ },
+ "log.copy_url": {
+  "ja": "🔗 URLコピー",
+  "en": "🔗 Copy URL",
+  "de": "🔗 URL kopieren",
+  "fr": "🔗 Copier l’URL",
+  "es": "🔗 Copiar URL",
+  "it": "🔗 Copia URL",
+  "pt": "🔗 Copiar URL",
+  "vi": "🔗 Sao chép URL"
+ },
+ "log.update": {
+  "ja": "↻ 更新",
+  "en": "↻ Refresh",
+  "de": "↻ Aktualisieren",
+  "fr": "↻ Actualiser",
+  "es": "↻ Actualizar",
+  "it": "↻ Aggiorna",
+  "pt": "↻ Atualizar",
+  "vi": "↻ Làm mới"
+ },
+ "log.date_from": {
+  "ja": "開始日",
+  "en": "Start date",
+  "de": "Startdatum",
+  "fr": "Date de début",
+  "es": "Fecha de inicio",
+  "it": "Data di inizio",
+  "pt": "Data de início",
+  "vi": "Ngày bắt đầu"
+ },
+ "log.date_to": {
+  "ja": "終了日",
+  "en": "End date",
+  "de": "Enddatum",
+  "fr": "Date de fin",
+  "es": "Fecha de fin",
+  "it": "Data di fine",
+  "pt": "Data de fim",
+  "vi": "Ngày kết thúc"
+ },
+ "log.date_hint": {
+  "ja": "開始日を空にするとすべての期間を表示します（終了日の初期値は今日）。カレンダーから選べます。",
+  "en": "Leave the start date empty to show all periods (the end date defaults to today). Pick dates from the calendar.",
+  "de": "Startdatum leer lassen, um alle Zeiträume anzuzeigen (Enddatum standardmäßig heute). Datum per Kalender wählbar.",
+  "fr": "Laissez la date de début vide pour tout afficher (la date de fin est aujourd’hui par défaut). Choisissez dans le calendrier.",
+  "es": "Deja la fecha de inicio vacía para ver todo (la fecha de fin es hoy por defecto). Elige en el calendario.",
+  "it": "Lascia vuota la data di inizio per mostrare tutto (la data di fine è oggi per impostazione predefinita). Scegli dal calendario.",
+  "pt": "Deixe a data de início vazia para mostrar tudo (a data de fim é hoje por defeito). Escolha no calendário.",
+  "vi": "Để trống ngày bắt đầu để hiện tất cả (ngày kết thúc mặc định là hôm nay). Chọn ngày từ lịch."
+ },
+ "log.spot": {
+  "ja": "スポット",
+  "en": "Spot",
+  "de": "Spot",
+  "fr": "Spot",
+  "es": "Spot",
+  "it": "Spot",
+  "pt": "Spot",
+  "vi": "Điểm chơi"
+ },
+ "log.spot_ph": {
+  "ja": "スポット検索（日本語・English・現地語・国名など）",
+  "en": "Search spots (Japanese, English, local name, country…)",
+  "de": "Spot suchen (Japanisch, Englisch, lokaler Name, Land …)",
+  "fr": "Rechercher un spot (japonais, anglais, nom local, pays…)",
+  "es": "Buscar spot (japonés, inglés, nombre local, país…)",
+  "it": "Cerca spot (giapponese, inglese, nome locale, paese…)",
+  "pt": "Pesquisar spot (japonês, inglês, nome local, país…)",
+  "vi": "Tìm điểm chơi (tiếng Nhật, English, tên địa phương, quốc gia…)"
+ },
+ "log.spot_none": {
+  "ja": "該当するスポットがありません",
+  "en": "No matching spots",
+  "de": "Keine passenden Spots",
+  "fr": "Aucun spot correspondant",
+  "es": "Ningún spot coincide",
+  "it": "Nessuno spot corrispondente",
+  "pt": "Nenhum spot encontrado",
+  "vi": "Không có điểm chơi phù hợp"
+ },
+ "log.nick": {
+  "ja": "ニックネーム",
+  "en": "Nickname",
+  "de": "Spitzname",
+  "fr": "Pseudo",
+  "es": "Apodo",
+  "it": "Nickname",
+  "pt": "Apelido",
+  "vi": "Biệt danh"
+ },
+ "log.nick_ph": {
+  "ja": "ニックネームで絞り込み…",
+  "en": "Filter by nickname…",
+  "de": "Nach Spitzname filtern …",
+  "fr": "Filtrer par pseudo…",
+  "es": "Filtrar por apodo…",
+  "it": "Filtra per nickname…",
+  "pt": "Filtrar por apelido…",
+  "vi": "Lọc theo biệt danh…"
+ },
+ "log.reset_all": {
+  "ja": "すべて解除",
+  "en": "Clear all",
+  "de": "Alle zurücksetzen",
+  "fr": "Tout effacer",
+  "es": "Borrar todo",
+  "it": "Cancella tutto",
+  "pt": "Limpar tudo",
+  "vi": "Xóa tất cả"
+ },
+ "log.legend_title": {
+  "ja": "風速",
+  "en": "Wind speed",
+  "de": "Windgeschwindigkeit",
+  "fr": "Vitesse du vent",
+  "es": "Velocidad del viento",
+  "it": "Velocità del vento",
+  "pt": "Velocidade do vento",
+  "vi": "Tốc độ gió"
+ },
+ "log.legend_note": {
+  "ja": "※風速や風向きは投稿者の感覚です ／ 矢印＝風の吹く向き（上が北） ／ ●＝風向未指定 ／ 上段: kn・下段: m/s",
+  "en": "* Wind speed and direction are the poster’s own estimate / Arrow = downwind (top = N) / ● = no direction / Top: kn, bottom: m/s",
+  "de": "* Windstärke und -richtung sind Schätzungen der Poster / Pfeil = Windrichtung nach (oben = N) / ● = keine Richtung / oben: kn, unten: m/s",
+  "fr": "* Vitesse et direction du vent : estimation de l’auteur / Flèche = sens du vent (haut = N) / ● = sans direction / haut : kn, bas : m/s",
+  "es": "* Velocidad y dirección del viento: estimación de quien publica / Flecha = hacia dónde sopla (arriba = N) / ● = sin dirección / arriba: kn, abajo: m/s",
+  "it": "* Velocità e direzione del vento: stima di chi pubblica / Freccia = verso cui soffia (alto = N) / ● = senza direzione / sopra: kn, sotto: m/s",
+  "pt": "* Velocidade e direção do vento: estimativa de quem publica / Seta = para onde sopra (topo = N) / ● = sem direção / cima: kn, baixo: m/s",
+  "vi": "* Tốc độ và hướng gió là ước lượng của người đăng / Mũi tên = hướng gió thổi tới (trên = B) / ● = không rõ hướng / trên: kn, dưới: m/s"
+ },
+ "log.unit_cap": {
+  "ja": "上段: kn ／ 下段: m/s",
+  "en": "Top: kn / Bottom: m/s",
+  "de": "Oben: kn / Unten: m/s",
+  "fr": "Haut : kn / Bas : m/s",
+  "es": "Arriba: kn / Abajo: m/s",
+  "it": "Sopra: kn / Sotto: m/s",
+  "pt": "Cima: kn / Baixo: m/s",
+  "vi": "Trên: kn / Dưới: m/s"
+ },
+ "log.loading": {
+  "ja": "ログを読み込み中…",
+  "en": "Loading logs…",
+  "de": "Logs werden geladen …",
+  "fr": "Chargement des logs…",
+  "es": "Cargando registros…",
+  "it": "Caricamento dei log…",
+  "pt": "A carregar registos…",
+  "vi": "Đang tải log…"
+ },
+ "log.status_all": {
+  "ja": "全{total}件（最新順）",
+  "en": "{total} logs (newest first)",
+  "de": "{total} Einträge (neueste zuerst)",
+  "fr": "{total} logs (du plus récent)",
+  "es": "{total} registros (más recientes primero)",
+  "it": "{total} log (dal più recente)",
+  "pt": "{total} registos (mais recentes primeiro)",
+  "vi": "{total} log (mới nhất trước)"
+ },
+ "log.status_filtered": {
+  "ja": "絞り込み: {hit}件 / 全{total}件（最新順）",
+  "en": "Filtered: {hit} of {total} logs (newest first)",
+  "de": "Gefiltert: {hit} von {total} Einträgen (neueste zuerst)",
+  "fr": "Filtré : {hit} sur {total} logs (du plus récent)",
+  "es": "Filtrado: {hit} de {total} registros (más recientes primero)",
+  "it": "Filtrati: {hit} su {total} log (dal più recente)",
+  "pt": "Filtrado: {hit} de {total} registos (mais recentes primeiro)",
+  "vi": "Đã lọc: {hit} / {total} log (mới nhất trước)"
+ },
+ "log.empty": {
+  "ja": "条件に一致するRideLogがありません。",
+  "en": "No RideLog matches your filters.",
+  "de": "Kein RideLog entspricht den Filtern.",
+  "fr": "Aucun RideLog ne correspond aux filtres.",
+  "es": "Ningún RideLog coincide con los filtros.",
+  "it": "Nessun RideLog corrisponde ai filtri.",
+  "pt": "Nenhum RideLog corresponde aos filtros.",
+  "vi": "Không có RideLog nào phù hợp với bộ lọc."
+ },
+ "log.more": {
+  "ja": "さらに表示する",
+  "en": "Show more",
+  "de": "Mehr anzeigen",
+  "fr": "Afficher plus",
+  "es": "Mostrar más",
+  "it": "Mostra altro",
+  "pt": "Mostrar mais",
+  "vi": "Xem thêm"
+ },
+ "log.unknown_date": {
+  "ja": "日付不明",
+  "en": "Unknown date",
+  "de": "Datum unbekannt",
+  "fr": "Date inconnue",
+  "es": "Fecha desconocida",
+  "it": "Data sconosciuta",
+  "pt": "Data desconhecida",
+  "vi": "Không rõ ngày"
+ },
+ "log.unknown_spot": {
+  "ja": "不明",
+  "en": "Unknown",
+  "de": "Unbekannt",
+  "fr": "Inconnu",
+  "es": "Desconocido",
+  "it": "Sconosciuto",
+  "pt": "Desconhecido",
+  "vi": "Không rõ"
+ },
+ "log.anon": {
+  "ja": "匿名",
+  "en": "Anonymous",
+  "de": "Anonym",
+  "fr": "Anonyme",
+  "es": "Anónimo",
+  "it": "Anonimo",
+  "pt": "Anónimo",
+  "vi": "Ẩn danh"
+ },
+ "log.view_media": {
+  "ja": "動画・投稿を見る",
+  "en": "View video / post",
+  "de": "Video / Beitrag ansehen",
+  "fr": "Voir la vidéo / publication",
+  "es": "Ver vídeo / publicación",
+  "it": "Guarda video / post",
+  "pt": "Ver vídeo / publicação",
+  "vi": "Xem video / bài đăng"
+ },
+ "log.table_aria": {
+  "ja": "8時から18時の風速・風向",
+  "en": "Wind speed and direction from 8:00 to 18:00",
+  "de": "Windstärke und -richtung von 8 bis 18 Uhr",
+  "fr": "Vitesse et direction du vent de 8 h à 18 h",
+  "es": "Velocidad y dirección del viento de 8 a 18 h",
+  "it": "Velocità e direzione del vento dalle 8 alle 18",
+  "pt": "Velocidade e direção do vento das 8 às 18 h",
+  "vi": "Tốc độ và hướng gió từ 8 đến 18 giờ"
+ },
+ "log.copied": {
+  "ja": "絞り込みURLをコピーしました！",
+  "en": "Filter URL copied!",
+  "de": "Filter-URL kopiert!",
+  "fr": "URL des filtres copiée !",
+  "es": "¡URL de filtros copiada!",
+  "it": "URL dei filtri copiato!",
+  "pt": "URL dos filtros copiado!",
+  "vi": "Đã sao chép URL bộ lọc!"
+ },
+ "log.copy_manual": {
+  "ja": "アドレスバーのURLをコピーしてください。",
+  "en": "Please copy the URL from the address bar.",
+  "de": "Bitte kopiere die URL aus der Adressleiste.",
+  "fr": "Veuillez copier l’URL depuis la barre d’adresse.",
+  "es": "Copia la URL desde la barra de direcciones.",
+  "it": "Copia l’URL dalla barra degli indirizzi.",
+  "pt": "Copie o URL da barra de endereços.",
+  "vi": "Hãy sao chép URL từ thanh địa chỉ."
+ },
+ "log.load_fail": {
+  "ja": "❌ ログの読み込みに失敗しました（{err}）。",
+  "en": "❌ Failed to load logs ({err}).",
+  "de": "❌ Logs konnten nicht geladen werden ({err}).",
+  "fr": "❌ Échec du chargement des logs ({err}).",
+  "es": "❌ No se pudieron cargar los registros ({err}).",
+  "it": "❌ Impossibile caricare i log ({err}).",
+  "pt": "❌ Falha ao carregar os registos ({err}).",
+  "vi": "❌ Không tải được log ({err})."
+ },
+ "log.no_dir": {
+  "ja": "風向なし",
+  "en": "No direction",
+  "de": "Keine Richtung",
+  "fr": "Sans direction",
+  "es": "Sin dirección",
+  "it": "Senza direzione",
+  "pt": "Sem direção",
+  "vi": "Không rõ hướng"
+ },
+ "log.seo_sports": {
+  "ja": "対応スポーツ：ウイングフォイル (WingFoil) ・ ウインドサーフィン (Windsurfing) ・ カイトサーフィン (Kitesurfing) ・ パラウイング (Parawing) ・ パラグライダー (Paragliding)。あなたのRideLogを投稿・閲覧できます。",
+  "en": "Supported sports: WingFoil (Wingfoiling), Windsurfing, Kitesurfing (Kiteboarding), Parawing, Paragliding. Post and browse your session RideLog.",
+  "de": "Unterstützte Sportarten: Wingfoilen (WingFoil), Windsurfen, Kitesurfen, Parawing, Gleitschirm (Paragliding). Poste und durchsuche dein RideLog.",
+  "fr": "Sports pris en charge : WingFoil, planche à voile (Windsurfing), kitesurf (Kitesurfing), parawing, parapente (Paragliding). Publiez et consultez votre RideLog.",
+  "es": "Deportes compatibles: WingFoil, windsurf (Windsurfing), kitesurf (Kitesurfing), parawing, parapente (Paragliding). Publica y consulta tu RideLog.",
+  "it": "Sport supportati: WingFoil, windsurf (Windsurfing), kitesurf (Kitesurfing), parawing, parapendio (Paragliding). Pubblica e consulta il tuo RideLog.",
+  "pt": "Desportos suportados: WingFoil, windsurf (Windsurfing), kitesurf (Kitesurfing), parawing, parapente (Paragliding). Publique e consulte o seu RideLog.",
+  "vi": "Môn thể thao hỗ trợ: Lướt ván cánh (WingFoil), Lướt ván buồm (Windsurfing), Lướt ván diều (Kitesurfing), Parawing, Dù lượn (Paragliding). Đăng và xem RideLog của bạn."
+ },
+ "dir.N": {
+  "ja": "北",
+  "en": "N",
+  "de": "N",
+  "fr": "N",
+  "es": "N",
+  "it": "N",
+  "pt": "N",
+  "vi": "B"
+ },
+ "dir.NE": {
+  "ja": "北東",
+  "en": "NE",
+  "de": "NO",
+  "fr": "NE",
+  "es": "NE",
+  "it": "NE",
+  "pt": "NE",
+  "vi": "ĐB"
+ },
+ "dir.E": {
+  "ja": "東",
+  "en": "E",
+  "de": "O",
+  "fr": "E",
+  "es": "E",
+  "it": "E",
+  "pt": "L",
+  "vi": "Đ"
+ },
+ "dir.SE": {
+  "ja": "南東",
+  "en": "SE",
+  "de": "SO",
+  "fr": "SE",
+  "es": "SE",
+  "it": "SE",
+  "pt": "SE",
+  "vi": "ĐN"
+ },
+ "dir.S": {
+  "ja": "南",
+  "en": "S",
+  "de": "S",
+  "fr": "S",
+  "es": "S",
+  "it": "S",
+  "pt": "S",
+  "vi": "N"
+ },
+ "dir.SW": {
+  "ja": "南西",
+  "en": "SW",
+  "de": "SW",
+  "fr": "SO",
+  "es": "SO",
+  "it": "SO",
+  "pt": "SO",
+  "vi": "TN"
+ },
+ "dir.W": {
+  "ja": "西",
+  "en": "W",
+  "de": "W",
+  "fr": "O",
+  "es": "O",
+  "it": "O",
+  "pt": "O",
+  "vi": "T"
+ },
+ "dir.NW": {
+  "ja": "北西",
+  "en": "NW",
+  "de": "NW",
+  "fr": "NO",
+  "es": "NO",
+  "it": "NO",
+  "pt": "NO",
+  "vi": "TB"
+ },
+ "lang.label": {
+  "ja": "表示言語",
+  "en": "Language",
+  "de": "Sprache",
+  "fr": "Langue",
+  "es": "Idioma",
+  "it": "Lingua",
+  "pt": "Idioma",
+  "vi": "Ngôn ngữ"
+ }
+};
+
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+
+function detectOSLang() {
+  const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+  const allowed = new Set(SUPPORTED_LANGS);
+  for (const l of langs) {
+    const code = String(l || "").toLowerCase().split("-")[0];
+    if (allowed.has(code)) return code;
+  }
+  return "en";
+}
+function resolveInitialLang() {
+  try {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q && SUPPORTED_LANGS.includes(q)) { lsSet(LS_LANG, q); return q; }
+  } catch (e) {}
+  const saved = lsGet(LS_LANG);
+  if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+  return detectOSLang();
+}
+
+let I18N_DICT = Object.assign({}, BUILTIN_I18N);
+let curLang = resolveInitialLang();
+
+function t(key, fallbackText) {
+  const entry = I18N_DICT && I18N_DICT[key];
+  if (entry && typeof entry === "object") {
+    return entry[curLang] ?? entry.en ?? entry.ja ?? fallbackText ?? "";
+  }
+  return fallbackText ?? "";
+}
+function tf(key, vars) {
+  return String(t(key, "")).replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars) ? vars[k] : m);
+}
+
+function applyI18nToDOM() {
+  document.documentElement.lang = curLang;
+  if ($("langSelect")) $("langSelect").value = curLang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const val = t(el.getAttribute("data-i18n"), el.textContent);
+    if (val) el.textContent = val;
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+    const val = t(el.getAttribute("data-i18n-ph"), el.getAttribute("placeholder") || "");
+    if (val) el.setAttribute("placeholder", val);
+  });
+  document.title = t("log.title", document.title);
+  const md = $("metaDesc");
+  if (md) md.setAttribute("content", t("log.meta_desc", md.getAttribute("content")));
+}
+
+function mergeDict(raw) {
+  if (!raw || typeof raw !== "object") return;
+  const merged = Object.assign({}, BUILTIN_I18N);
+  for (const [k, v] of Object.entries(raw)) {
+    if (v && typeof v === "object") merged[k] = Object.assign({}, merged[k] || {}, v);
+  }
+  I18N_DICT = merged;
+}
+
+async function loadI18n() {
+  for (const url of I18N_URLS) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) continue;
+      const json = await res.json();
+      if (json && typeof json === "object") {
+        mergeDict(json);
+        lsSet(LS_I18N_CACHE, JSON.stringify(json));
+        return;
+      }
+    } catch (e) {}
+  }
+  try {
+    const cached = lsGet(LS_I18N_CACHE);
+    if (cached) {
+      const json = JSON.parse(cached);
+      if (json && typeof json === "object") mergeDict(json);
+    }
+  } catch (e) {}
+}
+
+/* ===== 本体 ===== */
 const LOGS_URLS = [
   "./logs/wind_logs.jsonl",
   "https://raw.githubusercontent.com/gomawin/wind-uploader/main/logs/wind_logs.jsonl"
 ];
 const SPOTS_URLS = [
   "./spots.json",
-  "https://raw.githubusercontent.com/gomawin/wind-uploader/main/spots.json"
+  "https://raw.githubusercontent.com/gomawin/wind-uploader/main/spots.json",
+  "https://cdn.jsdelivr.net/gh/gomawin/wind-uploader@main/spots.json"
 ];
 
-const WD = "日月火水木金土";
 const HRS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+// l = m/s、kn = ノット（index.htmlと同じ区分）
 const LV = {
-  w: { l: "0", v: 0.6, c: "#FFFFFF" },
-  b: { l: "0-4", v: 2.5, c: "#378ADD" },
-  "6": { l: "4-6", v: 5, c: "#2E9E4F" },
-  "5": { l: "6-8", v: 7, c: "#F2C200" },
-  "4": { l: "8-11", v: 9.5, c: "#F28C1E" },
-  "3": { l: "11-14", v: 12.5, c: "#E24B4A" },
-  "2": { l: "14-17", v: 15.5, c: "#5A5A5A" },
-  "1": { l: "18+", v: 18.5, c: "#111111" }
+  w: { l: "0", kn: "0", c: "#FFFFFF" },
+  b: { l: "0-4", kn: "0-8", c: "#378ADD" },
+  "6": { l: "4-6", kn: "8-12", c: "#2E9E4F" },
+  "5": { l: "6-8", kn: "12-16", c: "#F2C200" },
+  "4": { l: "8-11", kn: "16-22", c: "#F28C1E" },
+  "3": { l: "11-14", kn: "22-28", c: "#E24B4A" },
+  "2": { l: "14-17", kn: "28-34", c: "#5A5A5A" },
+  "1": { l: "18+", kn: "35+", c: "#111111" }
 };
-const DIRS = [
-  ["NW", "北西", 315], ["N", "北", 0], ["NE", "北東", 45], ["E", "東", 90],
-  ["SE", "南東", 135], ["S", "南", 180], ["SW", "南西", 225], ["W", "西", 270]
-];
-const DIR = Object.fromEntries(DIRS.map(([k, l, a]) => [k, { l, a }]));
+const DIR = {
+  NW: { a: 315 }, N: { a: 0 }, NE: { a: 45 }, E: { a: 90 },
+  SE: { a: 135 }, S: { a: 180 }, SW: { a: 225 }, W: { a: 270 }
+};
+const dirLabel = k => t("dir." + k, k);
 const ARROW_POINTS = "0,-13 9,0 4,0 4,13 -4,13 -4,0 -9,0";
 const arrowDeg = k => ((DIR[k]?.a ?? 0) + 180) % 360;
 
 const $ = id => document.getElementById(id);
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const todayStr = () => ymd(new Date());
+const isYmd = s => /^\d{4}-\d{2}-\d{2}$/.test(s || "");
 
 let ALL_LOGS = [];
 let FILTERED_LOGS = [];
-let SPOT_MAP = new Map();
+let SPOT_META = new Map();   // 名前 / id → メタ情報
+let SPOT_CANDS = [];         // ログに登場するスポット候補
+let fSpotVal = "";           // 選択中のスポット名
 let RENDER_LIMIT = 30;
 const PAGE_STEP = 30;
+const MAX_SPOT_ITEMS = 80;
 
 function normText(s) {
   return String(s || "")
@@ -262,17 +908,52 @@ function normText(s) {
     .toLowerCase()
     .trim();
 }
-
+// index.htmlと同じ検索用正規化（アクセント除去・ベトナム語đ対応）
+function normalizeSearchText(str) {
+  return String(str || "")
+    .normalize("NFKC")
+    .replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60))
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "d")
+    .toLowerCase()
+    .trim();
+}
 function escapeHtml(s) {
   return String(s ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function idToEnglish(id) {
+  const raw = String(id || "").trim();
+  if (!raw) return "";
+  return raw.replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim().split(" ")
+    .map(w => w ? w[0].toUpperCase() + w.slice(1) : "").join(" ");
+}
+function pickFirstString(obj, keys) {
+  if (!obj || typeof obj !== "object") return "";
+  for (const k of keys) {
+    const v = obj[k];
+    if (typeof v === "string" && v.trim()) return v.trim();
+  }
+  return "";
+}
+function collectStrings(val, out) {
+  if (!val) return;
+  if (typeof val === "string" || typeof val === "number") {
+    const s = String(val).trim();
+    if (s) out.push(s);
+  } else if (Array.isArray(val)) {
+    for (const v of val) collectStrings(v, out);
+  } else if (typeof val === "object") {
+    for (const [k, v] of Object.entries(val)) {
+      if (k === "main" || k === "isMain" || k === "featured" || k === "lat" || k === "lon" || k === "lng") continue;
+      collectStrings(v, out);
+    }
+  }
 }
 
-// コメントから「12:20 clip: 」のようなクリップ時刻プレフィックスを除去して整形
 function cleanCommentText(rawNote) {
   if (!rawNote) return "";
   return String(rawNote)
@@ -282,13 +963,13 @@ function cleanCommentText(rawNote) {
     .join("\n");
 }
 
-function formatDateJp(ymdStr) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(ymdStr || "")) return ymdStr || "日付不明";
+function formatDateLocal(ymdStr) {
+  if (!isYmd(ymdStr)) return ymdStr || t("log.unknown_date", "?");
   const [y, m, d] = ymdStr.split("-").map(Number);
-  const w = WD[new Date(y, m - 1, d).getDay()];
-  return `${y}/${String(m).padStart(2, "0")}/${String(d).padStart(2, "0")}(${w})`;
+  let w = "";
+  try { w = new Date(y, m - 1, d).toLocaleDateString(curLang, { weekday: "short" }); } catch (e) {}
+  return `${y}/${String(m).padStart(2, "0")}/${String(d).padStart(2, "0")}${w ? `(${w})` : ""}`;
 }
-
 function formatHm(hm) {
   if (!/^\d{4}$/.test(hm || "")) return "";
   return `${hm.slice(0, 2)}:${hm.slice(2, 4)}`;
@@ -298,16 +979,16 @@ function renderLegend() {
   const keys = ["w", "b", "6", "5", "4", "3", "2", "1"];
   const items = keys.map(k => {
     const l = LV[k];
-    return `<span class="leg-item"><svg width="12" height="12" viewBox="-14 -14 28 28"><polygon points="${ARROW_POINTS}" fill="${l.c}" stroke="#777" stroke-width="2"/></svg>${l.l}</span>`;
+    return `<span class="leg-item"><svg width="14" height="14" viewBox="-14 -14 28 28"><polygon points="${ARROW_POINTS}" fill="${l.c}" stroke="#777" stroke-width="2"/></svg><b>${l.kn}</b><small>${l.l}</small></span>`;
   }).join("");
   $("legendBox").innerHTML = `
-    <strong>風速(m/s):</strong> ${items}
-    <div class="leg-sub">※風速や風向きは投稿者の感覚です ／ 矢印＝風の吹く向き（上が北） ／ ●＝風向未指定</div>
+    <strong style="align-self:center">${escapeHtml(t("log.legend_title", "Wind"))}<br><span class="mut" style="font-weight:400">kn / m/s</span></strong> ${items}
+    <div class="leg-sub">${escapeHtml(t("log.legend_note", ""))}</div>
   `;
 }
 
 async function fetchFirstOk(urls) {
-  let lastErr = "取得失敗";
+  let lastErr = "fetch failed";
   for (const base of urls) {
     try {
       const sep = base.includes("?") ? "&" : "?";
@@ -315,30 +996,60 @@ async function fetchFirstOk(urls) {
       if (!res.ok) { lastErr = `HTTP ${res.status}`; continue; }
       return await res.text();
     } catch (e) {
-      lastErr = e.message || "通信エラー";
+      lastErr = e.message || "network error";
     }
   }
   throw new Error(lastErr);
 }
 
+/* spots.json → SPOT_META（index.htmlの parseSportsJson と同じ考え方：名前＋英語名＋全文字列を検索対象に） */
 async function loadSpots() {
+  SPOT_META = new Map();
   try {
     const txt = await fetchFirstOk(SPOTS_URLS);
     const data = JSON.parse(txt);
-    const arr = Array.isArray(data) ? data : (data.spots || data.data || []);
-    for (const it of arr) {
-      if (typeof it === "string") {
-        SPOT_MAP.set(it, it);
-      } else if (it && typeof it === "object") {
-        const name = String(it.name || it.spot || it.label || "").trim();
-        const id = String(it.id || it.spot_id || name).trim();
-        if (name) {
-          SPOT_MAP.set(id, name);
-          SPOT_MAP.set(name, name);
+    const items = Array.isArray(data) ? data : (data.spots || data.data || []);
+    for (const item of items) {
+      let name = "", id = "", idEn = "", enLabel = "", localLabel = "", subLabel = "";
+      const tokens = [];
+      if (typeof item === "string") {
+        name = item.trim();
+        tokens.push(name);
+      } else if (item && typeof item === "object") {
+        name = String(item.name ?? item.spot ?? item.label ?? item.title ?? item.ja ?? "").trim();
+        id = pickFirstString(item, ["id", "spot_id", "slug", "code"]);
+        idEn = idToEnglish(id);
+        enLabel = pickFirstString(item, ["name_en", "en", "english", "nameEn", "English", "en_name", "name_english"]);
+        if (!enLabel && item.names && typeof item.names === "object") {
+          enLabel = pickFirstString(item.names, ["en", "english", "English"]);
         }
+        if (!enLabel && idEn) enLabel = idEn;
+        localLabel = pickFirstString(item, ["local", "name_local", "local_name", "native", "nameLocal", "現地語"]);
+        const alt = enLabel || localLabel || pickFirstString(item, ["region", "country"]);
+        if (alt && alt !== name) subLabel = alt;
+        collectStrings(item, tokens);
+        if (idEn) tokens.push(idEn);
       }
+      if (!name) continue;
+      const meta = { name, id: id || name, sub: subLabel, en: enLabel, norm: normalizeSearchText(tokens.join(" ")) };
+      SPOT_META.set(name, meta);
+      if (id) SPOT_META.set(id, meta);
     }
   } catch (e) {}
+}
+
+/* ログ1件 → スポット名・英語名(sub)・検索用文字列 */
+function spotInfo(r) {
+  const byId = r.spot_id ? SPOT_META.get(r.spot_id) : null;
+  const name = r.spot_name || (byId && byId.name) || r.spot_id || "";
+  const meta = SPOT_META.get(name) || byId || null;
+  let sub = meta ? meta.sub : "";
+  if (!meta && r.spot_id) {
+    const en = idToEnglish(r.spot_id);
+    if (en && en !== name) sub = en;
+  }
+  const norm = normalizeSearchText([meta ? meta.norm : "", name, r.spot_id || "", sub].join(" "));
+  return { name, sub, norm };
 }
 
 function parseJsonl(text) {
@@ -362,98 +1073,117 @@ function parseJsonl(text) {
 }
 
 function populateFilterOptions() {
-  const spotSet = new Set();
+  const spotMap = new Map();
   const nickSet = new Set();
   for (const r of ALL_LOGS) {
-    const sp = r.spot_name || SPOT_MAP.get(r.spot_id) || r.spot_id || "";
-    if (sp) spotSet.add(sp);
+    const si = spotInfo(r);
+    if (si.name) {
+      const c = spotMap.get(si.name);
+      if (c) c.count++;
+      else spotMap.set(si.name, { name: si.name, sub: si.sub, norm: si.norm, count: 1 });
+    }
     const nk = (r.author && r.author.name) ? String(r.author.name).trim() : "";
     if (nk) nickSet.add(nk);
   }
-  const curSpotVal = $("fSpot").value;
-  const sortedSpots = [...spotSet].sort((a, b) => a.localeCompare(b, "ja"));
-  $("fSpot").innerHTML = `<option value="">すべてのスポット（${sortedSpots.length}件）</option>` +
-    sortedSpots.map(sp => `<option value="${escapeHtml(sp)}">${escapeHtml(sp)}</option>`).join("");
-  if (curSpotVal) $("fSpot").value = curSpotVal;
-
-  const sortedNicks = [...nickSet].sort((a, b) => a.localeCompare(b, "ja"));
+  SPOT_CANDS = [...spotMap.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, curLang));
+  const sortedNicks = [...nickSet].sort((a, b) => a.localeCompare(b, curLang));
   $("nickList").innerHTML = sortedNicks.map(n => `<option value="${escapeHtml(n)}">`).join("");
 }
 
+/* スポット検索リスト（名前＋英語名を表示） */
+function renderSpotPick() {
+  const box = $("spotPick");
+  const inp = $("fSpotSearch");
+  const raw = (fSpotVal && inp.value === fSpotVal) ? "" : inp.value;
+  const terms = normalizeSearchText(raw).split(/\s+/).filter(Boolean);
+  const list = SPOT_CANDS.filter(c => terms.every(tm => c.norm.includes(tm))).slice(0, MAX_SPOT_ITEMS);
+  if (!list.length) {
+    box.innerHTML = `<div class="mut" style="grid-column:1/-1;padding:6px">${escapeHtml(t("log.spot_none", "—"))}</div>`;
+  } else {
+    box.innerHTML = list.map(c =>
+      `<button type="button" class="sp${c.name === fSpotVal ? " on" : ""}" data-pick-spot="${escapeHtml(c.name)}">` +
+      `<span class="spmain">${escapeHtml(c.name)}<span class="spcnt">${c.count}</span></span>` +
+      (c.sub ? `<span class="spsub">${escapeHtml(c.sub)}</span>` : "") +
+      `</button>`
+    ).join("");
+  }
+  box.classList.remove("hide");
+}
+function setSpot(name) {
+  fSpotVal = name || "";
+  $("fSpotSearch").value = fSpotVal;
+  $("spotPick").classList.add("hide");
+}
+
+/* URL ⇄ UI */
 function readUrlParamsToUI() {
   const p = new URLSearchParams(location.search);
-  const d = p.get("date") || "";
-  const nick = p.get("nick") || p.get("nickname") || "";
-  const spot = p.get("spot") || "";
-  const saved = p.get("saved") === "1";
-
-  $("savedBanner").classList.toggle("hide", !saved);
-  $("fDate").value = /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : "";
-  $("fNick").value = nick;
-
-  if (spot) {
-    const exists = [...$("fSpot").options].some(o => o.value === spot);
-    if (!exists) {
-      const opt = document.createElement("option");
-      opt.value = spot;
-      opt.textContent = spot;
-      $("fSpot").appendChild(opt);
-    }
-    $("fSpot").value = spot;
-  } else {
-    $("fSpot").value = "";
-  }
+  const legacy = p.get("date") || "";
+  let from = p.get("from") || "";
+  let to = p.has("to") ? (p.get("to") || "") : todayStr();
+  if (isYmd(legacy) && !p.has("from") && !p.has("to")) { from = legacy; to = legacy; }
+  $("fFrom").value = isYmd(from) ? from : "";
+  $("fTo").value = isYmd(to) ? to : "";
+  $("fNick").value = p.get("nick") || p.get("nickname") || "";
+  setSpot(p.get("spot") || "");
+  $("savedBanner").classList.toggle("hide", p.get("saved") !== "1");
+  syncDateLimits();
 }
-
+function syncDateLimits() {
+  $("fTo").min = $("fFrom").value || "";
+  $("fFrom").max = $("fTo").value || "";
+}
 function syncUIToUrlParams() {
   const p = new URLSearchParams();
-  const d = $("fDate").value.trim();
+  const from = $("fFrom").value.trim();
+  const to = $("fTo").value.trim();
   const nick = $("fNick").value.trim();
-  const spot = $("fSpot").value.trim();
-
-  if (d) p.set("date", d);
+  if (from) p.set("from", from);
+  if (to !== todayStr()) p.set("to", to);   // 既定(今日)のときはURLに出さない。空＝上限なし
   if (nick) p.set("nick", nick);
-  if (spot) p.set("spot", spot);
-
+  if (fSpotVal) p.set("spot", fSpotVal);
+  const lg = new URLSearchParams(location.search).get("lang");
+  if (lg && SUPPORTED_LANGS.includes(lg)) p.set("lang", lg);
   const qs = p.toString();
-  const newUrl = qs ? `${location.pathname}?${qs}` : location.pathname;
-  history.replaceState(null, "", newUrl);
+  history.replaceState(null, "", qs ? `${location.pathname}?${qs}` : location.pathname);
   renderActiveChips();
 }
-
 function renderActiveChips() {
   const chips = [];
-  const d = $("fDate").value.trim();
-  const sp = $("fSpot").value.trim();
+  const from = $("fFrom").value.trim();
+  const to = $("fTo").value.trim();
   const nk = $("fNick").value.trim();
-
-  if (d) chips.push(`<button type="button" class="achip" data-clear="date">📅 ${escapeHtml(d)} ✕</button>`);
-  if (sp) chips.push(`<button type="button" class="achip" data-clear="spot">📍 ${escapeHtml(sp)} ✕</button>`);
+  if (from) chips.push(`<button type="button" class="achip" data-clear="from">📅 ${escapeHtml(from)} 〜 ✕</button>`);
+  if (to && to !== todayStr()) chips.push(`<button type="button" class="achip" data-clear="to">📅 〜 ${escapeHtml(to)} ✕</button>`);
+  if (fSpotVal) chips.push(`<button type="button" class="achip" data-clear="spot">📍 ${escapeHtml(fSpotVal)} ✕</button>`);
   if (nk) chips.push(`<button type="button" class="achip" data-clear="nick">👤 ${escapeHtml(nk)} ✕</button>`);
-
   $("activeChips").innerHTML = chips.join("");
   $("activeChips").classList.toggle("hide", chips.length === 0);
 }
 
 function applyFilters(resetLimit = true) {
   if (resetLimit) RENDER_LIMIT = PAGE_STEP;
+  syncDateLimits();
   syncUIToUrlParams();
 
-  const fDate = $("fDate").value.trim();
-  const fSpot = $("fSpot").value.trim();
-  const fNickNorm = normText($("fNick").value);
+  const from = $("fFrom").value.trim();
+  const to = $("fTo").value.trim();
+  const nickNorm = normText($("fNick").value);
 
   FILTERED_LOGS = ALL_LOGS.filter(r => {
-    if (fDate && r.date !== fDate) return false;
-    const sp = r.spot_name || SPOT_MAP.get(r.spot_id) || r.spot_id || "";
-    if (fSpot && sp !== fSpot && r.spot_id !== fSpot) return false;
-    if (fNickNorm) {
-      const nk = normText((r.author && r.author.name) || "匿名");
-      if (!nk.includes(fNickNorm)) return false;
+    const d = String(r.date || "");
+    if (from && d < from) return false;
+    if (to && d > to) return false;
+    if (fSpotVal) {
+      const name = spotInfo(r).name;
+      if (name !== fSpotVal && r.spot_id !== fSpotVal) return false;
+    }
+    if (nickNorm) {
+      const nk = normText((r.author && r.author.name) || t("log.anon", "Anonymous"));
+      if (!nk.includes(nickNorm)) return false;
     }
     return true;
   });
-
   renderLogs();
 }
 
@@ -462,11 +1192,11 @@ function windArrowSvg(lvKey, dirKey) {
   if (!L) return "";
   if (dirKey && DIR[dirKey]) {
     const deg = arrowDeg(dirKey);
-    return `<svg width="19" height="19" viewBox="-16 -16 32 32" aria-label="${DIR[dirKey].l} ${L.l}m/s">
+    return `<svg width="19" height="19" viewBox="-16 -16 32 32" aria-label="${escapeHtml(dirLabel(dirKey))} ${L.kn}kn ${L.l}m/s">
       <polygon points="${ARROW_POINTS}" transform="rotate(${deg})" fill="${L.c}" stroke="#555" stroke-width="1.8" stroke-linejoin="round"/>
     </svg>`;
   }
-  return `<svg width="19" height="19" viewBox="-16 -16 32 32" aria-label="風向なし ${L.l}m/s">
+  return `<svg width="19" height="19" viewBox="-16 -16 32 32" aria-label="${escapeHtml(t("log.no_dir", ""))} ${L.kn}kn ${L.l}m/s">
     <circle cx="0" cy="0" r="8" fill="${L.c}" stroke="#555" stroke-width="1.8"/>
   </svg>`;
 }
@@ -488,23 +1218,11 @@ function analyzeMediaUrl(rawUrl) {
     }
   }
   if (ytId && /^[A-Za-z0-9_-]{6,20}$/.test(ytId)) {
-    return {
-      label: "YouTube",
-      bgClass: "bg-yt",
-      thumb: `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`,
-      isVideo: true,
-      url: rawUrl
-    };
+    return { label: "YouTube", bgClass: "bg-yt", thumb: `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`, isVideo: true, url: rawUrl };
   }
-  if (host === "fb.watch" || host.endsWith("facebook.com")) {
-    return { label: "Facebook", bgClass: "bg-fb", thumb: "", isVideo: true, url: rawUrl };
-  }
-  if (host.endsWith("instagram.com")) {
-    return { label: "Instagram", bgClass: "bg-ig", thumb: "", isVideo: true, url: rawUrl };
-  }
-  if (host === "x.com" || host === "twitter.com") {
-    return { label: "X", bgClass: "bg-x", thumb: "", isVideo: false, url: rawUrl };
-  }
+  if (host === "fb.watch" || host.endsWith("facebook.com")) return { label: "Facebook", bgClass: "bg-fb", thumb: "", isVideo: true, url: rawUrl };
+  if (host.endsWith("instagram.com")) return { label: "Instagram", bgClass: "bg-ig", thumb: "", isVideo: true, url: rawUrl };
+  if (host === "x.com" || host === "twitter.com") return { label: "X", bgClass: "bg-x", thumb: "", isVideo: false, url: rawUrl };
   return { label: host, bgClass: "bg-web", thumb: "", isVideo: false, url: rawUrl };
 }
 
@@ -526,7 +1244,7 @@ async function hydrateOgpThumbnails() {
       if (imgUrl) {
         const img = document.createElement("img");
         img.src = imgUrl;
-        img.alt = "サムネイル";
+        img.alt = "";
         img.loading = "lazy";
         img.onerror = () => img.remove();
         el.prepend(img);
@@ -538,38 +1256,41 @@ async function hydrateOgpThumbnails() {
 function renderLogs() {
   const total = ALL_LOGS.length;
   const hit = FILTERED_LOGS.length;
-  const isFiltered = Boolean($("fDate").value || $("fSpot").value || $("fNick").value.trim());
 
-  $("status").textContent = isFiltered
-    ? `絞り込み: ${hit}件 / 全${total}件（最新順）`
-    : `全${total}件（最新順）`;
+  $("status").textContent = hit !== total
+    ? tf("log.status_filtered", { hit, total })
+    : tf("log.status_all", { total });
 
   if (!hit) {
-    $("logList").innerHTML = `<div class="card mut">条件に一致する風ログがありません。</div>`;
+    $("logList").innerHTML = `<div class="card mut">${escapeHtml(t("log.empty", ""))}</div>`;
     $("pager").classList.add("hide");
     return;
   }
 
   const slice = FILTERED_LOGS.slice(0, RENDER_LIMIT);
+  const unitCap = escapeHtml(t("log.unit_cap", "kn / m/s"));
+  const tblAria = escapeHtml(t("log.table_aria", ""));
+  const viewMedia = escapeHtml(t("log.view_media", ""));
+
   $("logList").innerHTML = slice.map(r => {
-    const sp = r.spot_name || SPOT_MAP.get(r.spot_id) || r.spot_id || "不明";
-    const nick = (r.author && r.author.name) ? r.author.name : "匿名";
+    const si = spotInfo(r);
+    const sp = si.name || t("log.unknown_spot", "?");
+    const nick = (r.author && r.author.name) ? r.author.name : t("log.anon", "Anonymous");
     const hm = formatHm(r.shot_hm);
     const obs = r.obs || {};
 
     const ths = HRS.map(h => `<th>${h}</th>`).join("");
     const tds = HRS.map(h => {
       const cell = obs[String(h)];
-      if (!cell || !cell.lv || !(cell.lv in LV)) {
-        return `<td><span class="wempty">-</span></td>`;
-      }
+      if (!cell || !cell.lv || !(cell.lv in LV)) return `<td><span class="wempty">-</span></td>`;
       const L = LV[cell.lv];
-      const dObj = cell.dir && DIR[cell.dir] ? DIR[cell.dir] : null;
+      const hasDir = cell.dir && DIR[cell.dir];
       return `<td>
         <div class="wcell">
           ${windArrowSvg(cell.lv, cell.dir)}
-          <span class="wspd">${escapeHtml(L.l)}</span>
-          <span class="wdir">${dObj ? escapeHtml(dObj.l) : ""}</span>
+          <span class="wkn">${escapeHtml(L.kn)}</span>
+          <span class="wms">${escapeHtml(L.l)}</span>
+          <span class="wdir">${hasDir ? escapeHtml(dirLabel(cell.dir)) : ""}</span>
         </div>
       </td>`;
     }).join("");
@@ -583,7 +1304,6 @@ function renderLogs() {
         ? `<img src="${escapeHtml(media.thumb)}" alt="${escapeHtml(media.label)}" loading="lazy">`
         : `<div class="thumb-fallback ${media.bgClass}"><span>${escapeHtml(media.label)}</span></div>`;
       const playIcon = media.isVideo ? `<div class="play-badge">▶</div>` : "";
-
       mediaHtml = `
         <div class="media-box">
           <a class="media-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer">
@@ -592,7 +1312,7 @@ function renderLogs() {
               ${playIcon}
             </div>
             <div class="media-meta">
-              <span class="media-host">🔗 ${escapeHtml(media.label)} 動画・投稿を見る ↗</span>
+              <span class="media-host">🔗 ${escapeHtml(media.label)} ${viewMedia} ↗</span>
               <span class="media-url">${safeUrl}</span>
             </div>
           </a>
@@ -606,18 +1326,21 @@ function renderLogs() {
       <article class="log-item">
         <div class="log-head">
           <div class="log-title">
-            <span class="badge-date">${escapeHtml(formatDateJp(r.date))}${hm ? ` <small class="mut">${escapeHtml(hm)}</small>` : ""}</span>
-            <button type="button" class="badge-spot" data-set-spot="${escapeHtml(sp)}">${escapeHtml(sp)}</button>
+            <span class="badge-date">${escapeHtml(formatDateLocal(r.date))}${hm ? ` <small class="mut">${escapeHtml(hm)}</small>` : ""}</span>
+            <button type="button" class="badge-spot" data-set-spot="${escapeHtml(si.name)}"><span>${escapeHtml(sp)}</span>${si.sub ? `<small>${escapeHtml(si.sub)}</small>` : ""}</button>
             <button type="button" class="badge-nick" data-set-nick="${escapeHtml(nick)}">👤 ${escapeHtml(nick)}</button>
           </div>
         </div>
         ${noteHtml}
         <div class="log-body${media ? " has-media" : ""}">
-          <div class="wtbl-wrap">
-            <table class="wtbl" aria-label="8時から18時の風速・風向">
-              <thead><tr>${ths}</tr></thead>
-              <tbody><tr>${tds}</tr></tbody>
-            </table>
+          <div>
+            <div class="wtbl-wrap">
+              <table class="wtbl" aria-label="${tblAria}">
+                <thead><tr>${ths}</tr></thead>
+                <tbody><tr>${tds}</tr></tbody>
+              </table>
+            </div>
+            <div class="unit-cap">${unitCap}</div>
           </div>
           ${mediaHtml}
         </div>
@@ -628,30 +1351,58 @@ function renderLogs() {
   hydrateOgpThumbnails();
 }
 
+/* 言語変更時：静的テキスト＋動的描画をまとめて更新 */
+function rerenderAll() {
+  applyI18nToDOM();
+  renderLegend();
+  if (ALL_LOGS.length) {
+    populateFilterOptions();
+    if (!$("spotPick").classList.contains("hide")) renderSpotPick();
+    renderLogs();
+  }
+}
+
+/* ===== イベント ===== */
 $("btnToggleFilter").onclick = () => {
-  const panel = $("filterPanel");
-  const open = panel.classList.toggle("hide");
-  $("btnToggleFilter").setAttribute("aria-expanded", String(!open));
-  $("filterArrow").textContent = open ? "▼" : "▲";
+  const closed = $("filterPanel").classList.toggle("hide");
+  $("btnToggleFilter").setAttribute("aria-expanded", String(!closed));
+  $("filterArrow").textContent = closed ? "▼" : "▲";
 };
 
 $("activeChips").addEventListener("click", e => {
   const btn = e.target.closest("[data-clear]");
   if (!btn) return;
   const k = btn.getAttribute("data-clear");
-  if (k === "date") $("fDate").value = "";
-  if (k === "spot") $("fSpot").value = "";
+  if (k === "from") $("fFrom").value = "";
+  if (k === "to") $("fTo").value = todayStr();
+  if (k === "spot") setSpot("");
   if (k === "nick") $("fNick").value = "";
   applyFilters(true);
 });
 
-$("fDate").addEventListener("change", () => applyFilters(true));
-$("fSpot").addEventListener("change", () => applyFilters(true));
+$("fFrom").addEventListener("change", () => applyFilters(true));
+$("fTo").addEventListener("change", () => applyFilters(true));
 $("fNick").addEventListener("input", () => applyFilters(true));
 
+$("fSpotSearch").addEventListener("focus", renderSpotPick);
+$("fSpotSearch").addEventListener("input", () => {
+  if (!$("fSpotSearch").value.trim() && fSpotVal) { fSpotVal = ""; applyFilters(true); }
+  renderSpotPick();
+});
+$("spotPick").addEventListener("click", e => {
+  const b = e.target.closest("[data-pick-spot]");
+  if (!b) return;
+  setSpot(b.getAttribute("data-pick-spot"));
+  applyFilters(true);
+});
+document.addEventListener("click", e => {
+  if (!e.target.closest(".spotfg")) $("spotPick").classList.add("hide");
+});
+
 $("btnReset").onclick = () => {
-  $("fDate").value = "";
-  $("fSpot").value = "";
+  $("fFrom").value = "";
+  $("fTo").value = todayStr();
+  setSpot("");
   $("fNick").value = "";
   applyFilters(true);
 };
@@ -659,22 +1410,19 @@ $("btnReset").onclick = () => {
 $("btnCopyUrl").onclick = async () => {
   try {
     await navigator.clipboard.writeText(location.href);
-    $("copyMsg").textContent = "絞り込みURLをコピーしました！";
+    $("copyMsg").textContent = t("log.copied", "");
   } catch (e) {
-    $("copyMsg").textContent = "アドレスバーのURLをコピーしてください。";
+    $("copyMsg").textContent = t("log.copy_manual", "");
   }
   setTimeout(() => { $("copyMsg").textContent = ""; }, 2500);
 };
 
-$("btnMore").onclick = () => {
-  RENDER_LIMIT += PAGE_STEP;
-  renderLogs();
-};
+$("btnMore").onclick = () => { RENDER_LIMIT += PAGE_STEP; renderLogs(); };
 
 $("logList").addEventListener("click", e => {
   const spBtn = e.target.closest("[data-set-spot]");
   if (spBtn) {
-    $("fSpot").value = spBtn.getAttribute("data-set-spot");
+    setSpot(spBtn.getAttribute("data-set-spot"));
     applyFilters(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
     return;
@@ -687,14 +1435,25 @@ $("logList").addEventListener("click", e => {
   }
 });
 
-window.addEventListener("popstate", () => {
-  readUrlParamsToUI();
-  applyFilters(true);
+window.addEventListener("popstate", () => { readUrlParamsToUI(); applyFilters(true); });
+
+// 言語切替（index.htmlと共通の localStorage キー wl_lang に保存）
+$("langSelect").addEventListener("change", e => {
+  const next = e.target.value;
+  if (!SUPPORTED_LANGS.includes(next)) return;
+  curLang = next;
+  lsSet(LS_LANG, next);
+  rerenderAll();
+});
+// 別タブ（index.html）で言語が変わったらこちらも追従
+window.addEventListener("storage", e => {
+  if (e.key !== LS_LANG || !e.newValue || !SUPPORTED_LANGS.includes(e.newValue) || e.newValue === curLang) return;
+  curLang = e.newValue;
+  rerenderAll();
 });
 
 async function init() {
-  renderLegend();
-  $("status").textContent = "ログを読み込み中…";
+  $("status").textContent = t("log.loading", "…");
   try {
     await loadSpots();
     const rawLogs = await fetchFirstOk(LOGS_URLS);
@@ -703,12 +1462,18 @@ async function init() {
     readUrlParamsToUI();
     applyFilters(true);
   } catch (e) {
-    $("status").textContent = `❌ ログの読み込みに失敗しました（${e.message}）。`;
+    $("status").textContent = tf("log.load_fail", { err: e.message });
   }
 }
 
 $("btnReload").onclick = init;
 $("btnBannerReload").onclick = init;
+
+// 初期表示：まず内蔵辞書で即描画 → i18n.json を読めたら反映
+applyI18nToDOM();
+renderLegend();
+$("fTo").value = todayStr();
+loadI18n().then(rerenderAll);
 init();
 </script>
 </body>
