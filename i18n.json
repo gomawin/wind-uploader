@@ -105,14 +105,14 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
   <h2 data-i18n="intro.title">このアプリでできること（無料・登録なし）</h2>
   <ul>
     <li><b data-i18n="intro.b1_head">🎬 動画づくり</b><span data-i18n="intro.b1_body">：顔ぼかし・ブレ補正・風グラフ・文字入れ・動画結合を自動で行い、ご自身のYouTube・Facebook・TikTok・Instagramなどのアカウントにそのまま投稿して楽しめる記録動画を手軽に作成できます。</span></li>
-    <li><b data-i18n="intro.b2_head">📝 風ログの共有</b><span data-i18n="intro.b2_body">：その日の風（時間別の風速・風向き）を、みんなの風ログ一覧に残せます。</span></li>
+    <li><b data-i18n="intro.b2_head">📝 RideLogの共有</b><span data-i18n="intro.b2_body">：その日の風（時間別の風速・風向き）を、みんなのRideLog一覧に残せます。</span></li>
   </ul>
   <p class="both" data-i18n="intro.both">どちらか片方だけでも、両方使ってもOKです。まずはご自身の動画づくりにお気軽にお使いください。</p>
   <div class="welcome-note">
     <b data-i18n="intro.dup_head">💡 同じ日・同じスポットが重なっても大歓迎です！</b><br>
     <span data-i18n="intro.dup_body">風の強さや乗れた感覚は人によって違うからこそ、複数の記録が重なるほど現地のリアルな状況が分かりやすくなります。</span>
   </div>
-  <a class="logbtn" href="https://gomawin.github.io/wind-uploader/log.html" data-i18n="btn.view_log">📊 みんなの風ログを見る（log.html）</a>
+  <a class="logbtn" href="https://gomawin.github.io/wind-uploader/log.html" data-i18n="btn.view_log">📊 みんなのRideLogを見る（log.html）</a>
 </div>
 
 <div id="restored" class="card hide" style="border-color:var(--ac)">
@@ -213,8 +213,8 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
 </div>
 
 <div class="card" id="logbox">
-  <h2 data-i18n="sec6.title">⑥ 風ログを共有する（任意）</h2>
-  <p class="mut" style="margin:0 0 6px" data-i18n="sec6.desc">選んだ風をみんなの風ログ一覧（log.html）に追加します。</p>
+  <h2 data-i18n="sec6.title">⑥ RideLogを共有する（任意）</h2>
+  <p class="mut" style="margin:0 0 6px" data-i18n="sec6.desc">選んだ風をみんなのRideLog一覧（log.html）に追加します。</p>
   <div class="welcome-note" style="margin:0 0 8px">
     <b data-i18n="intro.dup_head">💡 同じ日・同じスポットが重なっても大歓迎です！</b><br>
     <span data-i18n="intro.dup_body">風の強さや乗れた感覚は人によって違うからこそ、複数の記録が重なるほど現地のリアルな状況が分かりやすくなります。</span>
@@ -225,10 +225,10 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
     <p class="mut" style="margin:10px 0 4px" data-i18n="lnick.label">ニックネーム（空欄可・端末に保存されます）</p>
     <input type="text" id="lnick" maxlength="30">
   </div>
-  <div id="tsStatus" class="mut tsstat" data-i18n="ts.idle">🔒 人間確認は「風ログを共有する」を押すと始まります。</div>
+  <div id="tsStatus" class="mut tsstat" data-i18n="ts.idle">🔒 人間確認は「RideLogを共有する」を押すと始まります。</div>
   <button type="button" id="tsRetry" class="sub hide" data-i18n="btn.ts_retry">🔄 もう一度確認する</button>
   <div id="turnstileWidget" class="tsbox"></div>
-  <button id="savelog" data-i18n="btn.share_log">📝 風ログを共有する</button>
+  <button id="savelog" data-i18n="btn.share_log">📝 RideLogを共有する</button>
   <div id="urlAsk" class="ask hide">
     <p data-i18n="urlask.msg">可能な場合は公開URLを指定してください。</p>
     <button id="askSave" class="sub" data-i18n="btn.urlask_skip">公開URLを指定しないで進む</button>
@@ -241,13 +241,13 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
     <button id="confNo" class="sub" data-i18n="btn.cancel">やめる</button>
   </div>
   <div id="logDone" class="done hide">
-    <p data-i18n="done.msg">✅ 風ログを共有しました。ありがとうございます！</p>
+    <p data-i18n="done.msg">✅ RideLogを共有しました。ありがとうございます！</p>
     <a class="logbtn" id="logLink" href="https://gomawin.github.io/wind-uploader/log.html" target="_blank" rel="noopener" data-i18n="btn.view_log_short">📊 log.html で見る</a>
     <p class="mut" style="font-weight:400;margin-top:6px" data-i18n="done.wait">一覧に表示されるまで数分かかることがあります。</p>
   </div>
   <p class="mut" style="margin:8px 0 0" data-i18n="sec6.foot">※重複送信や短時間の連続送信は制限されます。</p>
   <div id="lmsg" class="mut"></div>
-  <a class="logbtn" href="https://gomawin.github.io/wind-uploader/log.html" style="margin-top:10px" data-i18n="btn.view_log">📊 みんなの風ログを見る（log.html）</a>
+  <a class="logbtn" href="https://gomawin.github.io/wind-uploader/log.html" style="margin-top:10px" data-i18n="btn.view_log">📊 みんなのRideLogを見る（log.html）</a>
 </div>
 
 <video id="src" playsinline webkit-playsinline preload="auto" class="vhid"></video>
@@ -320,19 +320,19 @@ const BUILTIN_I18N = {
     vi: ": Tự động làm mờ mặt, chống rung, chèn biểu đồ gió & chữ và ghép video."
   },
   "intro.b2_head": {
-    ja: "📝 風ログの共有", en: "📝 Share Wind Log", de: "📝 Wind-Log teilen",
+    ja: "📝 RideLogの共有", en: "📝 Share RideLog", de: "📝 RideLog teilen",
     fr: "📝 Partager le vent", es: "📝 Compartir viento", it: "📝 Condividi vento",
-    pt: "📝 Compartilhar vento", vi: "📝 Chia sẻ nhật ký gió"
+    pt: "📝 Compartilhar vento", vi: "📝 Chia sẻ RideLog"
   },
   "intro.b2_body": {
-    ja: "：その日の風（時間別の風速・風向き）を、みんなの風ログ一覧に残せます。",
-    en: ": Save hourly wind speed & direction to the shared wind log list.",
+    ja: "：その日の風（時間別の風速・風向き）を、みんなのRideLog一覧に残せます。",
+    en: ": Save hourly wind speed & direction to the shared RideLog list.",
     de: ": Speichere stündliche Windstärke und -richtung in der gemeinsamen Liste.",
     fr: ": Enregistrez vent et direction heure par heure dans la liste partagée.",
     es: ": Guarda viento y dirección por hora en la lista compartida.",
     it: ": Salva vento e direzione ora per ora nell'elenco condiviso.",
     pt: ": Salve vento e direção por hora na lista compartilhada.",
-    vi: ": Lưu tốc độ và hướng gió theo giờ vào danh sách nhật ký gió chung."
+    vi: ": Lưu tốc độ và hướng gió theo giờ vào danh sách RideLog chung."
   },
   "intro.both": {
     ja: "どちらか片方だけでも、両方使ってもOKです。まずはご自身の動画づくりにお気軽にお使いください。",
@@ -361,10 +361,10 @@ const BUILTIN_I18N = {
     vi: "Cảm nhận gió mỗi người mỗi khác; càng nhiều ghi nhận càng rõ thực tế."
   },
   "btn.view_log": {
-    ja: "📊 みんなの風ログを見る（log.html）", en: "📊 View Wind Logs (log.html)",
-    de: "📊 Wind-Logs ansehen (log.html)", fr: "📊 Voir les Wind Logs (log.html)",
-    es: "📊 Ver registros de viento (log.html)", it: "📊 Vedi Wind Log (log.html)",
-    pt: "📊 Ver Wind Logs (log.html)", vi: "📊 Xem nhật ký gió (log.html)"
+    ja: "📊 みんなのRideLogを見る（log.html）", en: "📊 View RideLog (log.html)",
+    de: "📊 RideLog ansehen (log.html)", fr: "📊 Voir les RideLog (log.html)",
+    es: "📊 Ver RideLog (log.html)", it: "📊 Vedi RideLog (log.html)",
+    pt: "📊 Ver RideLog (log.html)", vi: "📊 Xem RideLog (log.html)"
   },
   "btn.view_log_short": {
     ja: "📊 log.html で見る", en: "📊 Open log.html", de: "📊 In log.html öffnen",
@@ -570,15 +570,15 @@ const BUILTIN_I18N = {
     pt: "Se não aparecer, salve no aparelho e adicione no app.", vi: "Nếu không thấy app, hãy lưu về máy rồi thêm vào ứng dụng."
   },
   "sec6.title": {
-    ja: "⑥ 風ログを共有する（任意）", en: "⑥ Share Wind Log (Optional)", de: "⑥ Wind-Log teilen (Optional)",
-    fr: "⑥ Partager le journal de vent (Optionnel)", es: "⑥ Compartir registro de viento (Opcional)", it: "⑥ Condividi log del vento (Opzionale)",
-    pt: "⑥ Compartilhar log de vento (Opcional)", vi: "⑥ Chia sẻ nhật ký gió (Tùy chọn)"
+    ja: "⑥ RideLogを共有する（任意）", en: "⑥ Share RideLog (Optional)", de: "⑥ RideLog teilen (Optional)",
+    fr: "⑥ Partager le RideLog (Optionnel)", es: "⑥ Compartir RideLog (Opcional)", it: "⑥ Condividi RideLog (Opzionale)",
+    pt: "⑥ Compartilhar RideLog (Opcional)", vi: "⑥ Chia sẻ RideLog (Tùy chọn)"
   },
   "sec6.desc": {
-    ja: "選んだ風をみんなの風ログ一覧（log.html）に追加します。", en: "Adds selected wind to the shared wind log list (log.html).",
+    ja: "選んだ風をみんなのRideLog一覧（log.html）に追加します。", en: "Adds selected wind to the shared RideLog list (log.html).",
     de: "Fügt gewählten Wind der gemeinsamen Liste (log.html) hinzu.", fr: "Ajoute le vent choisi à la liste partagée (log.html).",
     es: "Añade el viento elegido a la lista compartida (log.html).", it: "Aggiunge il vento scelto all'elenco condiviso (log.html).",
-    pt: "Adiciona o vento escolhido à lista compartilhada (log.html).", vi: "Thêm gió đã chọn vào danh sách nhật ký gió chung (log.html)."
+    pt: "Adiciona o vento escolhido à lista compartilhada (log.html).", vi: "Thêm gió đã chọn vào danh sách RideLog chung (log.html)."
   },
   "lurl.label": {
     ja: "公開URL（空欄でもOK）", en: "Public Post URL (Optional)", de: "Öffentliche URL (Optional)",
@@ -591,19 +591,19 @@ const BUILTIN_I18N = {
     pt: "Apelido (Opcional, salvo no aparelho)", vi: "Biệt danh (Tùy chọn, lưu trên máy)"
   },
   "ts.idle": {
-    ja: "🔒 人間確認は「風ログを共有する」を押すと始まります。", en: "🔒 Human check starts when you tap Share Wind Log.",
-    de: "🔒 Menschprüfung startet beim Tippen auf Wind-Log teilen.", fr: "🔒 Vérification lancée au clic sur Partager.",
+    ja: "🔒 人間確認は「RideLogを共有する」を押すと始まります。", en: "🔒 Human check starts when you tap Share RideLog.",
+    de: "🔒 Menschprüfung startet beim Tippen auf RideLog teilen.", fr: "🔒 Vérification lancée au clic sur Partager.",
     es: "🔒 La verificación inicia al tocar Compartir registro.", it: "🔒 Verifica avviata toccando Condividi log.",
-    pt: "🔒 Verificação inicia ao tocar Compartilhar log.", vi: "🔒 Xác minh chạy khi bấm chia sẻ nhật ký gió."
+    pt: "🔒 Verificação inicia ao tocar Compartilhar log.", vi: "🔒 Xác minh chạy khi bấm chia sẻ RideLog."
   },
   "btn.ts_retry": {
     ja: "🔄 もう一度確認する", en: "🔄 Retry Check", de: "🔄 Erneut prüfen", fr: "🔄 Réessayer",
     es: "🔄 Reintentar", it: "🔄 Riprova", pt: "🔄 Tentar novamente", vi: "🔄 Kiểm tra lại"
   },
   "btn.share_log": {
-    ja: "📝 風ログを共有する", en: "📝 Share Wind Log", de: "📝 Wind-Log teilen",
-    fr: "📝 Partager le journal de vent", es: "📝 Compartir registro de viento", it: "📝 Condividi log del vento",
-    pt: "📝 Compartilhar log de vento", vi: "📝 Chia sẻ nhật ký gió"
+    ja: "📝 RideLogを共有する", en: "📝 Share RideLog", de: "📝 RideLog teilen",
+    fr: "📝 Partager le RideLog", es: "📝 Compartir RideLog", it: "📝 Condividi RideLog",
+    pt: "📝 Compartilhar RideLog", vi: "📝 Chia sẻ RideLog"
   },
   "urlask.msg": {
     ja: "可能な場合は公開URLを指定してください。", en: "Please enter a public URL if available.",
@@ -635,9 +635,9 @@ const BUILTIN_I18N = {
     es: "Cancelar", it: "Annulla", pt: "Cancelar", vi: "Hủy"
   },
   "done.msg": {
-    ja: "✅ 風ログを共有しました。ありがとうございます！", en: "✅ Wind log shared. Thank you!", de: "✅ Wind-Log geteilt. Danke!",
-    fr: "✅ Journal de vent partagé. Merci !", es: "✅ Registro de viento compartido. ¡Gracias!", it: "✅ Log del vento condiviso. Grazie!",
-    pt: "✅ Log de vento compartilhado. Obrigado!", vi: "✅ Đã chia sẻ nhật ký gió. Cảm ơn bạn!"
+    ja: "✅ RideLogを共有しました。ありがとうございます！", en: "✅ RideLog shared. Thank you!", de: "✅ RideLog geteilt. Danke!",
+    fr: "✅ RideLog partagé. Merci !", es: "✅ RideLog compartido. ¡Gracias!", it: "✅ RideLog condiviso. Grazie!",
+    pt: "✅ RideLog compartilhado. Obrigado!", vi: "✅ Đã chia sẻ RideLog. Cảm ơn bạn!"
   },
   "done.wait": {
     ja: "一覧に表示されるまで数分かかることがあります。", en: "It may take a few minutes to appear.", de: "Kann einige Minuten dauern.",
@@ -1986,49 +1986,49 @@ const END_NOTE_BY_LANG = {
     "*Wind speed is based on personal feel.",
     "Everyone feels the wind differently—even on the same day & spot!",
     "Feel free to share your own session log too 🙌",
-    "📊 Check everyone's Wind LOG at:",
+    "📊 Check everyone's RideLog at:",
     "https://gomawin.github.io/wind-uploader/log.html"
   ],
   de: [
     "*Die Windstärke basiert auf persönlichem Empfinden.",
     "Jeder empfindet den Wind anders – auch am selben Tag & Spot!",
-    "Teile gerne auch deinen eigenen Wind-Log 🙌",
-    "📊 Alle Wind-Logs findest du unter:",
+    "Teile gerne auch deinen eigenen RideLog 🙌",
+    "📊 Alle RideLog findest du unter:",
     "https://gomawin.github.io/wind-uploader/log.html"
   ],
   fr: [
     "*La force du vent est un ressenti personnel.",
     "Chacun ressent le vent différemment, même au même spot !",
     "N'hésitez pas à publier aussi votre ressenti 🙌",
-    "📊 Consultez tous les Wind LOG sur :",
+    "📊 Consultez tous les RideLog sur :",
     "https://gomawin.github.io/wind-uploader/log.html"
   ],
   es: [
     "*La velocidad del viento es una percepción personal.",
     "Cada persona siente el viento distinto, ¡incluso el mismo día!",
     "Anímate a compartir también tu propio registro 🙌",
-    "📊 Mira el Wind LOG de todos en:",
+    "📊 Mira el RideLog de todos en:",
     "https://gomawin.github.io/wind-uploader/log.html"
   ],
   it: [
     "*La velocità del vento è una sensazione personale.",
     "Ognuno percepisce il vento in modo diverso, anche nello stesso spot!",
     "Condividi anche tu le tue sensazioni senza esitare 🙌",
-    "📊 Guarda il Wind LOG di tutti su:",
+    "📊 Guarda il RideLog di tutti su:",
     "https://gomawin.github.io/wind-uploader/log.html"
   ],
   pt: [
     "*A velocidade do vento é uma sensação pessoal.",
     "Cada pessoa sente o vento de um jeito, mesmo no mesmo dia e pico!",
     "Sinta-se à vontade para postar o seu relato também 🙌",
-    "📊 Veja o Wind LOG da galera em:",
+    "📊 Veja o RideLog da galera em:",
     "https://gomawin.github.io/wind-uploader/log.html"
   ],
   vi: [
     "*Tốc độ gió dựa trên cảm nhận cá nhân.",
     "Mỗi người cảm nhận gió khác nhau dù cùng ngày và cùng điểm chơi!",
     "Hãy thoải mái chia sẻ cảm nhận của riêng bạn nhé 🙌",
-    "📊 Xem Wind LOG của mọi người tại:",
+    "📊 Xem RideLog của mọi người tại:",
     "https://gomawin.github.io/wind-uploader/log.html"
   ]
 };
