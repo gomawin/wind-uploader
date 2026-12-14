@@ -1,13 +1,13 @@
 {
   "page.title": {
-    "ja": "RideLog | ウイングフォイル・ウインドサーフィン・カイトサーフィン・パラグライダーRideLog＆動画作成",
-    "en": "RideLog | WingFoil, Windsurfing, Kitesurfing & Paragliding RideLog & Video Maker",
-    "de": "RideLog | Wingfoilen, Windsurfen, Kitesurfen & Gleitschirm RideLog & Video",
-    "fr": "RideLog | WingFoil, Planche à voile, Kitesurf & Parapente RideLog & Vidéo",
-    "es": "RideLog | WingFoil, Windsurf, Kitesurf & Parapente RideLog y Video",
-    "it": "RideLog | WingFoil, Windsurf, Kitesurf & Parapendio RideLog e Video",
-    "pt": "RideLog | WingFoil, Windsurf, Kitesurf & Parapente RideLog e Vídeo",
-    "vi": "RideLog | Lướt ván cánh, Lướt ván buồm, Lướt ván diều & Dù lượn RideLog & Video"
+    "ja": "RideLog | ウイングフォイル・ウインドサーフィン・カイトサーフィン・パラウイングRideLog＆動画作成",
+    "en": "RideLog | WingFoil, Windsurfing, Kitesurfing & ParaWing RideLog & Video Maker",
+    "de": "RideLog | Wingfoilen, Windsurfen, Kitesurfen & ParaWing RideLog & Video",
+    "fr": "RideLog | WingFoil, Planche à voile, Kitesurf & ParaWing RideLog & Vidéo",
+    "es": "RideLog | WingFoil, Windsurf, Kitesurf & ParaWing RideLog y Video",
+    "it": "RideLog | WingFoil, Windsurf, Kitesurf & ParaWing RideLog e Video",
+    "pt": "RideLog | WingFoil, Windsurf, Kitesurf & ParaWing RideLog e Vídeo",
+    "vi": "RideLog | Lướt ván cánh, Lướt ván buồm, Lướt ván diều & ParaWing RideLog & Video"
   },
   "app.heading": {
     "ja": "🌬 RideLog",
@@ -110,14 +110,14 @@
     "vi": "Cảm nhận gió mỗi người mỗi khác; càng nhiều ghi nhận càng rõ thực tế."
   },
   "seo.sports": {
-    "ja": "対応スポーツ：ウイングフォイル (WingFoil) ・ ウインドサーフィン (Windsurfing) ・ カイトサーフィン (Kitesurfing) ・ パラグライダー (Paragliding)",
-    "en": "Sports: WingFoil · Windsurfing · Kitesurfing · Paragliding",
-    "de": "Sportarten: Wingfoilen (WingFoil) · Windsurfen (Windsurfing) · Kitesurfen (Kitesurfing) · Gleitschirmfliegen (Paragliding)",
-    "fr": "Sports : WingFoil · Planche à voile (Windsurfing) · Kitesurf (Kitesurfing) · Parapente (Paragliding)",
-    "es": "Deportes: WingFoil · Windsurf (Windsurfing) · Kitesurf (Kitesurfing) · Parapente (Paragliding)",
-    "it": "Sport: WingFoil · Windsurf (Windsurfing) · Kitesurf (Kitesurfing) · Parapendio (Paragliding)",
-    "pt": "Esportes: WingFoil · Windsurf (Windsurfing) · Kitesurf (Kitesurfing) · Parapente (Paragliding)",
-    "vi": "Môn thể thao: Lướt ván cánh (WingFoil) · Lướt ván buồm (Windsurfing) · Lướt ván diều (Kitesurfing) · Dù lượn (Paragliding)"
+    "ja": "対応スポーツ：ウイングフォイル (WingFoil) ・ ウインドサーフィン (Windsurfing) ・ カイトサーフィン (Kitesurfing) ・ パラウイング (ParaWing)",
+    "en": "Sports: WingFoil · Windsurfing · Kitesurfing · ParaWing",
+    "de": "Sportarten: Wingfoilen (WingFoil) · Windsurfen (Windsurfing) · Kitesurfen (Kitesurfing) · ParaWing",
+    "fr": "Sports : WingFoil · Planche à voile (Windsurfing) · Kitesurf (Kitesurfing) · ParaWing",
+    "es": "Deportes: WingFoil · Windsurf (Windsurfing) · Kitesurf (Kitesurfing) · ParaWing",
+    "it": "Sport: WingFoil · Windsurf (Windsurfing) · Kitesurf (Kitesurfing) · ParaWing",
+    "pt": "Esportes: WingFoil · Windsurf (Windsurfing) · Kitesurf (Kitesurfing) · ParaWing",
+    "vi": "Môn thể thao: Lướt ván cánh (WingFoil) · Lướt ván buồm (Windsurfing) · Lướt ván diều (Kitesurfing) · ParaWing"
   },
   "btn.view_log": {
     "ja": "📊 みんなのRideLogを見る（log.html）",
@@ -711,23 +711,23 @@
   },
   "log.title": {
     "ja": "RideLog一覧｜ウイングフォイル・ウインドサーフィン・カイトサーフィン・パラウイング",
-    "en": "RideLog List | WingFoil, Windsurfing, Kitesurfing, Parawing & Paragliding",
-    "de": "RideLog-Liste | Wingfoilen, Windsurfen, Kitesurfen, Parawing & Gleitschirm",
-    "fr": "Liste RideLog | WingFoil, Planche à voile, Kitesurf, Parawing & Parapente",
-    "es": "Lista de RideLog | WingFoil, Windsurf, Kitesurf, Parawing y Parapente",
-    "it": "Elenco RideLog | WingFoil, Windsurf, Kitesurf, Parawing e Parapendio",
-    "pt": "Lista de RideLog | WingFoil, Windsurf, Kitesurf, Parawing e Parapente",
-    "vi": "Danh sách RideLog | Lướt ván cánh, Lướt ván buồm, Lướt ván diều, Parawing & Dù lượn"
+    "en": "RideLog List | WingFoil, Windsurfing, Kitesurfing, ParaWing",
+    "de": "RideLog-Liste | Wingfoilen, Windsurfen, Kitesurfen, ParaWing",
+    "fr": "Liste RideLog | WingFoil, Planche à voile, Kitesurf, ParaWing",
+    "es": "Lista de RideLog | WingFoil, Windsurf, Kitesurf, ParaWing",
+    "it": "Elenco RideLog | WingFoil, Windsurf, Kitesurf, ParaWing",
+    "pt": "Lista de RideLog | WingFoil, Windsurf, Kitesurf, ParaWing",
+    "vi": "Danh sách RideLog | Lướt ván cánh, Lướt ván buồm, Lướt ván diều, ParaWing"
   },
   "log.meta_desc": {
-    "ja": "ウイングフォイル・ウインドサーフィン・カイトサーフィン・パラウイング・パラグライダーのRideLog（時間別の風速・風向き）を投稿・閲覧できる無料の掲示板です。動画がなくても投稿OK。",
-    "en": "A free board to post and browse RideLog (hourly wind speed & direction) for WingFoil, Windsurfing, Kitesurfing, Parawing and Paragliding. No video required.",
-    "de": "Kostenlose Übersicht zum Posten und Ansehen von RideLog (Wind pro Stunde) für Wingfoilen, Windsurfen, Kitesurfen, Parawing und Gleitschirm. Kein Video nötig.",
-    "fr": "Tableau gratuit pour publier et consulter des RideLog (vent horaire) de WingFoil, planche à voile, kitesurf, parawing et parapente. Vidéo non requise.",
-    "es": "Tablero gratuito para publicar y ver RideLog (viento por hora) de WingFoil, windsurf, kitesurf, parawing y parapente. No hace falta vídeo.",
-    "it": "Bacheca gratuita per pubblicare e consultare RideLog (vento orario) di WingFoil, windsurf, kitesurf, parawing e parapendio. Il video non è obbligatorio.",
-    "pt": "Quadro gratuito para publicar e ver RideLog (vento por hora) de WingFoil, windsurf, kitesurf, parawing e parapente. Vídeo não é obrigatório.",
-    "vi": "Bảng miễn phí để đăng và xem RideLog (gió theo giờ) cho lướt ván cánh, lướt ván buồm, lướt ván diều, parawing và dù lượn. Không cần video."
+    "ja": "ウイングフォイル・ウインドサーフィン・カイトサーフィン・パラウイングのRideLog（時間別の風速・風向き）を投稿・閲覧できる無料の掲示板です。動画がなくても投稿OK。",
+    "en": "A free board to post and browse RideLog (hourly wind speed & direction) for WingFoil, Windsurfing, Kitesurfing and ParaWing. No video required.",
+    "de": "Kostenlose Übersicht zum Posten und Ansehen von RideLog (Wind pro Stunde) für Wingfoilen, Windsurfen, Kitesurfen und ParaWing. Kein Video nötig.",
+    "fr": "Tableau gratuit pour publier et consulter des RideLog (vent horaire) de WingFoil, planche à voile, kitesurf et ParaWing. Vidéo non requise.",
+    "es": "Tablero gratuito para publicar y ver RideLog (viento por hora) de WingFoil, windsurf, kitesurf y ParaWing. No hace falta vídeo.",
+    "it": "Bacheca gratuita per pubblicare e consultare RideLog (vento orario) di WingFoil, windsurf, kitesurf e ParaWing. Il video non è obbligatorio.",
+    "pt": "Quadro gratuito para publicar e ver RideLog (vento por hora) de WingFoil, windsurf, kitesurf e ParaWing. Vídeo não é obrigatório.",
+    "vi": "Bảng miễn phí để đăng và xem RideLog (gió theo giờ) cho lướt ván cánh, lướt ván buồm, lướt ván diều và ParaWing. Không cần video."
   },
   "log.heading": {
     "ja": "🌬 RideLog一覧",
@@ -1090,14 +1090,14 @@
     "vi": "Không rõ hướng"
   },
   "log.seo_sports": {
-    "ja": "対応スポーツ：ウイングフォイル (WingFoil) ・ ウインドサーフィン (Windsurfing) ・ カイトサーフィン (Kitesurfing) ・ パラウイング (Parawing) ・ パラグライダー (Paragliding)。あなたのRideLogを投稿・閲覧できます。",
-    "en": "Supported sports: WingFoil (Wingfoiling), Windsurfing, Kitesurfing (Kiteboarding), Parawing, Paragliding. Post and browse your session RideLog.",
-    "de": "Unterstützte Sportarten: Wingfoilen (WingFoil), Windsurfen, Kitesurfen, Parawing, Gleitschirm (Paragliding). Poste und durchsuche dein RideLog.",
-    "fr": "Sports pris en charge : WingFoil, planche à voile (Windsurfing), kitesurf (Kitesurfing), parawing, parapente (Paragliding). Publiez et consultez votre RideLog.",
-    "es": "Deportes compatibles: WingFoil, windsurf (Windsurfing), kitesurf (Kitesurfing), parawing, parapente (Paragliding). Publica y consulta tu RideLog.",
-    "it": "Sport supportati: WingFoil, windsurf (Windsurfing), kitesurf (Kitesurfing), parawing, parapendio (Paragliding). Pubblica e consulta il tuo RideLog.",
-    "pt": "Desportos suportados: WingFoil, windsurf (Windsurfing), kitesurf (Kitesurfing), parawing, parapente (Paragliding). Publique e consulte o seu RideLog.",
-    "vi": "Môn thể thao hỗ trợ: Lướt ván cánh (WingFoil), Lướt ván buồm (Windsurfing), Lướt ván diều (Kitesurfing), Parawing, Dù lượn (Paragliding). Đăng và xem RideLog của bạn."
+    "ja": "対応スポーツ：ウイングフォイル (WingFoil) ・ ウインドサーフィン (Windsurfing) ・ カイトサーフィン (Kitesurfing) ・ パラウイング (ParaWing)。あなたのRideLogを投稿・閲覧できます。",
+    "en": "Supported sports: WingFoil (Wingfoiling), Windsurfing, Kitesurfing (Kiteboarding), ParaWing. Post and browse your session RideLog.",
+    "de": "Unterstützte Sportarten: Wingfoilen (WingFoil), Windsurfen, Kitesurfen, ParaWing. Poste und durchsuche dein RideLog.",
+    "fr": "Sports pris en charge : WingFoil, planche à voile (Windsurfing), kitesurf (Kitesurfing), ParaWing. Publiez et consultez votre RideLog.",
+    "es": "Deportes compatibles: WingFoil, windsurf (Windsurfing), kitesurf (Kitesurfing), ParaWing. Publica y consulta tu RideLog.",
+    "it": "Sport supportati: WingFoil, windsurf (Windsurfing), kitesurf (Kitesurfing), ParaWing. Pubblica e consulta il tuo RideLog.",
+    "pt": "Desportos suportados: WingFoil, windsurf (Windsurfing), kitesurf (Kitesurfing), ParaWing. Publique e consulte o seu RideLog.",
+    "vi": "Môn thể thao hỗ trợ: Lướt ván cánh (WingFoil), Lướt ván buồm (Windsurfing), Lướt ván diều (Kitesurfing), ParaWing. Đăng và xem RideLog của bạn."
   },
   "dir.N": {
     "ja": "北",
