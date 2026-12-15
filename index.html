@@ -726,6 +726,11 @@ const BUILTIN_I18N = {
     fr: "*Doublons et envois trop rapides limités.", es: "*Duplicados y envíos muy seguidos limitados.", it: "*Duplicati e invii troppo ravvicinati limitati.",
     pt: "*Duplicados e envios muito rápidos limitados.", vi: "*Hạn chế gửi trùng hoặc gửi liên tục."
   },
+  "tr.fail": {
+    ja: "⚠️ 自動翻訳に失敗しました（通信エラー、または無料翻訳の利用上限の可能性）", en: "⚠️ Auto-translate failed (network error or free quota reached)", de: "⚠️ Auto-Übersetzung fehlgeschlagen (Netzwerkfehler oder Gratis-Limit erreicht)",
+    fr: "⚠️ Échec de la traduction auto (erreur réseau ou quota gratuit atteint)", es: "⚠️ Falló la traducción auto (error de red o cuota gratuita agotada)", it: "⚠️ Traduzione auto non riuscita (errore di rete o limite gratuito raggiunto)",
+    pt: "⚠️ Falha na tradução auto (erro de rede ou cota gratuita esgotada)", vi: "⚠️ Dịch tự động thất bại (lỗi mạng hoặc hết hạn mức miễn phí)"
+  },
   "tr.unavail": {
     ja: "⚠️ 自動翻訳を使えません（HTTPS接続・Chrome 138+ が必要）", en: "⚠️ Auto-translate unavailable (needs HTTPS & Chrome 138+)", de: "⚠️ Auto-Übersetzung nicht verfügbar (HTTPS & Chrome 138+ nötig)",
     fr: "⚠️ Traduction auto indisponible (HTTPS & Chrome 138+ requis)", es: "⚠️ Traducción auto no disponible (HTTPS y Chrome 138+)", it: "⚠️ Traduzione auto non disponibile (serve HTTPS e Chrome 138+)",
@@ -1771,6 +1776,50 @@ async function trText(tr, text) {
 }
 // Translate one string srcLang->tgt, falling back to a two-stage route via
 // English when the browser has no direct model for the pair.
+// ---- Online fallback (for browsers WITHOUT the Translator API) ----
+// The on-device Translator API works only in desktop Chrome/Edge. Chrome for
+// Android/iOS, Safari and Firefox do not have it, so we fall back to the free
+// MyMemory REST API (CORS-enabled, no key; ~5000 chars/day per IP).
+let trOnlineFailed = false;
+const trOnlineCache = new Map();
+function chunkText(str, max) {
+  const out = []; let cur = "";
+  for (const ch of str) { if (cur.length >= max) { out.push(cur); cur = ""; } cur += ch; }
+  if (cur) out.push(cur);
+  return out;
+}
+async function trOnlineOne(src, tgt, text) {
+  const key = src + ">" + tgt + ">" + text;
+  if (trOnlineCache.has(key)) return trOnlineCache.get(key);
+  const ctl = new AbortController();
+  const tm = setTimeout(() => ctl.abort(), 10000);
+  try {
+    const url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) +
+      "&langpair=" + encodeURIComponent(src + "|" + tgt);
+    const res = await fetch(url, { signal: ctl.signal });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const j = await res.json();
+    const out = j && j.responseData && j.responseData.translatedText;
+    if (String(j && j.responseStatus) !== "200" || typeof out !== "string" || !out || /^MYMEMORY WARNING/i.test(out)) throw new Error("bad response");
+    trOnlineCache.set(key, out);
+    return out;
+  } finally { clearTimeout(tm); }
+}
+async function trOnline(src, tgt, text) {
+  try {
+    const lines = text.split("\n"), out = [];
+    for (const line of lines) {
+      if (!line.trim()) { out.push(line); continue; }
+      const parts = [];
+      for (const chunk of chunkText(line, 150)) parts.push(await trOnlineOne(src, tgt, chunk));
+      out.push(parts.join(""));
+    }
+    return out.join("\n");
+  } catch (e) {
+    trOnlineFailed = true;
+    return text; // leave source text untouched on failure
+  }
+}
 async function trAny(srcLang, tgt, text) {
   if (!text || !text.trim() || srcLang === tgt) return text;
   const direct = await getTranslator(srcLang, tgt);
@@ -1778,19 +1827,11 @@ async function trAny(srcLang, tgt, text) {
   const s2e = await getTranslator(srcLang, "en");
   const e2t = await getTranslator("en", tgt);
   if (s2e && e2t) return await trText(e2t, await trText(s2e, text));
-  return text; // give up; leave the source text untouched
+  return await trOnline(srcLang, tgt, text); // no on-device model (e.g. mobile Chrome)
 }
 async function translateCommentsTo(targetLang) {
   if (translating) return;
-  if (!("Translator" in self)) {
-    // No Translator API: most often a non-secure context (the page was opened
-    // over plain HTTP instead of HTTPS) on mobile, or an unsupported browser
-    // (Safari/Firefox, or Chrome < 138). Show why instead of silently no-op'ing.
-    setTrStat(t("tr.unavail", "⚠️ 自動翻訳を使えません（HTTPS・Chrome 138+ が必要）"));
-    clearTimeout(trStatTimer);
-    trStatTimer = setTimeout(() => setTrStat(""), 6000);
-    return;
-  }
+  trOnlineFailed = false;
   translating = true;
   setTrStat(trProgressMsg(targetLang, -1));
   try {
@@ -1810,6 +1851,11 @@ async function translateCommentsTo(targetLang) {
   } finally {
     translating = false;
     setTrStat("");
+    if (trOnlineFailed) {
+      setTrStat(t("tr.fail", "⚠️ 自動翻訳に失敗しました"));
+      clearTimeout(trStatTimer);
+      trStatTimer = setTimeout(() => setTrStat(""), 6000);
+    }
   }
 }
 const hasInput = () => commonTextEdited || clipCmts.some(c => c.trim() !== "") || HRS.some(h => wind[h] || dir[h]) || $("lurl").value.trim() !== "" || shotHM !== "" ||
