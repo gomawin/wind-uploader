@@ -725,6 +725,11 @@ const BUILTIN_I18N = {
     ja: "※重複送信や短時間の連続送信は制限されます。", en: "*Duplicate or rapid repeated submissions are rate-limited.", de: "*Doppelte oder schnelle Mehrfachsendungen begrenzt.",
     fr: "*Doublons et envois trop rapides limités.", es: "*Duplicados y envíos muy seguidos limitados.", it: "*Duplicati e invii troppo ravvicinati limitati.",
     pt: "*Duplicados e envios muito rápidos limitados.", vi: "*Hạn chế gửi trùng hoặc gửi liên tục."
+  },
+  "tr.unavail": {
+    ja: "⚠️ 自動翻訳を使えません（HTTPS接続・Chrome 138+ が必要）", en: "⚠️ Auto-translate unavailable (needs HTTPS & Chrome 138+)", de: "⚠️ Auto-Übersetzung nicht verfügbar (HTTPS & Chrome 138+ nötig)",
+    fr: "⚠️ Traduction auto indisponible (HTTPS & Chrome 138+ requis)", es: "⚠️ Traducción auto no disponible (HTTPS y Chrome 138+)", it: "⚠️ Traduzione auto non disponibile (serve HTTPS e Chrome 138+)",
+    pt: "⚠️ Tradução auto indisponível (HTTPS e Chrome 138+ necessários)", vi: "⚠️ Không tự dịch được (cần HTTPS & Chrome 138+)"
   }
 };
 
@@ -742,6 +747,7 @@ let commonSrcLang = "";
 let cmtSrcText = [];
 let cmtSrcLang = [];
 let translating = false;
+let trStatTimer = 0;
 const trCache = new Map();
 let faceScan = null, diag = {};
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -1244,8 +1250,8 @@ $("file").onchange = async e => {
   txt += `\nTotal ~${Math.round(sum)}s`;
   if (bad.length) txt += "\nErr: " + bad.join(", ");
   $("fname").textContent = txt;
-  clipCmts = clips.map(c => `This Moment · ${hmColon(c.t)}`);
-  // The default "This Moment · HH:MM" template is English, so seed the source
+  clipCmts = clips.map(c => `Captured · ${hmColon(c.t)}`);
+  // The default "Captured · HH:MM" template is English, so seed the source
   // snapshots with lang="en". User edits later overwrite these with curLang.
   cmtSrcText = clipCmts.slice();
   cmtSrcLang = clipCmts.map(() => "en");
@@ -1776,7 +1782,15 @@ async function trAny(srcLang, tgt, text) {
 }
 async function translateCommentsTo(targetLang) {
   if (translating) return;
-  if (!("Translator" in self)) return; // Safari/Firefox: no-op
+  if (!("Translator" in self)) {
+    // No Translator API: most often a non-secure context (the page was opened
+    // over plain HTTP instead of HTTPS) on mobile, or an unsupported browser
+    // (Safari/Firefox, or Chrome < 138). Show why instead of silently no-op'ing.
+    setTrStat(t("tr.unavail", "⚠️ 自動翻訳を使えません（HTTPS・Chrome 138+ が必要）"));
+    clearTimeout(trStatTimer);
+    trStatTimer = setTimeout(() => setTrStat(""), 6000);
+    return;
+  }
   translating = true;
   setTrStat(trProgressMsg(targetLang, -1));
   try {
@@ -1838,13 +1852,13 @@ function restoreSess() {
   if (s.vtitleEn) { $("vtitleEn").value = s.vtitleEn; titleEnEdited = true; titleFor = s.titleFor || ""; }
   if (s.tags) { $("h").value = s.tags; tagsEdited = true; tagsFor = s.tagsFor || ""; }
   shotHM = /^\d{4}$/.test(s.shotHM || "") ? s.shotHM : "";
-  if (Array.isArray(s.clipCmts)) clipCmts = s.clipCmts.map(String).map(c => c.replace(/^(\d{1,2}:\d{2}) clip$/i, "This Moment · $1"));
+  if (Array.isArray(s.clipCmts)) clipCmts = s.clipCmts.map(String).map(c => c.replace(/^(\d{1,2}:\d{2}) clip$/i, "Captured · $1").replace(/^This Moment ·/, "Captured ·"));
   // Restore per-comment source snapshots, or infer them for sessions saved
   // before this feature existed.
   if (Array.isArray(s.cmtSrcText)) cmtSrcText = s.cmtSrcText.map(String);
   else cmtSrcText = clipCmts.slice();
   if (Array.isArray(s.cmtSrcLang)) cmtSrcLang = s.cmtSrcLang.map(String);
-  else cmtSrcLang = clipCmts.map(c => /^This Moment ·/.test(c) ? "en" : curLang);
+  else cmtSrcLang = clipCmts.map(c => /^Captured ·/.test(c) ? "en" : curLang);
   while (cmtSrcText.length < clipCmts.length) cmtSrcText.push("");
   while (cmtSrcLang.length < clipCmts.length) cmtSrcLang.push(curLang);
   cmtSrcText.length = clipCmts.length;
