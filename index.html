@@ -117,6 +117,21 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
 .field-err{border:2px solid #d93025!important;box-shadow:0 0 0 3px rgba(217,48,37,.18)}
 .card-err{border:2px solid #d93025!important;box-shadow:0 0 0 3px rgba(217,48,37,.14)}
 .seo-sports{margin-top:10px;padding-top:8px;border-top:1px dashed var(--bd);font-size:.78rem;color:var(--mut);line-height:1.5}
+.datefield{display:flex;gap:6px;align-items:stretch}
+.datefield input{flex:1;min-width:0}
+.calbtn{width:auto;margin:0;padding:10px 12px;font-size:1.05rem;flex:none}
+#calPop{position:fixed;z-index:1000;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.28);width:280px;max-width:calc(100vw - 24px);font-size:.95rem}
+#calPop.hide{display:none}
+#calPop .calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px}
+#calPop .calh button{width:auto;margin:0;padding:6px 12px;font-size:1.1rem;line-height:1;background:var(--bg);color:var(--fg);border:1px solid var(--bd)}
+#calPop .caltit{font-weight:600;font-size:.95rem;flex:1;text-align:center}
+#calPop table{width:100%;border-collapse:collapse}
+#calPop th{font-size:.7rem;color:var(--mut);padding:4px 0;text-align:center;font-weight:400}
+#calPop td{padding:2px 0;text-align:center}
+#calPop td button{width:100%;margin:0;padding:8px 0;font-size:.9rem;background:transparent;color:var(--fg);border:0;border-radius:8px}
+#calPop td button.today{color:var(--ac);font-weight:700}
+#calPop td button.sel{background:var(--ac);color:#fff;font-weight:700}
+#calPop td button:hover:not(.sel){background:rgba(10,126,164,.12)}
 </style>
 </head>
 <body>
@@ -192,7 +207,11 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
     <div id="spotCur" class="mut" style="margin-top:8px"></div>
   </div>
   <p class="mut" style="margin:8px 0 4px" data-i18n="date.label">日付</p>
-  <input type="date" id="date">
+  <div class="datefield">
+    <input type="text" id="date" inputmode="none" readonly placeholder="YYYY-MM-DD">
+    <button type="button" id="calBtn" class="calbtn" aria-label="Calendar">📅</button>
+  </div>
+  <div id="calPop" class="hide" role="dialog" aria-label="Date picker"></div>
 
   <p class="mut" style="margin:12px 0 4px"><b data-i18n="common.label">全動画に共通で表示する文字</b><span data-i18n="common.hint">（デフォルトで日付と英語スポット名が入ります）</span></p>
   <textarea id="commonText" rows="2"></textarea>
@@ -1835,6 +1854,79 @@ function restoreSess() {
 }
 $("lnick").addEventListener("input", () => { lsSet(LS_NICK, $("lnick").value); clearLogError(); saveSessSoon(); });
 $("date").addEventListener("input", () => { clearLogError(); syncCommonText(false); saveSessSoon(); });
+// ---- Custom calendar popup for the date field ----
+// Replaces the native <input type=date> UX so a month-grid calendar works on
+// every platform (iOS Safari's type=date only offers a wheel picker).
+(function () {
+  const pop = $("calPop"), btn = $("calBtn"), inp = $("date");
+  if (!pop || !btn || !inp) return;
+  const WDAYS = [...WD]; // ["日","月","火","水","木","金","土"]
+  let vy = 0, vm = 0; // view year / month (vm 0-11)
+  const pad2 = n => String(n).padStart(2, "0");
+  const fmt = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  const parseVal = () => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(inp.value);
+    if (!m) return null;
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return isNaN(d.getTime()) ? null : d;
+  };
+  const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+  function render() {
+    const sel = parseVal(), t0 = today();
+    const firstDow = new Date(vy, vm, 1).getDay();
+    const days = new Date(vy, vm + 1, 0).getDate();
+    let rows = "";
+    for (let i = 0; i < firstDow; i++) rows += "<td></td>";
+    for (let d = 1; d <= days; d++) {
+      const dt = new Date(vy, vm, d); dt.setHours(0, 0, 0, 0);
+      const cls = ((+dt === +t0) ? "today " : "") + ((sel && +dt === +sel) ? "sel" : "");
+      rows += `<td><button type="button" data-d="${d}" class="${cls.trim()}">${d}</button></td>`;
+      if ((firstDow + d) % 7 === 0 && d < days) rows += "</tr><tr>";
+    }
+    const lastDow = (firstDow + days - 1) % 7;
+    for (let i = lastDow + 1; i < 7; i++) rows += "<td></td>";
+    pop.innerHTML =
+      `<div class="calh"><button type="button" id="calPrev" aria-label="prev">\u2039</button>` +
+      `<span class="caltit">${vy} / ${pad2(vm + 1)}</span>` +
+      `<button type="button" id="calNext" aria-label="next">\u203a</button></div>` +
+      `<table><thead><tr>${WDAYS.map(w => `<th>${w}</th>`).join("")}</tr></thead><tbody><tr>${rows}</tr></tbody></table>`;
+    $("calPrev").onclick = () => { if (--vm < 0) { vm = 11; vy--; } render(); };
+    $("calNext").onclick = () => { if (++vm > 11) { vm = 0; vy++; } render(); };
+    pop.querySelectorAll("button[data-d]").forEach(b => {
+      b.onclick = () => {
+        inp.value = fmt(new Date(vy, vm, +b.getAttribute("data-d")));
+        close();
+        inp.dispatchEvent(new Event("input", { bubbles: true }));
+      };
+    });
+  }
+  function position() {
+    const r = inp.getBoundingClientRect();
+    pop.style.left = `${Math.max(8, Math.min(window.innerWidth - pop.offsetWidth - 8, r.left))}px`;
+    let top = r.bottom + 4;
+    if (top + pop.offsetHeight + 8 > window.innerHeight) top = Math.max(8, r.top - pop.offsetHeight - 4);
+    pop.style.top = `${top}px`;
+  }
+  function open() {
+    const base = parseVal() || today();
+    vy = base.getFullYear(); vm = base.getMonth();
+    render();
+    pop.classList.remove("hide");
+    position();
+  }
+  function close() { pop.classList.add("hide"); }
+  btn.onclick = e => { e.preventDefault(); pop.classList.contains("hide") ? open() : close(); };
+  inp.onclick = () => { pop.classList.contains("hide") ? open() : close(); };
+  document.addEventListener("mousedown", e => {
+    if (pop.classList.contains("hide")) return;
+    if (e.target === pop || pop.contains(e.target) || e.target === btn || e.target === inp) return;
+    close();
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  window.addEventListener("scroll", () => { if (!pop.classList.contains("hide")) position(); }, { passive: true });
+  window.addEventListener("resize", () => { if (!pop.classList.contains("hide")) position(); });
+})();
+
 $("commonText").addEventListener("input", () => {
   commonTextEdited = true;
   commonSrcText = $("commonText").value;   // edited text becomes the new source snapshot
@@ -1956,7 +2048,7 @@ $("ok").onclick = async () => {
 
 const TRANS_MS = 500;
 const BANNER_H = 84;
-const INTRO_SEC = 3, GAP_EST = 0.4;
+const INTRO_SEC = 0, GAP_EST = 0.4; // 3s start-freeze disabled per request
 const GRAPH_SEC = 6, ARROW_STEP = 0.2, CARD_SEC = 3;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const loadClip = async (v, c) => { v.src = c.url; v.load(); await metaReady(v, 15000); };
