@@ -199,6 +199,7 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
 
   <p class="mut" style="margin:12px 0 4px"><b data-i18n="perclip.label">動画ごとの固有コメント</b><span data-i18n="perclip.hint">（空欄なら出しません）</span></p>
   <div id="perclipBox"></div>
+  <div id="trStat" class="mut hide" style="margin-top:6px"></div>
 </div>
 
 <div class="card" id="sec3Card">
@@ -713,6 +714,16 @@ const FONT = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","No
 const $ = id => document.getElementById(id);
 let blob, M, clips = [];
 let clipCmts = [];
+// Per-comment source snapshots for the browser Translator API.
+// Captured each time the user edits a comment (text + curLang at that moment).
+// Language switching always translates FROM this source, so rapid switching
+// never chains translations (ja->en->de...) and degrades quality.
+let commonSrcText = "";
+let commonSrcLang = "";
+let cmtSrcText = [];
+let cmtSrcLang = [];
+let translating = false;
+const trCache = new Map();
 let faceScan = null, diag = {};
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
@@ -1215,6 +1226,10 @@ $("file").onchange = async e => {
   if (bad.length) txt += "\nErr: " + bad.join(", ");
   $("fname").textContent = txt;
   clipCmts = clips.map(c => `This Moment · ${hmColon(c.t)}`);
+  // The default "This Moment · HH:MM" template is English, so seed the source
+  // snapshots with lang="en". User edits later overwrite these with curLang.
+  cmtSrcText = clipCmts.slice();
+  cmtSrcLang = clipCmts.map(() => "en");
   renderClipCmts();
   $("date").value = ymd(first);
   syncCommonText(false);
@@ -1677,9 +1692,92 @@ function renderClipCmts() {
     const lab = document.createElement("p"); lab.className = "mut"; lab.style.margin = "10px 0 4px";
     lab.textContent = `${i + 1}. ${c.file.name} (${hmColon(c.t)})`;
     const ta = document.createElement("textarea"); ta.rows = 2; ta.value = clipCmts[i] || "";
-    ta.addEventListener("input", () => { clipCmts[i] = ta.value; saveSessSoon(); });
+    ta.addEventListener("input", () => {
+      clipCmts[i] = ta.value;
+      cmtSrcText[i] = ta.value;        // edited text becomes the new source snapshot
+      cmtSrcLang[i] = curLang;
+      saveSessSoon();
+    });
     box.append(lab, ta);
   });
+}
+// ---- Browser Translator API: auto-translate comments on language switch ----
+// Uses the on-device Translator API (Chrome/Edge 138+). Safari/Firefox: silently
+// skipped (the <html lang> switch still flips UI labels; comments stay as-is).
+function setTrStat(msg) {
+  const el = $("trStat"); if (!el) return;
+  el.textContent = msg || "";
+  el.classList.toggle("hide", !msg);
+}
+function trProgressMsg(tgt, pct) {
+  const name = LANG_NAMES[tgt] || tgt;
+  if (pct >= 0) return `\u23ec ${name} ${Math.round(pct * 100)}%`;
+  return `\u23f3 ${name}...`;
+}
+async function getTranslator(src, tgt) {
+  if (src === tgt) return "same";
+  if (!("Translator" in self) || typeof Translator.create !== "function") return null;
+  const key = src + ">" + tgt;
+  if (trCache.has(key)) return trCache.get(key);
+  try {
+    const avail = await Translator.availability({ sourceLanguage: src, targetLanguage: tgt });
+    if (avail === "unsupported") { trCache.set(key, null); return null; }
+    setTrStat(trProgressMsg(tgt, -1));
+    const tr = await Translator.create({
+      sourceLanguage: src, targetLanguage: tgt,
+      // Signature is downloadProgress(loaded, total) per Chrome docs; also tolerate
+      // a single fraction arg or an {downloadLoaded,downloadTotal} object.
+      downloadProgress: (a, b) => {
+        let pct = -1;
+        if (typeof a === "number" && typeof b === "number" && b > 0) pct = a / b;
+        else if (typeof a === "number") pct = a;
+        else if (a && typeof a === "object" && a.downloadTotal) pct = (a.downloadLoaded || 0) / a.downloadTotal;
+        setTrStat(trProgressMsg(tgt, pct));
+      }
+    });
+    trCache.set(key, tr);
+    return tr;
+  } catch (e) { trCache.set(key, null); return null; }
+}
+async function trText(tr, text) {
+  if (!text || !text.trim()) return text;
+  if (tr === "same" || !tr) return text;
+  try { return await tr.translate(text); } catch (e) { return text; }
+}
+// Translate one string srcLang->tgt, falling back to a two-stage route via
+// English when the browser has no direct model for the pair.
+async function trAny(srcLang, tgt, text) {
+  if (!text || !text.trim() || srcLang === tgt) return text;
+  const direct = await getTranslator(srcLang, tgt);
+  if (direct) return await trText(direct, text);
+  const s2e = await getTranslator(srcLang, "en");
+  const e2t = await getTranslator("en", tgt);
+  if (s2e && e2t) return await trText(e2t, await trText(s2e, text));
+  return text; // give up; leave the source text untouched
+}
+async function translateCommentsTo(targetLang) {
+  if (translating) return;
+  if (!("Translator" in self)) return; // Safari/Firefox: no-op
+  translating = true;
+  setTrStat(trProgressMsg(targetLang, -1));
+  try {
+    // Common overlay text -- only when the user has manually edited it.
+    // (Auto-generated "date + English spot name" is left untouched.)
+    if (commonTextEdited && commonSrcText && commonSrcText.trim()) {
+      $("commonText").value = await trAny(commonSrcLang || curLang, targetLang, commonSrcText);
+    }
+    // Per-clip comments
+    for (let i = 0; i < clipCmts.length; i++) {
+      const src = cmtSrcText[i] || "";
+      const srcLang = cmtSrcLang[i] || curLang;
+      clipCmts[i] = await trAny(srcLang, targetLang, src);
+    }
+    renderClipCmts();
+    saveSessSoon();
+  } finally {
+    translating = false;
+    setTrStat("");
+  }
 }
 const hasInput = () => commonTextEdited || clipCmts.some(c => c.trim() !== "") || HRS.some(h => wind[h] || dir[h]) || $("lurl").value.trim() !== "" || shotHM !== "" ||
   (titleEdited && $("vtitle").value.trim() !== "") || (titleEnEdited && $("vtitleEn").value.trim() !== "") || (tagsEdited && $("h").value.trim() !== "");
@@ -1691,7 +1789,8 @@ function saveSess() {
     wind, dir, nick: $("lnick").value, url: $("lurl").value,
     vtitle: titleEdited ? $("vtitle").value : "", titleEdited,
     vtitleEn: titleEnEdited ? $("vtitleEn").value : "", titleEnEdited, titleFor,
-    tags: tagsEdited ? $("h").value : "", tagsFor, shotHM, clipCmts }));
+    tags: tagsEdited ? $("h").value : "", tagsFor, shotHM, clipCmts,
+    commonSrcText, commonSrcLang, cmtSrcText, cmtSrcLang }));
 }
 const saveSessSoon = () => { clearTimeout(sessTimer); sessTimer = setTimeout(saveSess, 300); };
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveSess(); });
@@ -1708,6 +1807,8 @@ function restoreSess() {
     $("commonText").value = s.commonText;
     commonTextEdited = Boolean(s.commonTextEdited);
   }
+  if (typeof s.commonSrcText === "string") commonSrcText = s.commonSrcText;
+  if (typeof s.commonSrcLang === "string") commonSrcLang = s.commonSrcLang;
   Object.entries(s.wind || {}).forEach(([h, k]) => { if (HRS.includes(+h) && k in LV) wind[h] = k; });
   Object.entries(s.dir || {}).forEach(([h, k]) => { if (HRS.includes(+h) && k in DIR) dir[h] = k; });
   HRS.forEach(h => { setRadio("w" + h, wind[h] || ""); setRadio("d" + h, dir[h] || ""); });
@@ -1719,12 +1820,27 @@ function restoreSess() {
   if (s.tags) { $("h").value = s.tags; tagsEdited = true; tagsFor = s.tagsFor || ""; }
   shotHM = /^\d{4}$/.test(s.shotHM || "") ? s.shotHM : "";
   if (Array.isArray(s.clipCmts)) clipCmts = s.clipCmts.map(String).map(c => c.replace(/^(\d{1,2}:\d{2}) clip$/i, "This Moment · $1"));
+  // Restore per-comment source snapshots, or infer them for sessions saved
+  // before this feature existed.
+  if (Array.isArray(s.cmtSrcText)) cmtSrcText = s.cmtSrcText.map(String);
+  else cmtSrcText = clipCmts.slice();
+  if (Array.isArray(s.cmtSrcLang)) cmtSrcLang = s.cmtSrcLang.map(String);
+  else cmtSrcLang = clipCmts.map(c => /^This Moment ·/.test(c) ? "en" : curLang);
+  while (cmtSrcText.length < clipCmts.length) cmtSrcText.push("");
+  while (cmtSrcLang.length < clipCmts.length) cmtSrcLang.push(curLang);
+  cmtSrcText.length = clipCmts.length;
+  cmtSrcLang.length = clipCmts.length;
   renderClipCmts();
   return s;
 }
 $("lnick").addEventListener("input", () => { lsSet(LS_NICK, $("lnick").value); clearLogError(); saveSessSoon(); });
 $("date").addEventListener("input", () => { clearLogError(); syncCommonText(false); saveSessSoon(); });
-$("commonText").addEventListener("input", () => { commonTextEdited = true; saveSessSoon(); });
+$("commonText").addEventListener("input", () => {
+  commonTextEdited = true;
+  commonSrcText = $("commonText").value;   // edited text becomes the new source snapshot
+  commonSrcLang = curLang;
+  saveSessSoon();
+});
 $("lurl").addEventListener("input", () => { clearLogError(); saveSessSoon(); });
 $("vtitle").addEventListener("input", () => { titleEdited = true; titleFor = M ? M.sp : curSpot; saveSessSoon(); });
 $("vtitleEn").addEventListener("input", () => { titleEnEdited = true; titleFor = M ? M.sp : curSpot; saveSessSoon(); });
@@ -2664,6 +2780,7 @@ $("langSelect").addEventListener("change", e => {
   applyI18nToDOM();
   renderSpots();
   syncResultTitlesAndTags();
+  translateCommentsTo(next);
 });
 
 (async () => {
