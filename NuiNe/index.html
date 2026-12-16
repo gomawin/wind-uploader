@@ -1,0 +1,2686 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="source-version" content="v1.0-draft (2026-12-17) / Phase A">
+  <meta name="description" content="毎日風が吹く町・ムイネーに実際に行って、毎日の風と暮らしを記録して見せながら、一緒に行く仲間を増やす旅日記サイトです。">
+  <title>ムイネー風日記｜毎日、風が吹く町へ。</title>
+  <style>
+    /* ==========================================================================
+       04_design.md デザイントークン（海・砂・夕方の風）
+       色制限：主色(--sea) / 強調(--sun) / 注意(--warn) の3色＋ベース
+       ========================================================================== */
+    :root {
+      --bg: #FBF8F3;          /* 砂：背景 */
+      --ink: #1F2A30;         /* 本文 */
+      --sea: #0E7C86;         /* 主色：見出し・リンク・バッジ */
+      --sea-soft: #DCEBEC;    /* 面：根拠の枠・表の見出し・境界線 */
+      --sun: #E8743B;         /* 強調：「仲間になる」ボタン・今日の風 */
+      --warn: #B3261E;        /* 注意・安全 */
+      --muted: #5B6B72;       /* 補足・確認日 */
+      --white: #FFFFFF;
+
+      --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-5: 40px;
+      --space-8: 64px;
+
+      --radius-card: 12px;
+      --radius-pill: 999px;
+      --container-max: 1100px;
+    }
+
+    /* リセット＆基本タイポグラフィ（本文16px以上・行間1.8） */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--sea);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      opacity: 0.85;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0 0 var(--space-2) 0;
+      line-height: 1.45;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0 0 var(--space-2) 0;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul, ol {
+      margin: 0 0 var(--space-2) 0;
+      padding-left: 1.4em;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* アクセシビリティ：動きの抑制設定を尊重 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* レイアウト共通 */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--space-2);
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 var(--space-3);
+      }
+    }
+
+    /* ==========================================================================
+       ヘッダー＆グローバルナビゲーション（スマホ優先・常時CTA）
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(251, 248, 243, 0.96);
+      border-bottom: 1px solid var(--sea-soft);
+      backdrop-filter: blur(6px);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-1);
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--sea);
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    /* ボタン仕様（高さ44px以上・角丸999px） */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sun {
+      background-color: var(--sun);
+      color: var(--white);
+      border-color: var(--sun);
+    }
+
+    .btn-sea {
+      background-color: var(--sea);
+      color: var(--white);
+      border-color: var(--sea);
+    }
+
+    .btn-outline {
+      background-color: var(--white);
+      color: var(--sea);
+      border-color: var(--sea);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.88rem;
+    }
+
+    /* ナビゲーション（スマホは横スクロールバー／PCは折り返し整列） */
+    .site-nav {
+      border-top: 1px solid var(--sea-soft);
+      background-color: var(--bg);
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 6px var(--space-2);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .nav-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .nav-list {
+        max-width: var(--container-max);
+        margin: 0 auto;
+        padding: 8px var(--space-3);
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+    }
+
+    .nav-item {
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .nav-link:hover {
+      background-color: var(--sea-soft);
+      color: var(--sea);
+      opacity: 1;
+    }
+
+    .nav-link[aria-current="page"] {
+      background-color: var(--sea);
+      color: var(--white);
+    }
+
+    /* ==========================================================================
+       ページ切り替え＆セクション余白（スマホ40px / PC64px）
+       ========================================================================== */
+    .page-view {
+      display: none;
+      animation: pageFadeIn 0.25s ease forwards;
+      padding-bottom: var(--space-5);
+    }
+
+    .page-view.is-active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      padding: var(--space-3) 0 var(--space-2);
+      border-bottom: 1px solid var(--sea-soft);
+      margin-bottom: var(--space-3);
+    }
+
+    .page-eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--sea);
+      margin-bottom: 4px;
+    }
+
+    .page-title {
+      font-size: 1.65rem;
+      color: var(--ink);
+      margin-bottom: var(--space-1);
+    }
+
+    @media (min-width: 768px) {
+      .page-title {
+        font-size: 2rem;
+      }
+    }
+
+    .page-lead {
+      font-size: 1.02rem;
+      color: var(--muted);
+    }
+
+    .section {
+      padding-top: var(--space-5);
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-top: var(--space-8);
+      }
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      color: var(--sea);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--sea-soft);
+      margin-bottom: var(--space-2);
+    }
+
+    @media (min-width: 768px) {
+      .section-title {
+        font-size: 1.55rem;
+      }
+    }
+
+    /* ==========================================================================
+       04_design.md 部品（コンポーネント）
+       ========================================================================== */
+
+    /* 1. ヒーロー（top#hero） */
+    .hero {
+      background: linear-gradient(155deg, #0E7C86 0%, #165B64 100%);
+      color: var(--white);
+      border-radius: var(--radius-card);
+      padding: var(--space-3) var(--space-2);
+      margin-top: var(--space-2);
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: var(--space-8) var(--space-5);
+      }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.18);
+      color: var(--white);
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: var(--space-2);
+    }
+
+    .hero-title {
+      color: var(--white);
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: var(--space-2);
+    }
+
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 680px;
+      margin-bottom: var(--space-3);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .hero-actions .btn-outline {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.75);
+    }
+
+    /* 2. グリッド（スマホ1列 / PC2〜3列） */
+    .grid-2, .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-3);
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-3);
+      }
+    }
+
+    /* 3. カード基本（角丸12px・線1px --sea-soft・影は控えめ） */
+    .card {
+      background-color: var(--white);
+      border: 1px solid var(--sea-soft);
+      border-radius: var(--radius-card);
+      padding: var(--space-2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: var(--space-3);
+      }
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: var(--space-1);
+    }
+
+    /* 4. 憧れカード（気持ち：大きい枠＋感情の一文） */
+    .aspiration-box {
+      background-color: var(--white);
+      border: 1px solid var(--sea-soft);
+      border-radius: var(--radius-card);
+      padding: var(--space-2);
+      margin-bottom: var(--space-2);
+    }
+
+    @media (min-width: 768px) {
+      .aspiration-box {
+        padding: var(--space-3);
+      }
+    }
+
+    .aspiration-lead {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--sea);
+      margin-bottom: var(--space-1);
+    }
+
+    /* 5. 撮影予定カード（空きスロット：点線枠・ストック/AI画像なし） */
+    .planned-shot {
+      border: 2px dashed var(--sea);
+      background-color: var(--bg);
+      border-radius: var(--radius-card);
+      padding: var(--space-3) var(--space-2);
+      text-align: center;
+      margin-top: var(--space-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 150px;
+    }
+
+    .planned-shot-label {
+      display: inline-block;
+      background-color: var(--sea-soft);
+      color: var(--sea);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .planned-shot-title {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.98rem;
+    }
+
+    .planned-shot-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* 6. 根拠ブロック（安心：--sea-softの面＋確認バッジ＋確認日） */
+    .evidence-box {
+      background-color: var(--sea-soft);
+      border-radius: var(--radius-card);
+      padding: var(--space-2);
+      margin-bottom: var(--space-2);
+    }
+
+    @media (min-width: 768px) {
+      .evidence-box {
+        padding: var(--space-3);
+      }
+    }
+
+    .evidence-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: var(--space-1);
+    }
+
+    .evidence-heading {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    /* 7. 確認バッジ（🏪ショップ回答 / 👀確認済み / 🟡仮 / ❓未確認） */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .badge-shop {
+      background-color: var(--white);
+      color: var(--sea);
+      border: 1px solid var(--sea);
+    }
+
+    .badge-verified {
+      background-color: var(--sea);
+      color: var(--white);
+    }
+
+    .badge-tentative {
+      background-color: var(--white);
+      color: var(--sun);
+      border: 1px solid var(--sun);
+    }
+
+    .badge-unverified {
+      background-color: var(--white);
+      color: var(--muted);
+      border: 1px solid var(--muted);
+    }
+
+    .badge-warn {
+      background-color: var(--warn);
+      color: var(--white);
+    }
+
+    /* 8. 今日の風カード（top#wind） */
+    .wind-teaser {
+      background-color: var(--white);
+      border: 2px solid var(--sun);
+      border-radius: var(--radius-card);
+      padding: var(--space-2);
+    }
+
+    @media (min-width: 768px) {
+      .wind-teaser {
+        padding: var(--space-3);
+      }
+    }
+
+    .wind-teaser-tag {
+      display: inline-block;
+      background-color: var(--sun);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: var(--space-1);
+    }
+
+    /* 9. Coming Soon カード（長編10話） */
+    .episode-card {
+      background-color: var(--white);
+      border: 1px solid var(--sea-soft);
+      border-radius: var(--radius-card);
+      padding: var(--space-2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .episode-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .episode-num {
+      font-weight: 700;
+      color: var(--sea);
+      font-size: 0.9rem;
+    }
+
+    .episode-phase {
+      font-size: 0.78rem;
+      background-color: var(--sea-soft);
+      color: var(--ink);
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+    }
+
+    .episode-status {
+      display: inline-block;
+      background-color: var(--bg);
+      border: 1px solid var(--muted);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .episode-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .episode-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .episode-note {
+      font-size: 0.82rem;
+      color: var(--sea);
+      background-color: var(--bg);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    /* 10. メディア・動画サムネカード＆タグチップ */
+    .chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: var(--space-3);
+    }
+
+    .chip {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--sea);
+      background-color: var(--white);
+      color: var(--sea);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .chip[aria-pressed="true"] {
+      background-color: var(--sea);
+      color: var(--white);
+    }
+
+    .media-card {
+      background-color: var(--white);
+      border: 1px solid var(--sea-soft);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-thumb {
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #0E7C86 0%, #245861 100%);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-2);
+      text-align: center;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .media-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .media-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 25, 30, 0.28);
+      z-index: 2;
+      transition: background-color 0.2s ease;
+    }
+
+    .media-thumb:hover::after {
+      background: rgba(15, 25, 30, 0.14);
+    }
+
+    .media-play-icon {
+      position: relative;
+      z-index: 3;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: var(--sun);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .media-thumb-label {
+      position: relative;
+      z-index: 3;
+      font-weight: 700;
+      font-size: 0.92rem;
+      background-color: rgba(31, 42, 48, 0.78);
+      padding: 3px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .media-play-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--sun);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .media-body {
+      padding: var(--space-2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .media-caption {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .media-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .media-tag {
+      font-size: 0.78rem;
+      background-color: var(--bg);
+      color: var(--muted);
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--sea-soft);
+    }
+
+    /* 11. 表（スマホは横スクロール対応） */
+    .table-conclusion {
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: var(--space-1);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--sea-soft);
+      border-radius: var(--radius-card);
+      background-color: var(--white);
+      margin-bottom: var(--space-2);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--sea-soft);
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--sea-soft);
+      color: var(--ink);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* 12. 1日の流れタイムライン */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .timeline-item {
+      background-color: var(--white);
+      border: 1px solid var(--sea-soft);
+      border-left: 5px solid var(--sea);
+      border-radius: var(--radius-card);
+      padding: var(--space-2);
+    }
+
+    .timeline-item.is-wind {
+      border-left-color: var(--sun);
+    }
+
+    .timeline-time {
+      font-weight: 700;
+      color: var(--sea);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .timeline-item.is-wind .timeline-time {
+      color: var(--sun);
+    }
+
+    /* 13. 注意・法令警告ボックス（--warn） */
+    .warn-box {
+      background-color: var(--white);
+      border: 2px solid var(--warn);
+      border-radius: var(--radius-card);
+      padding: var(--space-2);
+    }
+
+    @media (min-width: 768px) {
+      .warn-box {
+        padding: var(--space-3);
+      }
+    }
+
+    .warn-title {
+      color: var(--warn);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: var(--space-1);
+    }
+
+    /* 14. 参加フロー・ステップ */
+    .step-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 var(--space-2) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .step-item {
+      background-color: var(--white);
+      border: 1px solid var(--sea-soft);
+      border-radius: var(--radius-card);
+      padding: var(--space-2);
+      display: flex;
+      gap: var(--space-2);
+      align-items: flex-start;
+      margin: 0;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--sea);
+      color: var(--white);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    /* 15. 主催者似顔絵プレースホルダー（X1） */
+    .owner-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      background-color: var(--white);
+      border: 1px solid var(--sea-soft);
+      border-radius: var(--radius-card);
+      padding: var(--space-2);
+    }
+
+    @media (min-width: 768px) {
+      .owner-card {
+        flex-direction: row;
+        align-items: flex-start;
+        padding: var(--space-3);
+      }
+    }
+
+    .owner-avatar-wrap {
+      flex-shrink: 0;
+      width: 160px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .owner-avatar-box {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background-color: var(--sea-soft);
+      border: 2px dashed var(--sea);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--sea);
+      padding: 12px;
+    }
+
+    .owner-caption {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* 16. ページ下部の共通コール＆次の一歩 */
+    .page-next-cta {
+      margin-top: var(--space-5);
+      background-color: var(--white);
+      border: 1px solid var(--sea-soft);
+      border-radius: var(--radius-card);
+      padding: var(--space-3) var(--space-2);
+      text-align: center;
+    }
+
+    .page-next-cta h2 {
+      font-size: 1.25rem;
+      color: var(--ink);
+      margin-bottom: var(--space-1);
+    }
+
+    .page-next-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-2);
+      margin-top: var(--space-2);
+    }
+
+    /* 17. 全ページ共通フッター（05_constraints.md §10.1 & 旧§8.5） */
+    .site-footer {
+      background-color: var(--white);
+      border-top: 1px solid var(--sea-soft);
+      padding: var(--space-5) 0;
+      margin-top: var(--space-5);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .footer-disclaimer {
+      background-color: var(--bg);
+      border: 1px solid var(--sea-soft);
+      border-radius: var(--radius-card);
+      padding: var(--space-2);
+      color: var(--ink);
+      margin-bottom: var(--space-3);
+      font-size: 0.92rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      list-style: none;
+      padding: 0;
+      margin: 0 0 var(--space-2) 0;
+    }
+
+    .footer-links li {
+      margin: 0;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 600;
+    }
+
+    .footer-copy {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       全ページ共通ヘッダー＆ナビゲーション
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-top">
+      <a href="#top" class="brand" data-route="top">
+        <span class="brand-title">ムイネー風日記</span>
+        <span class="brand-sub">毎日風が吹く町・ベトナム ムイネーの記録</span>
+      </a>
+      <div class="header-actions">
+        <a href="#join" class="btn btn-sun btn-sm" data-route="join">仲間になる</a>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="サイト内メニュー">
+      <ul class="nav-list" id="main-nav">
+        <li class="nav-item"><a href="#top" class="nav-link" data-route="top">トップ</a></li>
+        <li class="nav-item"><a href="#life" class="nav-link" data-route="life">ムイネーの暮らし</a></li>
+        <li class="nav-item"><a href="#wind" class="nav-link" data-route="wind">風の記録</a></li>
+        <li class="nav-item"><a href="#videos" class="nav-link" data-route="videos">動画</a></li>
+        <li class="nav-item"><a href="#guide" class="nav-link" data-route="guide">滞在ガイド</a></li>
+        <li class="nav-item"><a href="#long" class="nav-link" data-route="long">長く滞在するなら</a></li>
+        <li class="nav-item"><a href="#join" class="nav-link" data-route="join">仲間になる</a></li>
+        <li class="nav-item"><a href="#about" class="nav-link" data-route="about">主催者について</a></li>
+        <li class="nav-item"><a href="#notice" class="nav-link" data-route="notice">注意事項・免責</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         P1: トップ (#top)
+         ====================================================================== -->
+    <article id="page-top" class="page-view is-active" aria-labelledby="top-hero-title">
+      <div class="container">
+
+        <!-- top#hero -->
+        <section class="hero" data-section="top#hero">
+          <span class="hero-badge">2027年1〜2月 初遠征に向けて公開中（フェーズA：出発前予告版）</span>
+          <h1 id="top-hero-title" class="hero-title">毎日、風が吹く町へ。</h1>
+          <p class="hero-sub">
+            昼寝して、また風に乗る。ムイネーの暮らし。<br>
+            ベトナム南部の港町・ムイネーに初めての4人が実際に行き、毎日の風と暮らしを記録して見せながら、次の旅に一緒に行く仲間を増やす場所です。
+          </p>
+          <div class="hero-actions">
+            <a href="#join" class="btn btn-sun" data-route="join">一緒に行ってみたい（仲間になる）</a>
+            <a href="#wind" class="btn btn-outline" data-route="wind">今日の風・記録を見る</a>
+          </div>
+        </section>
+
+        <!-- top#why -->
+        <section class="section" data-section="top#why">
+          <h2 class="section-title">毎日風が吹く町、3つの理由</h2>
+          <p>私たちがベトナム・ムイネーを選んだ理由は、現地ショップ（Session Sports）から聞いたこの3つの魅力です。これから現地へ行って、一つずつ確かめていきます。</p>
+          <div class="grid-3">
+            <div class="card">
+              <div>
+                <div class="evidence-header">
+                  <span class="badge badge-shop">🏪 ショップ回答（2026年10月時点）</span>
+                </div>
+                <h3 class="card-title">1. なにより毎日風が吹く（M1）</h3>
+                <p>1〜2月のベストシーズンは、夏のマウイ並みのサイドショア（左から右）が吹きます。朝は穏やかで、10〜11時ごろにスイッチが入ったように風が入ります。</p>
+              </div>
+              <p><a href="#life" data-route="life" data-anchor="life#day">ある一日の風の動きを見る →</a></p>
+            </div>
+            <div class="card">
+              <div>
+                <div class="evidence-header">
+                  <span class="badge badge-shop">🏪 ショップ回答（2026年10月時点）</span>
+                </div>
+                <h3 class="card-title">2. 宿の目の前が海、艇庫もすぐ隣（M2）</h3>
+                <p>海側の部屋からそのままビーチへ出られ、すぐ隣に艇庫があります。午前中に乗って部屋で昼寝をして、午後の風でまた海に出る暮らしができます。</p>
+              </div>
+              <p><a href="#life" data-route="life" data-anchor="life#lodging">海の目の前の部屋と暮らしを見る →</a></p>
+            </div>
+            <div class="card">
+              <div>
+                <div class="evidence-header">
+                  <span class="badge badge-shop">🏪 ショップ回答（2026年10月時点）</span>
+                </div>
+                <h3 class="card-title">3. 物価が安く、長く滞在しやすい（M3）</h3>
+                <p>海側の個室が月約500ドル、艇庫とビーチサービスが1日5ドル、近くの食堂での食事も手頃です。無理なく長く滞在できる環境が整っています。</p>
+              </div>
+              <p><a href="#life" data-route="life" data-anchor="life#food">食堂と費用の目安を見る →</a></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- top#wind -->
+        <section class="section" data-section="top#wind">
+          <h2 class="section-title">今日の風（RideLog連携）</h2>
+          <div class="wind-teaser">
+            <span class="wind-teaser-tag">2027年1〜2月 現地から毎日更新予定</span>
+            <h3 class="card-title">出発後に、毎日の風速・風向がここに載ります</h3>
+            <p>
+              現地滞在中は、無料の風記録ツール「RideLog」を使って、時間帯ごとの風速・風向、乗れた時間、使ったウイングやボードのサイズを毎日記録します。
+            </p>
+            <p>
+              <a href="#wind" class="btn btn-sea btn-sm" data-route="wind">風の記録ページを見る</a>
+              <a href="https://gomawin.github.io/wind-uploader/log.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">みんなのRideLog一覧を開く（外部サイト）</a>
+            </p>
+          </div>
+        </section>
+
+        <!-- top#videos -->
+        <section class="section" data-section="top#videos">
+          <h2 class="section-title">連載（長編10話・YouTube）</h2>
+          <p>到着から暮らし、テレワークや長期滞在のリアルまで、全10話のドキュメンタリーシリーズとしてYouTubeチャンネル「GomaWingLife」で順次公開予定です。</p>
+          <div class="grid-3" id="top-videos-preview">
+            <!-- JSにより E01〜E03 を描画 -->
+          </div>
+          <p style="margin-top: var(--space-2);">
+            <a href="#videos" class="btn btn-outline btn-sm" data-route="videos">長編10話のラインナップをすべて見る →</a>
+          </p>
+        </section>
+
+        <!-- top#where -->
+        <section class="section" data-section="top#where">
+          <h2 class="section-title">ムイネーは、どこにある？</h2>
+          <div class="grid-2">
+            <div class="card">
+              <div>
+                <h3 class="card-title">ベトナム南部・ホーチミンから車で約4〜5時間の港町</h3>
+                <p>
+                  ムイネー（Mui Ne）は、ベトナム南部のファンティエット市にある海沿いの町です。冬から春にかけて北東モンスーンが吹き込み、ウイングフォールやカイト、ウインドサーフィンを楽しむ人が世界中から集まります。
+                </p>
+                <p>
+                  日本からはホーチミン（タンソンニャット国際空港）へ飛び、そこから送迎車で現地へ向かいます。
+                </p>
+              </div>
+              <p><a href="#guide" data-route="guide" data-anchor="guide#money">アクセス・移動・通信の目安を見る →</a></p>
+            </div>
+            <div id="top-where-media">
+              <!-- JSにより X3（地図・街・移動）を描画 -->
+            </div>
+          </div>
+        </section>
+
+        <!-- top#media -->
+        <section class="section" data-section="top#media">
+          <h2 class="section-title">写真と動画（現地素材アーカイブ）</h2>
+          <p>
+            現在（2026年12月）は出発前のため、現地での撮影素材はこれから増えていきます。出発後、ここにムイネーの海や暮らしの写真・ショート動画が自動で追加されます。
+          </p>
+          <div class="chip-bar" id="media-filter-chips" role="group" aria-label="場面で絞り込み">
+            <!-- JSにより場面チップを描画 -->
+          </div>
+          <div id="top-media-gallery">
+            <!-- JSにより場面見出しごとに描画（X1は除外） -->
+          </div>
+        </section>
+
+        <!-- top#cta -->
+        <section class="section" data-section="top#cta">
+          <div class="page-next-cta">
+            <h2>一言、声をかけてみませんか</h2>
+            <p>
+              「毎日風が吹く場所で乗ってみたい」「次の旅に一緒に行ってみたい」と思ったら、まずは気軽に一言声をかけてください。<br>
+              レベルや年齢は問いません。ウイングフォールを中心に、カイトなど他種目の方も歓迎です。
+            </p>
+            <div class="page-next-actions">
+              <a href="#join" class="btn btn-sun" data-route="join">仲間になる（参加の流れを見る）</a>
+              <a href="#guide" class="btn btn-outline" data-route="guide">まずは滞在ガイドで不安を解消する</a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         P2: ムイネーの暮らし (#life)
+         ====================================================================== -->
+    <article id="page-life" class="page-view" aria-labelledby="life-page-title">
+      <div class="container">
+        <header class="page-header">
+          <span class="page-eyebrow">P2 / 暮らしの空気</span>
+          <h1 id="life-page-title" class="page-title">ムイネーの暮らし</h1>
+          <p class="page-lead">
+            「紹介する」のではなく、「これから確かめに行く。その様子を全部見せる」。私たちがムイネーで送る毎日のイメージと、ショップから聞いた現地の情報です。
+          </p>
+        </header>
+
+        <!-- life#lodging -->
+        <section class="section" data-section="life#lodging">
+          <h2 class="section-title">海の目の前の部屋</h2>
+          <div class="aspiration-box">
+            <p class="aspiration-lead">朝起きてカーテンを開けたら、そこがもうゲレンデ。</p>
+            <p>移動のストレスがなく、風の気配を肌で感じながら過ごせる海沿いの暮らしです。</p>
+            <div class="planned-shot">
+              <span class="planned-shot-label">撮影予定（2027年1〜2月）</span>
+              <span class="planned-shot-title">撮影予定：敷地内・海側の部屋と窓からの眺め</span>
+              <span class="planned-shot-note">※出発後に現地の実際の写真を掲載します</span>
+            </div>
+          </div>
+          <div class="evidence-box">
+            <div class="evidence-header">
+              <span class="evidence-heading">宿の設備と料金の目安（M2 / F2）</span>
+              <span class="badge badge-shop">🏪 ショップ回答（2026年10月時点）</span>
+            </div>
+            <p>
+              ショップ敷地内の海側の部屋は<strong>月 約500ドル</strong>（道路側は月 約350ドル、徒歩10分の提携宿は月 約300ドル）。個室で、シャワー・トイレ・TV・冷蔵庫・Wi-Fiが備わっています。
+            </p>
+          </div>
+        </section>
+
+        <!-- life#nap -->
+        <section class="section" data-section="life#nap">
+          <h2 class="section-title">昼寝して、また風に乗る</h2>
+          <div class="aspiration-box">
+            <p class="aspiration-lead">午前中にひと乗りして部屋で昼寝。午後の強風でまた海へ。</p>
+            <p>宿とビーチと艇庫が隣り合っているからこそできる、贅沢でゆったりとした時間の使い方です。</p>
+            <div class="planned-shot">
+              <span class="planned-shot-label">撮影予定（2027年1〜2月）</span>
+              <span class="planned-shot-title">撮影予定：午後の風と海辺の休憩スペース</span>
+              <span class="planned-shot-note">※出発後に現地の実際の写真を掲載します</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- life#boatshed -->
+        <section class="section" data-section="life#boatshed">
+          <h2 class="section-title">艇庫と道具</h2>
+          <div class="aspiration-box">
+            <p class="aspiration-lead">道具はビーチのすぐ隣に保管。手ぶらで海へ向かえます。</p>
+            <p>毎日のセッティングや片付けの負担が軽くなることで、海に出る回数も自然と増えます。</p>
+            <div class="planned-shot">
+              <span class="planned-shot-label">撮影予定（2027年1〜2月）</span>
+              <span class="planned-shot-title">撮影予定：艇庫の保管スペースと大型コンプレッサー</span>
+              <span class="planned-shot-note">※出発後に現地の実際の写真を掲載します</span>
+            </div>
+          </div>
+          <div class="evidence-box">
+            <div class="evidence-header">
+              <span class="evidence-heading">艇庫・コンプレッサー・リペア体制（M5 / F3）</span>
+              <span class="badge badge-shop">🏪 ショップ回答（2026年10月時点）</span>
+            </div>
+            <ul>
+              <li><strong>艇庫・ビーチサービス：1日 5ドル</strong>（保管、セッティング、出艇サポート込み）。</li>
+              <li><strong>ポンプ持参不要：</strong>大型コンプレッサーがあるため、空気入れは不要です。</li>
+              <li><strong>リペア対応：</strong>ウイングの破れやチューブの破裂も、程度によって翌日までにショップで修理可能です。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- life#beachboy -->
+        <section class="section" data-section="life#beachboy">
+          <h2 class="section-title">ビーチボーイのサポート</h2>
+          <div class="aspiration-box">
+            <p class="aspiration-lead">セッティングから出艇・引き上げまで、現地のスタッフが心強く支えてくれます。</p>
+            <p>波が立つ時間帯でも、一人で抱え込まず安心して海に出入りできる環境です。</p>
+            <div class="planned-shot">
+              <span class="planned-shot-label">撮影予定（2027年1〜2月）</span>
+              <span class="planned-shot-title">撮影予定：ビーチボーイによる出艇・帰着サポート</span>
+              <span class="planned-shot-note">※必ず本人の許可を得てから撮影・掲載します</span>
+            </div>
+          </div>
+          <div class="evidence-box">
+            <div class="evidence-header">
+              <span class="evidence-heading">出艇サポートとショアブレイクについて（M4 / A4）</span>
+              <span class="badge badge-shop">🏪 ショップ回答（2026年10月時点）</span>
+            </div>
+            <p>
+              艇庫・ビーチサービス（1日5ドル）には、セッティングと出艇・引き上げのサポートが含まれています。また、ショップ前のビーチはムイネーの中で最もショアブレイクが小さいと言われています。
+            </p>
+          </div>
+        </section>
+
+        <!-- life#food -->
+        <section class="section" data-section="life#food">
+          <h2 class="section-title">食堂と食事</h2>
+          <div class="aspiration-box">
+            <p class="aspiration-lead">海上がりに近くの食堂へ。温かいローカルごはんが毎日を支えます。</p>
+            <p>フォーやバインミー、新鮮なシーフードなど、現地の食堂の味や衛生面も滞在中に正直にレポートします。</p>
+            <div class="planned-shot">
+              <span class="planned-shot-label">撮影予定（2027年1〜2月）</span>
+              <span class="planned-shot-title">撮影予定：近くの食堂とローカルごはん</span>
+              <span class="planned-shot-note">※出発後に現地の実際の写真を掲載します</span>
+            </div>
+          </div>
+          <div class="evidence-box">
+            <div class="evidence-header">
+              <span class="evidence-heading">食事と支払いの目安（M3 / F4）</span>
+              <span class="badge badge-shop">🏪 ショップ回答（2026年10月時点）</span>
+            </div>
+            <p>
+              食事は安く、近くの食堂で気軽に食べられます。小さな食堂では現金払い（ベトナムドン）が基本となるため、空港のATMなどで現地通貨を用意しておくと安心です。
+            </p>
+          </div>
+        </section>
+
+        <!-- life#day -->
+        <section class="section" data-section="life#day">
+          <h2 class="section-title">ある一日の流れ（ショップ回答にもとづくイメージ）</h2>
+          <p>現地ショップから聞いた風のサイクル（F1）をもとにした、ムイネーでの一日の過ごし方です。</p>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-time">朝 〜 10:00ごろ｜弱風・フラットな海（12〜14ノット前後 🏪）</div>
+              <p>朝は風が弱く、海面もフラットで穏やかです。朝食をとったり、散歩したり、仕事やメールを片付けたりする時間にぴったりです。</p>
+            </div>
+            <div class="timeline-item is-wind">
+              <div class="timeline-time">10:00 〜 13:00ごろ｜スイッチが入ったように風が入る（乗りやすい時間帯 🏪）</div>
+              <p>10〜11時ごろに急に風が強まります。10〜13時はショアブレイクも比較的小さく、最も乗りやすい時間帯とされています。</p>
+            </div>
+            <div class="timeline-item is-wind">
+              <div class="timeline-time">13:00 以降 〜 夕方｜風とともに波が上がる（25ノット超の日も 🏪）</div>
+              <p>昼寝を挟んで午後のセッションへ。午後から夕方に向けて風が強まり、25ノットを超える日もシーズン中に数回あります。</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="page-next-cta">
+          <h2>費用や持ち物の詳細も確認してみませんか</h2>
+          <p>滞在ガイドでは、1か月の費用の目安や必要なウイングサイズをまとめています。</p>
+          <div class="page-next-actions">
+            <a href="#guide" class="btn btn-sea" data-route="guide">滞在ガイドを見る</a>
+            <a href="#join" class="btn btn-sun" data-route="join">仲間になる</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         P3: 風の記録 (#wind)
+         ====================================================================== -->
+    <article id="page-wind" class="page-view" aria-labelledby="wind-page-title">
+      <div class="container">
+        <header class="page-header">
+          <span class="page-eyebrow">P3 / 根拠とデータ</span>
+          <h1 id="wind-page-title" class="page-title">風の記録</h1>
+          <p class="page-lead">
+            「本当に毎日吹くの？」という疑問に、毎日の実測データと動画で正直に答えます。2027年1〜2月の滞在中は毎日更新予定です。
+          </p>
+        </header>
+
+        <!-- wind#log -->
+        <section class="section" data-section="wind#log">
+          <h2 class="section-title">毎日の風（RideLog）</h2>
+          <div class="wind-teaser">
+            <span class="wind-teaser-tag">フェーズA：出発前（2027年1〜2月より記録開始）</span>
+            <h3 class="card-title">無料の風記録ツール「RideLog」で毎日の記録を公開します</h3>
+            <p>
+              ムイネー滞在中は、誰でも自分のセッションを記録できる無料ツール「RideLog」を使い、8時〜18時の時間別風速・風向、乗った時間、使用サイズ、その日の感想を残します。
+            </p>
+            <div class="hero-actions" style="margin-top: var(--space-2);">
+              <a href="https://gomawin.github.io/wind-uploader/log.html" target="_blank" rel="noopener noreferrer" class="btn btn-sun">みんなのRideLog一覧を見る（log.html）</a>
+              <a href="https://gomawin.github.io/wind-uploader/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline">RideLogツールページを開く</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- wind#cycle -->
+        <section class="section" data-section="wind#cycle">
+          <h2 class="section-title">朝は弱く、10時に入る</h2>
+          <div class="evidence-box">
+            <div class="evidence-header">
+              <span class="evidence-heading">1日の風のサイクル（F1 / M1）</span>
+              <span class="badge badge-shop">🏪 ショップ回答（2026年10月時点）</span>
+            </div>
+            <p>
+              ムイネーの風は<strong>「朝が弱く、10〜11時ごろから急に入る」</strong>のが特徴です（昼に弱くなるのではなく、朝が弱いサイクルです）。
+            </p>
+            <ul>
+              <li><strong>朝〜10時ごろ：</strong>12〜14ノット前後。海面はフラットで穏やか。</li>
+              <li><strong>10〜11時ごろ：</strong>スイッチを入れたように風が強まり、左から右のサイドショア（ポート・左足前スタート）が吹きます。</li>
+              <li><strong>13時以降〜夕方：</strong>風とともに波も上がり、25ノット超の日もシーズン中に数回あります。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- wind#why -->
+        <section class="section" data-section="wind#why">
+          <h2 class="section-title">なぜ吹き続けるのか</h2>
+          <p>
+            ベトナム南部のムイネー周辺に冬〜春（北東モンスーンの季節）に強い風が集中する地形と気象の仕組みは、長編シリーズ第3回で詳しく解説します。
+          </p>
+          <div class="episode-card">
+            <div class="episode-meta">
+              <span class="episode-num">長編 第3回（E03）★</span>
+              <span class="episode-status">Coming Soon（現地映像を追加後に公開）</span>
+            </div>
+            <h3 class="episode-title">なぜムイネーだけ、こんなに風が吹き続けるのか</h3>
+            <p class="episode-desc">地形＋気象データで解明。地図とアニメーションで、ベトナム南部だけの特異性を視覚化します。</p>
+          </div>
+        </section>
+
+        <!-- wind#shorebreak -->
+        <section class="section" data-section="wind#shorebreak">
+          <h2 class="section-title">ショアブレイクの日</h2>
+          <div class="evidence-box">
+            <div class="evidence-header">
+              <span class="evidence-heading">波と時間帯の目安（F1 / A4）</span>
+              <span class="badge badge-shop">🏪 ショップ回答（2026年10月時点）</span>
+            </div>
+            <ul>
+              <li><strong>乗りやすい時間帯：</strong>10〜13時は風が強まりつつもショアブレイクが比較的小さく、乗りやすい時間帯です。</li>
+              <li><strong>季節の違い：</strong>最も波がきついのは12月。ベストシーズンの1〜2月も強風が数日続くと厳しくなりますが、ショップのビーチはムイネーの中で最もブレイクが小さいと言われています。</li>
+            </ul>
+          </div>
+          <div class="episode-card">
+            <div class="episode-meta">
+              <span class="episode-num">長編 第5回（E05）☆</span>
+              <span class="episode-status">Coming Soon（現地の波・許可状況しだいで撮影）</span>
+            </div>
+            <h3 class="episode-title">波が荒れた日、出艇も帰着もビーチボーイが助けてくれる</h3>
+            <p class="episode-desc">ショアブレイクが立った日の出艇・引き上げを実録でお届けする予定です。</p>
+          </div>
+        </section>
+
+        <!-- wind#read -->
+        <section class="section" data-section="wind#read">
+          <h2 class="section-title">記録の読み方（RideLogの見方）</h2>
+          <div class="card">
+            <h3 class="card-title">現地データを自分の道具選びの参考に</h3>
+            <p>RideLogの記録では、以下の4つのポイントを合わせて見ることで、現地のリアルなコンディションが分かります。</p>
+            <ul>
+              <li><strong>時間帯別の風速・風向：</strong>8時〜18時の推移を見ることで、「何時から何㎡で乗れたか」が分かります。</li>
+              <li><strong>ウイング・ボードサイズ：</strong>ショップ推奨の「2.5 / 3.5 / 5.0㎡」のうち、実際にどのサイズを一番使ったかを確認できます。</li>
+              <li><strong>乗れた時間と感想：</strong>数字だけでなく、ショアブレイクの高さやうねりの質など、体感をそのまま残します。</li>
+              <li><strong>毎日のショート動画：</strong>YouTubeショートでも「今日の風」として現地の海面映像を投稿予定です。</li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="page-next-cta">
+          <h2>現地の暮らしや動画の予定も見てみませんか</h2>
+          <div class="page-next-actions">
+            <a href="#videos" class="btn btn-sea" data-route="videos">動画（長編10話）を見る</a>
+            <a href="#join" class="btn btn-sun" data-route="join">仲間になる</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         P4: 動画 (#videos)
+         ====================================================================== -->
+    <article id="page-videos" class="page-view" aria-labelledby="videos-page-title">
+      <div class="container">
+        <header class="page-header">
+          <span class="page-eyebrow">P4 / YouTube連載</span>
+          <h1 id="videos-page-title" class="page-title">動画（長編10話・ショート）</h1>
+          <p class="page-lead">
+            到着から暮らし、自分ごと化、そして総決算へ。現地のリアルを一本道で追いかける長編10話シリーズと、毎日の風を伝えるショート動画を公開していきます。
+          </p>
+        </header>
+
+        <!-- videos#series -->
+        <section class="section" data-section="videos#series">
+          <h2 class="section-title">長編10話シリーズ（全話 Coming Soon）</h2>
+          <p>
+            現時点（出発前）は全話「Coming Soon」です。現地で撮影した映像を合わせて、公開できた回から順次YouTubeリンクへ切り替えます。<br>
+            <small style="color: var(--muted);">※区分：★＝現地に着けば確実に撮影予定 ／ ☆＝現地のコンディションや許可しだいで撮影</small>
+          </p>
+          <div class="grid-2" id="videos-series-list">
+            <!-- JSにより E01〜E10 の全10話を描画 -->
+          </div>
+        </section>
+
+        <!-- videos#shorts -->
+        <section class="section" data-section="videos#shorts">
+          <h2 class="section-title">ショート動画（今日の風・現地のひとコマ）</h2>
+          <p>現地滞在中は「今日の風：朝は弱く、10時に入った（RideLog）」を基本形に、毎日の風と海の様子をショート動画でアップします（出発後に順次追加します）。</p>
+          <div class="grid-3" id="videos-shorts-list">
+            <!-- JSにより台帳のショート動画（X3）を描画 -->
+          </div>
+        </section>
+
+        <!-- videos#channel -->
+        <section class="section" data-section="videos#channel">
+          <h2 class="section-title">YouTubeチャンネル</h2>
+          <div class="card">
+            <h3 class="card-title">GomaWingLife（@GomaWingLife）</h3>
+            <p>
+              ムイネー遠征の長編10話や毎日の風ショートは、すべてYouTubeチャンネル「GomaWingLife」に公開します。チャンネル登録をしておくと、現地からの最新動画が届きます。また、「一緒に行ってみたい」という最初の連絡もこちらの動画コメント欄から受け付けています。
+            </p>
+            <div>
+              <a href="https://www.youtube.com/@GomaWingLife" target="_blank" rel="noopener noreferrer" class="btn btn-sun">YouTubeチャンネルを開く（@GomaWingLife）</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="page-next-cta">
+          <h2>「一緒に行ってみたい」と思ったら</h2>
+          <p>YouTubeのコメント欄、または直接の声かけからいつでもご連絡ください。</p>
+          <div class="page-next-actions">
+            <a href="#join" class="btn btn-sun" data-route="join">仲間になる（参加方法を見る）</a>
+            <a href="#guide" class="btn btn-outline" data-route="guide">滞在ガイドを見る</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         P5: 滞在ガイド (#guide)
+         ====================================================================== -->
+    <article id="page-guide" class="page-view" aria-labelledby="guide-page-title">
+      <div class="container">
+        <header class="page-header">
+          <span class="page-eyebrow">P5 / 安心と準備（06_facts.md）</span>
+          <h1 id="guide-page-title" class="page-title">滞在ガイド</h1>
+          <p class="page-lead">
+            現地ショップ（Session Sports）への質問と、その回答（2026年10月時点）をもとに整理した情報です。私たちも2027年1〜2月に現地で確認し、結果を更新します。
+          </p>
+        </header>
+
+        <!-- guide#condition -->
+        <section class="section" data-section="guide#condition">
+          <h2 class="section-title">風・波・天気（F1）</h2>
+          <div class="evidence-header">
+            <span class="badge badge-shop">🏪 ショップ回答（2026年10月時点）</span>
+            <span class="badge badge-unverified">👀 2027年1〜2月に現地確認予定</span>
+          </div>
+          <p class="table-conclusion">結論：ベストシーズンは1〜2月。ほぼ毎日晴れ、朝は弱く10〜11時ごろから左からのサイドショアが吹き上がります。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>項目</th>
+                  <th>内容（ショップ回答）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ベストシーズン</td>
+                  <td>1〜2月。12月は台風の影響で波が高く、風が不安定な年もある</td>
+                </tr>
+                <tr>
+                  <td>風向・風質</td>
+                  <td>夏のマウイ並み。左から右のサイドショア（ポート・左足前スタート）</td>
+                </tr>
+                <tr>
+                  <td>天気</td>
+                  <td>ほぼ毎日晴れ。日中は30℃超でも乾燥して快適。昨シーズンは1月から3月末まで雨なし</td>
+                </tr>
+                <tr>
+                  <td>朝〜10時ごろ</td>
+                  <td><strong>風が弱いのは朝。</strong>フラットで初心者向け。12〜14ノット前後</td>
+                </tr>
+                <tr>
+                  <td>10〜11時ごろ</td>
+                  <td><strong>風が急に強くなる</strong>（スイッチを入れたように風が入る、とショップ）。その後、夕方に向けて上がる</td>
+                </tr>
+                <tr>
+                  <td>10〜13時</td>
+                  <td>ショアブレイクが比較的小さく、乗りやすい時間帯（風は強まっている）</td>
+                </tr>
+                <tr>
+                  <td>13時以降・強風の日</td>
+                  <td>風とともに波が上がる。25ノット超の日はシーズン中に数回</td>
+                </tr>
+                <tr>
+                  <td>ショアブレイク</td>
+                  <td>最もきついのは12月。1〜2月も強風が数日続くと厳しいが、ショップのビーチはムイネーの中で最もブレイクが小さいと言われる</td>
+                </tr>
+                <tr>
+                  <td>ビーチ・ダウンウインド</td>
+                  <td>広く、ウイング・カイト・ウインドサーフィンが共存可能。中・上級者向けに約11kmのダウンウインドも開催</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- guide#cost -->
+        <section class="section" data-section="guide#cost">
+          <h2 class="section-title">お金の目安（F2 / A3）</h2>
+          <div class="evidence-header">
+            <span class="badge badge-shop">🏪 ショップ回答（2026年10月時点）</span>
+            <span class="badge badge-unverified">👀 2027年1〜2月に現地確認予定</span>
+          </div>
+          <p class="table-conclusion">結論：敷地内の海側の宿は月約500ドル、艇庫とビーチサービスは1日5ドルと、長期滞在しやすい価格帯です。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>項目</th>
+                  <th>料金（2026年10月時点のショップ回答）</th>
+                  <th>メモ・支払い方法</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>空港送迎（1名・ボードバッグ1個）</td>
+                  <td>片道 $80（約12,700円）</td>
+                  <td>高速代込み。深夜早朝も対応。事前円振込またはカード可</td>
+                </tr>
+                <tr>
+                  <td>空港送迎（2名・バッグ2個）</td>
+                  <td>片道 $110（1人 $55）</td>
+                  <td>1〜2名なら同乗して割り勘可</td>
+                </tr>
+                <tr>
+                  <td>テト（旧正月）期間の送迎</td>
+                  <td>片道 $100</td>
+                  <td>25%増し（2027年テトは2月上旬ごろ見込み・要確認）</td>
+                </tr>
+                <tr>
+                  <td>宿（敷地内・海側）</td>
+                  <td><strong>月 約$500</strong></td>
+                  <td>個室（シャワー・トイレ・TV・冷蔵庫・Wi-Fi）。退去時現金払いが基本</td>
+                </tr>
+                <tr>
+                  <td>宿（敷地内・道路側）</td>
+                  <td>月 約$350</td>
+                  <td>設備同上</td>
+                </tr>
+                <tr>
+                  <td>宿（徒歩10分の提携）</td>
+                  <td>月 約$300</td>
+                  <td>3週間前後なら日割りで$350〜450が目安（1月は月$400〜500）</td>
+                </tr>
+                <tr>
+                  <td>艇庫・ビーチサービス</td>
+                  <td>1日 $5</td>
+                  <td>保管、セッティング、出艇サポート込み。事前円振込またはカード可</td>
+                </tr>
+                <tr>
+                  <td>レンタルウイング（長期滞在者）</td>
+                  <td>1時間 約1,500〜2,000円</td>
+                  <td>通常は3,000円。使った分だけ後精算</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><small style="color: var(--muted);">※料金・条件は時期や燃料価格で変わります。ご自身でも最新情報をご確認ください。</small></p>
+        </section>
+
+        <!-- guide#gear -->
+        <section class="section" data-section="guide#gear">
+          <h2 class="section-title">持っていくもの（F3 / A2）</h2>
+          <div class="evidence-header">
+            <span class="badge badge-shop">🏪 ショップ回答（2026年10月時点）</span>
+            <span class="badge badge-unverified">👀 2027年1〜2月に現地確認予定</span>
+          </div>
+          <p class="table-conclusion">結論：ウイングは2.5／3.5／5.0㎡の3枚が目安。大型コンプレッサーがあるためポンプは持参不要です。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>項目</th>
+                  <th>内容（ショップ回答）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ウイングサイズ</td>
+                  <td>2.5 / 3.5 / 5.0㎡の3枚が目安。最小3.5㎡でほぼ毎日乗れる。2.5㎡をフルで使う日はシーズンに10回未満</td>
+                </tr>
+                <tr>
+                  <td>弱風の日</td>
+                  <td>大きいサイズのレンタルで補う方法もある</td>
+                </tr>
+                <tr>
+                  <td>ポンプ</td>
+                  <td>大型コンプレッサーがあるため、<strong>持参不要</strong></td>
+                </tr>
+                <tr>
+                  <td>ウェア</td>
+                  <td>半袖3mmネオプレーンで十分。夕方用に薄手のパーカー1枚</td>
+                </tr>
+                <tr>
+                  <td>虫対策・電源</td>
+                  <td>冬場は蚊取り線香不要。電源は日本のAタイプがほぼそのまま使える（電圧220V）</td>
+                </tr>
+                <tr>
+                  <td>洗濯・破損修理</td>
+                  <td>宿の近くの洗濯屋が一番安くて楽。ウイングの破れ・チューブ破裂も程度により翌日までにショップで修理可</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- guide#money -->
+        <section class="section" data-section="guide#money">
+          <h2 class="section-title">お金・通信・移動（F4 / A5）</h2>
+          <div class="evidence-header">
+            <span class="badge badge-shop">🏪 ショップ回答（2026年10月時点）</span>
+            <span class="badge badge-unverified">👀 2027年1〜2月に現地確認予定</span>
+          </div>
+          <p class="table-conclusion">結論：空港の24時間ATMでデビットカードから現地通貨を引き出すのが便利。Wi-Fiも広く普及しています。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>項目</th>
+                  <th>内容（ショップ回答）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>現金・ATM</td>
+                  <td>Visa / MasterのデビットカードでATMから現地通貨を引き出す（両替はほぼ不要、手数料差は約20円）。空港の24時間ATMで200万〜400万VND（約1.2万〜2.4万円）が1週間〜10日の目安</td>
+                </tr>
+                <tr>
+                  <td>食堂での支払い</td>
+                  <td>小さな食堂は現金払い</td>
+                </tr>
+                <tr>
+                  <td>通信・SIM</td>
+                  <td>宿・ビーチ・飲食店はほぼWi-Fiあり。通常のSIMはムイネーで購入可。eSIMはファンティエットか日本で事前購入</td>
+                </tr>
+                <tr>
+                  <td>ショップとの連絡</td>
+                  <td>WhatsApp、LINE、Messenger、Instagram</td>
+                </tr>
+                <tr>
+                  <td>現地移動・送迎車</td>
+                  <td>Grabでタクシーを呼べる。空港送迎車は6人乗りSUV（ボードバッグ1個＋大きめトラベルケース＋大きめバッグ＋機内持込キャリーまで積載可）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- guide#beginner -->
+        <section class="section" data-section="guide#beginner">
+          <h2 class="section-title">初心者の方へ（F5）</h2>
+          <div class="evidence-box">
+            <div class="evidence-header">
+              <span class="evidence-heading">ゲレンデのレベル感とフラットビーチについて</span>
+              <span class="badge badge-shop">🏪 ショップ回答（2026年10月時点）</span>
+            </div>
+            <p>
+              ショップのメインビーチは、アップウィンドができる中・上級者や、うねりで遊べる人向けのコンディションです。<br>
+              初心者レッスンを行う<strong>ドフラットなビーチ</strong>は別のエリアにあります（やや距離があるため、キャリア付きレンタルバイクか、そのビーチ近くの宿を利用する形になります）。
+            </p>
+          </div>
+        </section>
+
+        <!-- guide#faq -->
+        <section class="section" data-section="guide#faq">
+          <h2 class="section-title">よくある不安（A1〜A7）</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="card-title">A1. 安全面は大丈夫？</h3>
+              <p>艇庫・ビーチサービス（1日5ドル）にセッティングと出艇・引き上げサポートが含まれています。また、自分のレベルに合った時間帯（10〜13時など）を選ぶことが大切です。</p>
+            </div>
+            <div class="card">
+              <h3 class="card-title">A2. 道具は何を持っていけばいい？</h3>
+              <p>ウイングは2.5 / 3.5 / 5.0㎡の3枚が目安で、最小3.5㎡でほぼ毎日乗れるとショップから聞いています。大型コンプレッサーがあるためポンプは不要です。</p>
+            </div>
+            <div class="card">
+              <h3 class="card-title">A3. 費用はどれくらいかかる？</h3>
+              <p>敷地内海側の宿が月約500ドル、艇庫が1日5ドル、空港送迎が1名片道80ドル（2名なら1人55ドル）がショップ回答の目安です。食事も手頃です。</p>
+            </div>
+            <div class="card">
+              <h3 class="card-title">A4. ショアブレイクが心配</h3>
+              <p>10〜13時はショアブレイクが比較的小さく乗りやすい時間帯です。ショップ前のビーチはムイネー内で最もブレイクが小さいとされています。</p>
+            </div>
+            <div class="card">
+              <h3 class="card-title">A5. 通信環境（Wi-Fi・SIM）は？</h3>
+              <p>宿・ビーチ・飲食店にはほぼWi-Fiがあり、通常SIMは現地でも購入できます。実際の通信速度やオンライン会議の安定性は2027年1〜2月に実測します。</p>
+            </div>
+            <div class="card">
+              <h3 class="card-title">A6・A7. 医療や長期滞在の手続きは？</h3>
+              <p>病院・保険・暑さの負担や、滞在日数・ビザ等の手続きは現在「未確認」です。<a href="#long" data-route="long">「長く滞在するなら」ページ</a>で随時更新します。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- guide#safety -->
+        <section class="section" data-section="guide#safety">
+          <h2 class="section-title">安全・法令の注意（S1〜S4）</h2>
+          <div class="warn-box">
+            <h3 class="warn-title">ベトナム滞在にあたって必ず守るべき事項</h3>
+            <ul>
+              <li><strong>薬物（S1）：</strong>ベトナムでは薬物犯罪は重罪であり、外国人も例外なく厳しく処罰されます。</li>
+              <li><strong>笑気ガス・電子たばこ（S2）：</strong>2025年1月から全面禁止されています。「エトミデート」など新型麻薬も問題になっているため、絶対に手を出さないでください（詳細は在ホーチミン日本国総領事館の注意喚起を参照してください）。</li>
+              <li><strong>持病の薬の持ち込み（S3）：</strong>処方箋のコピー（日本語可）を持参し、薬を隠さずすぐ見える所に置いてください。出発前に主治医・薬局に持ち込み可否を確認してください。</li>
+              <li><strong>ショアブレイク・強風（S4）：</strong>25ノット超の強風日や波が高い日は、自分のレベルに合わせて無理をしないでください。</li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="page-next-cta">
+          <h2>1か月などの長期滞在を考えている方へ</h2>
+          <div class="page-next-actions">
+            <a href="#long" class="btn btn-sea" data-route="long">長く滞在するなら（2つの目線）</a>
+            <a href="#join" class="btn btn-sun" data-route="join">仲間になる</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         P6: 長く滞在するなら (#long)
+         ====================================================================== -->
+    <article id="page-long" class="page-view" aria-labelledby="long-page-title">
+      <div class="container">
+        <header class="page-header">
+          <span class="page-eyebrow">P6 / 2つの目線での現地検証</span>
+          <h1 id="long-page-title" class="page-title">長く滞在するなら</h1>
+          <p class="page-lead">
+            2027年1〜2月の滞在中は、「引退した人の目線」と「現役でテレワークを考える人の目線」の2つの軸で、暮らしのリアルを確かめて報告します。
+          </p>
+        </header>
+
+        <!-- long#retire -->
+        <section class="section" data-section="long#retire">
+          <h2 class="section-title">目線1：引退した人の目線（のんびり長く暮らせるか）</h2>
+          <div class="grid-2">
+            <div class="evidence-box">
+              <div class="evidence-header">
+                <span class="evidence-heading">今分かっていること</span>
+                <span class="badge badge-shop">🏪 ショップ回答（2026年10月時点）</span>
+              </div>
+              <ul>
+                <li>宿は月約500ドル（海側）、艇庫は1日5ドル。食事も安いと聞く。</li>
+                <li>日本から毎年3か月来る70歳のウイングフォール乗りがいる。</li>
+                <li>洗濯は近くの洗濯屋が一番安くて楽。移動はGrabでタクシーを呼べる。</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div>
+                <div class="evidence-header">
+                  <span class="evidence-heading">現地で確かめること</span>
+                  <span class="badge badge-unverified">👀 2027年1〜2月 確認予定</span>
+                </div>
+                <ul>
+                  <li>1か月に実際いくらかかるか（食費・雑費を含めた総額）</li>
+                  <li>現地の病院と海外旅行保険の使い勝手</li>
+                  <li>持病の薬の持ち込み手続き</li>
+                  <li>日中の暑さや体力への負担</li>
+                  <li>滞在できる日数と手続き（❓未確認）</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- long#remote -->
+        <section class="section" data-section="long#remote">
+          <h2 class="section-title">目線2：テレワークを考える人の目線（働きながら滞在できるか）</h2>
+          <div class="grid-2">
+            <div class="evidence-box">
+              <div class="evidence-header">
+                <span class="evidence-heading">今分かっていること</span>
+                <span class="badge badge-shop">🏪 ショップ回答（2026年10月時点）</span>
+              </div>
+              <ul>
+                <li>宿・ビーチ・飲食店にはほぼWi-Fiがある。</li>
+                <li>通常のSIMはムイネーで購入可（eSIMはファンティエットか日本で事前購入）。</li>
+                <li>日本との時差は2時間（ベトナムが遅い）。</li>
+                <li>朝は風が弱く、10〜11時ごろに風が入るサイクル。</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div>
+                <div class="evidence-header">
+                  <span class="evidence-heading">現地で確かめること</span>
+                  <span class="badge badge-tentative">🟡 仮説を現地検証</span>
+                </div>
+                <ul>
+                  <li>Wi-Fiの実際の通信速度と安定性</li>
+                  <li>停電の有無やバックアップ電源</li>
+                  <li>部屋やカフェでPC作業しやすい席・机環境</li>
+                  <li>オンライン会議ができる静かさと回線品質</li>
+                  <li>「朝に仕事をして、10時過ぎに風が入ったら海へ出る」生活が成り立つか（🟡仮説）</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- long#status -->
+        <section class="section" data-section="long#status">
+          <h2 class="section-title">確認済み・未確認の一覧</h2>
+          <p class="table-conclusion">結論：出発前の現在はすべて「ショップ回答」または「未確認」です。滞在中と帰国後に実測値へ更新します。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>テーマ</th>
+                  <th>確認状況</th>
+                  <th>現在のメモ（2026年12月時点）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>宿・艇庫・食事の費用感</td>
+                  <td><span class="badge badge-shop">🏪 ショップ回答</span></td>
+                  <td>海側月約$500、艇庫1日$5。実費総額は👀現地確認予定</td>
+                </tr>
+                <tr>
+                  <td>Wi-Fi速度・オンライン会議</td>
+                  <td><span class="badge badge-unverified">❓ 未確認</span></td>
+                  <td>Wi-Fi設備あり（🏪）のみ確認。実測スピードは👀現地確認予定</td>
+                </tr>
+                <tr>
+                  <td>医療・病院・薬の持ち込み</td>
+                  <td><span class="badge badge-unverified">❓ 未確認</span></td>
+                  <td>現地の医療機関アクセスを👀現地確認予定（薬は主治医へ事前確認）</td>
+                </tr>
+                <tr>
+                  <td>ビザ・滞在日数・税・社会保険</td>
+                  <td><span class="badge badge-unverified">❓ 判断対象外</span></td>
+                  <td>当サイトでは判断しません。必ず公的機関・勤務先ルールをご自身でご確認ください</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><small style="color: var(--muted);">※報告はすべて「私たちの体験」であり、法務・税務・医療の助言ではありません。</small></p>
+        </section>
+
+        <div class="page-next-cta">
+          <h2>気になることがあれば、気軽にお話ししましょう</h2>
+          <div class="page-next-actions">
+            <a href="#join" class="btn btn-sun" data-route="join">仲間になる</a>
+            <a href="#about" class="btn btn-outline" data-route="about">主催者について見る</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         P7: 仲間になる (#join)
+         ====================================================================== -->
+    <article id="page-join" class="page-view" aria-labelledby="join-page-title">
+      <div class="container">
+        <header class="page-header">
+          <span class="page-eyebrow">P7 / 一緒に行く仲間への入口（01_purpose.md 付録B）</span>
+          <h1 id="join-page-title" class="page-title">仲間になる</h1>
+          <p class="page-lead">
+            2027年1〜2月の初回遠征の記録をもとに、次の旅（2027年12月〜2028年3月のどこか・時期未定）に一緒に行く仲間をゆるやかにつないでいます。まずは一言、気軽に声をかけてください。
+          </p>
+        </header>
+
+        <!-- join#types -->
+        <section class="section" data-section="join#types">
+          <h2 class="section-title">2つの参加のしかた</h2>
+          <p>レベルや年齢、道具の種類（ウイングフォール中心・カイト等も歓迎）での絞り込みはありません。ご自身のスタイルに合わせて選べます。</p>
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="card-title">1. 一緒に行くツアー仲間</h3>
+              <p>
+                同じ時期に合わせてムイネーへ行き、空港からの送迎車などを<strong>その時のメンバー同士で割り勘</strong>して動きます。初めての海外遠征で心細さを減らしたい方にも向いています。
+              </p>
+            </div>
+            <div class="card">
+              <h3 class="card-title">2. 現地で合流する友達</h3>
+              <p>
+                自分のスケジュールに合わせて好きな時期・期間でムイネーへ来て、現地のビーチや食堂で合流するスタイルです。1〜2月のベストシーズンなら自然と時期が重なります。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- join#flow -->
+        <section class="section" data-section="join#flow">
+          <h2 class="section-title">声をかけてから、現地まで</h2>
+          <p>現在、申込みフォームやメール受付は設けていません。以下の流れでやりとりしています。</p>
+          <ol class="step-list">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <div>
+                <strong>サイト・動画を見る</strong>
+                <p>このサイトの暮らし・風の記録や、YouTubeチャンネル「GomaWingLife」を見て雰囲気を知ってください。</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <div>
+                <strong>一言声をかける（入口）</strong>
+                <p>
+                  ・主催者を知っている方（艇庫メンバーを含む）→ <strong>直接声をかけてください。</strong><br>
+                  ・初めての方 → <strong>YouTube（@GomaWingLife）のコメント欄</strong>に「次の旅に興味あります」など一言お書きください。
+                </p>
+                <p style="margin-top: 8px;">
+                  <a href="https://www.youtube.com/@GomaWingLife" target="_blank" rel="noopener noreferrer" class="btn btn-sun btn-sm">YouTube（@GomaWingLife）へ行く</a>
+                </p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <div>
+                <strong>やりとり・LINEグループに参加</strong>
+                <p>主催者が返信します。「一緒に行く」と決まったら、連絡用のLINEグループにご案内します。</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">4</span>
+              <div>
+                <strong>各自が現地ショップへ直接手配</strong>
+                <p>航空券の予約や、現地ショップ（Session Sports）への宿・艇庫・送迎の連絡は、各自で直接行います。</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- join#anxiety -->
+        <section class="section" data-section="join#anxiety">
+          <h2 class="section-title">不安なことは、ここで</h2>
+          <div class="card">
+            <p>
+              「必要なウイングサイズは？」「お金はいくらくらい？」「ショアブレイクは大丈夫？」といった疑問は、滞在ガイドのQ&Aにまとめています。
+            </p>
+            <div class="hero-actions">
+              <a href="#guide" class="btn btn-outline btn-sm" data-route="guide" data-anchor="guide#faq">滞在ガイドのよくある不安（A1〜A7）を見る</a>
+              <a href="#long" class="btn btn-outline btn-sm" data-route="long">長期滞在の確認一覧を見る</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- join#rules -->
+        <section class="section" data-section="join#rules">
+          <h2 class="section-title">約束ごと（コメントの書き方・費用と責任範囲）</h2>
+          <div class="warn-box" style="margin-bottom: var(--space-2);">
+            <h3 class="warn-title">YouTubeコメント欄でのご注意</h3>
+            <p>
+              YouTubeのコメント欄は<strong>公開</strong>されています。個人情報保護のため、<strong>連絡先（電話番号・LINE ID・メールアドレス）・本名・詳しい日程は絶対に書かない</strong>でください。詳しい相談はLINEグループに移ってから行います。
+            </p>
+          </div>
+          <div class="evidence-box">
+            <div class="evidence-header">
+              <span class="evidence-heading">費用・責任範囲・法的スタンスについて</span>
+              <span class="badge badge-tentative">05_constraints.md §6.2</span>
+            </div>
+            <p>
+              私たちは旅行会社ではありません。航空券・宿・送迎などの手配や集金は行いません。費用は各自が現地ショップに直接お支払いください。送迎などの割り勘は、その時に一緒になったメンバー同士で相談します。
+            </p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         P8: 主催者について (#about)
+         ====================================================================== -->
+    <article id="page-about" class="page-view" aria-labelledby="about-page-title">
+      <div class="container">
+        <header class="page-header">
+          <span class="page-eyebrow">P8 / 運営と仲間</span>
+          <h1 id="about-page-title" class="page-title">主催者について</h1>
+          <p class="page-lead">
+            個人のウイングフォール愛好家として、現地の風と暮らしを正直に記録しています。
+          </p>
+        </header>
+
+        <!-- about#owner -->
+        <section class="section" data-section="about#owner">
+          <h2 class="section-title">このサイトを書いている人</h2>
+          <div class="owner-card">
+            <div class="owner-avatar-wrap" id="owner-illustration-slot">
+              <!-- JSにより X1（似顔絵：公開設定待ちプレースホルダー）を描画 -->
+            </div>
+            <div>
+              <h3 class="card-title">GomaWingLife（個人活動）</h3>
+              <p>
+                ウイングフォールを楽しむ個人の愛好家です（団体・会社ではなく、営利目的の旅行業でもありません）。
+              </p>
+              <p>
+                「毎日風が吹く町・ムイネー」の話を現地ショップから聞き、2027年1〜2月に仲間3人とともに<strong>初めてムイネーへ遠征</strong>することになりました。行く前から「情報が少ない」「実際どうなのか知りたい」と感じたことがきっかけで、自分たちが確かめる過程をそのまま記録して共有するこのサイトを作りました。
+              </p>
+              <p>
+                <a href="https://www.youtube.com/@GomaWingLife" target="_blank" rel="noopener noreferrer">YouTubeチャンネル（@GomaWingLife）</a>でも日々の記録を発信しています。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- about#members -->
+        <section class="section" data-section="about#members">
+          <h2 class="section-title">一緒に行く仲間について</h2>
+          <div class="evidence-box">
+            <div class="evidence-header">
+              <span class="evidence-heading">仲間のプライバシーの約束</span>
+              <span class="badge badge-verified">05_constraints.md §10.4 固定ルール</span>
+            </div>
+            <p>
+              このサイトでは、一緒に行く仲間の名前は出しません。顔も映しません。撮影中に画面に入ってしまった場合は、公開する前に、必ずぼかします。ぼかしていない写真や動画は、公開しません。便名や日程など、個人が分かる情報も載せません。気になる点があれば、主催者までお知らせください。すぐに直します。
+            </p>
+          </div>
+        </section>
+
+        <div class="page-next-cta">
+          <h2>次の旅で、海の上でお会いしましょう</h2>
+          <div class="page-next-actions">
+            <a href="#join" class="btn btn-sun" data-route="join">仲間になる</a>
+            <a href="#notice" class="btn btn-outline" data-route="notice">注意事項・免責を読む</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         P9: 注意事項・免責 (#notice)
+         ====================================================================== -->
+    <article id="page-notice" class="page-view" aria-labelledby="notice-page-title">
+      <div class="container">
+        <header class="page-header">
+          <span class="page-eyebrow">P9 / 約束とルール（05_constraints.md）</span>
+          <h1 id="notice-page-title" class="page-title">注意事項・免責</h1>
+          <p class="page-lead">
+            安心してサイトをご覧いただき、安全に旅を楽しんでいただくための大切な約束事です。
+          </p>
+        </header>
+
+        <!-- notice#all -->
+        <section class="section" data-section="notice#all">
+          <h2 class="section-title">1. 情報の正確性と免責について</h2>
+          <div class="evidence-box">
+            <p>
+              このサイトの情報は、現地ショップ（Session Sports）に質問した回答と、メンバーの体験にもとづきます。料金・条件・コンディションは時期や燃料価格で変わります。私たちも現地で確認中です。ご自身でも最新情報をご確認ください。
+            </p>
+            <p>
+              また、長期滞在に関する報告（費用感・通信・医療体験など）は個人の体験の共有であり、ビザ・滞在日数・税務・社会保険・勤務先規定などの法務・公的判断を行うものではありません。必ず公的機関や専門家にご確認ください。
+            </p>
+          </div>
+
+          <h2 class="section-title" style="margin-top: var(--space-5);">2. 費用・責任範囲・法的スタンス</h2>
+          <div class="evidence-box">
+            <p>
+              私たちは旅行会社ではありません。航空券・宿・送迎などの手配や集金は行いません。費用は各自が現地ショップに直接お支払いください。送迎などの割り勘は、その時に一緒になったメンバー同士で相談します。
+            </p>
+          </div>
+
+          <h2 class="section-title" style="margin-top: var(--space-5);">3. 仲間のプライバシーの約束</h2>
+          <div class="evidence-box">
+            <p>
+              このサイトでは、一緒に行く仲間の名前は出しません。顔も映しません。撮影中に画面に入ってしまった場合は、公開する前に、必ずぼかします。ぼかしていない写真や動画は、公開しません。便名や日程など、個人が分かる情報も載せません。気になる点があれば、主催者までお知らせください。すぐに直します。
+            </p>
+            <p>
+              また、現地スタッフ（ビーチボーイ等）や一般の利用者が映り込む場合も、本人の許可を得るか、公開前に顔ぼかし処理を行います。
+            </p>
+          </div>
+
+          <h2 class="section-title" style="margin-top: var(--space-5);">4. 安全・法令に関する注意</h2>
+          <div class="warn-box">
+            <ul>
+              <li><strong>薬物：</strong>ベトナムでは重罪であり、外国人も例外なく厳罰に処されます。</li>
+              <li><strong>笑気ガス・電子たばこ：</strong>2025年1月から全面禁止されています。「エトミデート」など新型麻薬も含め、絶対に関わらないでください（在ホーチミン日本国総領事館の注意喚起を参照）。</li>
+              <li><strong>持病の薬：</strong>処方箋のコピー（日本語可）を持参し、薬を隠さずすぐ見える所に置いてください。出発前に主治医・薬局へ持ち込み可否をご確認ください。</li>
+              <li><strong>海の安全：</strong>ショアブレイクや強風時は、ご自身の技量に合わせて無理をしないでください。</li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="page-next-cta">
+          <div class="page-next-actions">
+            <a href="#top" class="btn btn-outline" data-route="top">トップページへ戻る</a>
+            <a href="#join" class="btn btn-sun" data-route="join">仲間になる</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- ========================================================================
+       全ページ共通フッター（05_constraints.md §10.1 & 旧§8.5）
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer">
+        このサイトの情報は、現地ショップ（Session Sports）に質問した回答と、メンバーの体験にもとづきます。料金・条件・コンディションは時期や燃料価格で変わります。私たちも現地で確認中です。ご自身でも最新情報をご確認ください。
+      </div>
+      <ul class="footer-links">
+        <li><a href="#join" data-route="join">仲間になる</a></li>
+        <li><a href="#notice" data-route="notice">注意事項・免責（仲間のプライバシーの約束）</a></li>
+        <li><a href="#about" data-route="about">主催者について</a></li>
+        <li><a href="https://www.youtube.com/@GomaWingLife" target="_blank" rel="noopener noreferrer">YouTube（@GomaWingLife）</a></li>
+      </ul>
+      <p class="footer-copy">© ムイネー風日記（GomaWingLife）｜設計書 v1.0-draft 準拠（フェーズA）</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       アプリケーションロジック（ハッシュルーティング・台帳フォールバックエンジン）
+       ※注意：スプレッドシートURL・同行者個人情報は一切含めない
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. 埋め込み素材台帳（07_assets-ledger.md 確定データ反映済み）
+         ※スプレッドシートURL・同行者個人情報は一切含めない
+         ---------------------------------------------------------------------- */
+      const EMBEDDED_ASSETS = [
+        {
+          id: 'X3',
+          type: 'short',
+          videoId: 'U3aBr_Gc5Xg',
+          caption: 'ムイネーの位置をGoogleアースでしめしたもの',
+          scene: '街・移動',
+          tags: ['地図', '移動'],
+          perspectives: ['引退した人', 'テレワークを考える人'],
+          role: 'where',
+          url: 'https://youtu.be/U3aBr_Gc5Xg',
+          thumbUrl: 'https://i.ytimg.com/vi/U3aBr_Gc5Xg/hqdefault.jpg',
+          memo: 'internal-only-never-render'
+        },
+        {
+          id: 'X1',
+          type: 'photo',
+          caption: 'このサイトを書いている人の似顔絵',
+          scene: '人物',
+          tags: ['人物'],
+          perspectives: [],
+          role: 'owner',
+          driveFileId: '1f5PAKN9Mk8-R50eqHMHS5oyjuSkV_eLL',
+          imageUrl: 'https://drive.google.com/thumbnail?id=1f5PAKN9Mk8-R50eqHMHS5oyjuSkV_eLL&sz=w800',
+          memo: 'サイトを書いている人'
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. 長編10話データ（08_video-series.md §7.4）
+         ---------------------------------------------------------------------- */
+      const EPISODES_10 = [
+        {
+          num: 1,
+          title: '毎日、風が吹く港町へ降り立った',
+          phase: '到着',
+          desc: '荷造り〜到着〜初日の風を肌で確認するまで。「なぜわざわざムイネーなのか」を冒頭で答えます。',
+          mark: '★'
+        },
+        {
+          num: 2,
+          title: '朝10時に風が来て、夕方に消える。1日中海で過ごして全部撮った',
+          phase: '到着',
+          desc: '典型的な1日の風のサイクルを時間軸で記録。「風が来るまで何をしているか」も正直に映します。',
+          mark: '★'
+        },
+        {
+          num: 3,
+          title: 'なぜムイネーだけ、こんなに風が吹き続けるのか',
+          phase: '到着',
+          desc: '地形＋気象データで解明。地図とアニメーションで、ベトナム南部だけの特異性を視覚化します。',
+          mark: '★',
+          note: '※風が強い冬〜春（北東モンスーンの季節）の気象特性として解説します。'
+        },
+        {
+          num: 4,
+          title: '1泊約2,500円の「海一望」部屋に住んで分かった、良いことも悪いことも',
+          phase: '暮らし',
+          desc: '海前の部屋の設備・夜景・騒音・Wi-Fiを全部紹介。「眺め」と「暮らし」のギャップを届けます。',
+          mark: '★',
+          note: '※ショップ回答の月約500ドル÷30日、1ドル約150円での試算です。実費確認後に更新します。'
+        },
+        {
+          num: 5,
+          title: '波が荒れた日、出艇も帰着もビーチボーイが助けてくれる',
+          phase: '暮らし',
+          desc: 'ショアブレイクが立った日の出艇・引き上げを実録。地元のビーチボーイがサポートしてくれる安心感も併せて。',
+          mark: '☆'
+        },
+        {
+          num: 6,
+          title: '1ヶ月暮らして分かった、ムイネーで「住む」難しさ',
+          phase: '自分ごと',
+          desc: '費用・体の負担・病院・孤独感・のんびり度の5軸で、「観光と滞在の違い」を正直に伝えます。',
+          mark: '★'
+        },
+        {
+          num: 7,
+          title: '朝はデスク、午後は海。ムイネーでテレワークは本当にできるのか',
+          phase: '自分ごと',
+          desc: 'Wi-Fi実測・時間割・作業環境など、「楽園で働く」の現実を現地で試します。',
+          mark: '★'
+        },
+        {
+          num: 8,
+          title: '1食数百円の食堂で1ヶ月食べ続けて分かったこと',
+          phase: '自分ごと',
+          desc: '食堂の値段・味・衛生・お気に入りメニュー。「安い」だけじゃない、胃袋の現実を記録します。',
+          mark: '★'
+        },
+        {
+          num: 9,
+          title: '風だけで11km帰る。ダウンウインドの全行程',
+          phase: 'クライマックス',
+          desc: '中・上級者向けの冒険を収録予定（開催された日のみ・ドローン規制確認のうえ撮影）。',
+          mark: '☆'
+        },
+        {
+          num: 10,
+          title: '4人で長期遠征して分かった、本当に必要な装備と要らなかったもの',
+          phase: '総決算',
+          desc: '持って行って正解／失敗を正直にまとめ、次の旅の準備に役立つ総決算としてお届けします。',
+          mark: '★'
+        }
+      ];
+
+      const SCENE_LIST = [
+        'すべて',
+        '街・移動',
+        '海・ビーチ',
+        '宿・部屋',
+        '艇庫',
+        '道具',
+        '食事・食堂',
+        '空・景色',
+        '人物'
+      ];
+
+      /* ----------------------------------------------------------------------
+         3. 動的コンテンツ描画（X1除外ルール・キャプション表示・メモ非表示）
+         ---------------------------------------------------------------------- */
+      function createMediaCard(asset) {
+        const card = document.createElement('div');
+        card.className = 'media-card';
+
+        const link = document.createElement('a');
+        link.className = 'media-thumb';
+        link.href = asset.url || 'https://www.youtube.com/@GomaWingLife';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.setAttribute('aria-label', asset.caption + '（YouTubeで開く）');
+
+        if (asset.thumbUrl) {
+          const thumbImg = document.createElement('img');
+          thumbImg.src = asset.thumbUrl;
+          thumbImg.alt = asset.caption;
+          thumbImg.loading = 'lazy';
+          thumbImg.onerror = function () {
+            this.style.display = 'none';
+          };
+          link.appendChild(thumbImg);
+        }
+
+        const playIcon = document.createElement('span');
+        playIcon.className = 'media-play-icon';
+        playIcon.textContent = '▶';
+        playIcon.setAttribute('aria-hidden', 'true');
+
+        const thumbText = document.createElement('span');
+        thumbText.className = 'media-thumb-label';
+        thumbText.textContent = 'YouTube ショートを見る';
+
+        link.appendChild(playIcon);
+        link.appendChild(thumbText);
+
+        const body = document.createElement('div');
+        body.className = 'media-body';
+
+        // 「ひとこと」をキャプションとして必ず表示（「メモ」は決して出さない）
+        const caption = document.createElement('div');
+        caption.className = 'media-caption';
+        caption.textContent = asset.caption;
+
+        const tagsWrap = document.createElement('div');
+        tagsWrap.className = 'media-tags';
+
+        if (asset.scene) {
+          const sTag = document.createElement('span');
+          sTag.className = 'media-tag';
+          sTag.textContent = '場面：' + asset.scene;
+          tagsWrap.appendChild(sTag);
+        }
+
+        (asset.tags || []).forEach(function (t) {
+          const tagEl = document.createElement('span');
+          tagEl.className = 'media-tag';
+          tagEl.textContent = '#' + t;
+          tagsWrap.appendChild(tagEl);
+        });
+
+        body.appendChild(caption);
+        body.appendChild(tagsWrap);
+        card.appendChild(link);
+        card.appendChild(body);
+        return card;
+      }
+
+      function renderEpisodes() {
+        const topPreview = document.getElementById('top-videos-preview');
+        const fullList = document.getElementById('videos-series-list');
+
+        function buildEpisodeCard(ep) {
+          const card = document.createElement('div');
+          card.className = 'episode-card';
+
+          const meta = document.createElement('div');
+          meta.className = 'episode-meta';
+
+          const num = document.createElement('span');
+          num.className = 'episode-num';
+          num.textContent = '第' + ep.num + '回 ' + ep.mark;
+
+          const phase = document.createElement('span');
+          phase.className = 'episode-phase';
+          phase.textContent = ep.phase;
+
+          const status = document.createElement('span');
+          status.className = 'episode-status';
+          status.textContent = 'Coming Soon';
+
+          meta.appendChild(num);
+          meta.appendChild(phase);
+          meta.appendChild(status);
+
+          const title = document.createElement('h3');
+          title.className = 'episode-title';
+          title.textContent = ep.title;
+
+          const desc = document.createElement('p');
+          desc.className = 'episode-desc';
+          desc.textContent = ep.desc;
+
+          card.appendChild(meta);
+          card.appendChild(title);
+          card.appendChild(desc);
+
+          if (ep.note) {
+            const note = document.createElement('div');
+            note.className = 'episode-note';
+            note.textContent = ep.note;
+            card.appendChild(note);
+          }
+
+          return card;
+        }
+
+        if (topPreview) {
+          topPreview.innerHTML = '';
+          EPISODES_10.slice(0, 3).forEach(function (ep) {
+            topPreview.appendChild(buildEpisodeCard(ep));
+          });
+        }
+
+        if (fullList) {
+          fullList.innerHTML = '';
+          EPISODES_10.forEach(function (ep) {
+            fullList.appendChild(buildEpisodeCard(ep));
+          });
+        }
+      }
+
+      function renderAssets() {
+        // 1. 主催者紹介用（role === 'owner'）の抽出 → about#owner のみに出し、top#media からは除外
+        const ownerAsset = EMBEDDED_ASSETS.find(function (a) { return a.role === 'owner'; });
+        const ownerSlot = document.getElementById('owner-illustration-slot');
+        if (ownerSlot && ownerAsset) {
+          ownerSlot.innerHTML = '';
+
+          function renderOwnerFallback() {
+            ownerSlot.innerHTML = '';
+            const box = document.createElement('div');
+            box.className = 'owner-avatar-box';
+            box.setAttribute('role', 'img');
+            box.setAttribute('aria-label', ownerAsset.caption);
+            box.innerHTML = '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg><span style="font-size:0.75rem;font-weight:700;margin-top:4px;">似顔絵（準備中）</span>';
+            ownerSlot.appendChild(box);
+
+            const cap = document.createElement('div');
+            cap.className = 'owner-caption';
+            cap.textContent = ownerAsset.caption + '（公開設定を待っています）';
+            ownerSlot.appendChild(cap);
+          }
+
+          if (ownerAsset.imageUrl) {
+            const img = document.createElement('img');
+            img.src = ownerAsset.imageUrl;
+            img.alt = ownerAsset.caption;
+            img.style.width = '140px';
+            img.style.height = '140px';
+            img.style.borderRadius = '50%';
+            img.style.objectFit = 'cover';
+            img.style.border = '2px solid var(--sea-soft)';
+            img.style.display = 'block';
+            img.style.margin = '0 auto 8px';
+            img.onerror = renderOwnerFallback;
+            ownerSlot.appendChild(img);
+
+            const cap = document.createElement('div');
+            cap.className = 'owner-caption';
+            cap.textContent = ownerAsset.caption;
+            ownerSlot.appendChild(cap);
+          } else {
+            renderOwnerFallback();
+          }
+        }
+
+        // videos#shorts
+        const shortsSlot = document.getElementById('videos-shorts-list');
+        if (shortsSlot) {
+          shortsSlot.innerHTML = '';
+          const shorts = publicAssets.filter(function (a) { return a.type === 'short'; });
+          shorts.forEach(function (item) {
+            shortsSlot.appendChild(createMediaCard(item));
+          });
+        }
+
+        // top#media（サイト唯一のギャラリー。場面見出し＋タグチップ絞り込み）
+        const chipBar = document.getElementById('media-filter-chips');
+        const gallery = document.getElementById('top-media-gallery');
+        let activeScene = 'すべて';
+
+        function renderGallery() {
+          if (!gallery) return;
+          gallery.innerHTML = '';
+
+          const targetScenes = activeScene === 'すべて'
+            ? SCENE_LIST.filter(function (s) { return s !== 'すべて'; })
+            : [activeScene];
+
+          let renderedCount = 0;
+
+          targetScenes.forEach(function (sceneName) {
+            const matched = publicAssets.filter(function (a) { return a.scene === sceneName; });
+            if (matched.length === 0) return;
+
+            renderedCount += matched.length;
+            const group = document.createElement('div');
+            group.style.marginBottom = 'var(--space-3)';
+
+            const heading = document.createElement('h3');
+            heading.className = 'card-title';
+            heading.style.color = 'var(--sea)';
+            heading.textContent = '場面：' + sceneName;
+            group.appendChild(heading);
+
+            const grid = document.createElement('div');
+            grid.className = 'grid-3';
+            matched.forEach(function (item) {
+              grid.appendChild(createMediaCard(item));
+            });
+
+            group.appendChild(grid);
+            gallery.appendChild(group);
+          });
+
+          if (renderedCount === 0) {
+            const emptyCard = document.createElement('div');
+            emptyCard.className = 'planned-shot';
+            emptyCard.innerHTML = '<span class="planned-shot-label">撮影予定（2027年1〜2月）</span><span class="planned-shot-title">「' + activeScene + '」の素材はこれから現地で撮影します</span><span class="planned-shot-note">出発後に台帳へ登録されると自動でここに並びます</span>';
+            gallery.appendChild(emptyCard);
+          }
+        }
+
+        if (chipBar) {
+          chipBar.innerHTML = '';
+          SCENE_LIST.forEach(function (sceneName) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'chip';
+            btn.textContent = sceneName;
+            btn.setAttribute('aria-pressed', sceneName === activeScene ? 'true' : 'false');
+            btn.addEventListener('click', function () {
+              activeScene = sceneName;
+              Array.prototype.forEach.call(chipBar.querySelectorAll('.chip'), function (c) {
+                c.setAttribute('aria-pressed', c.textContent === activeScene ? 'true' : 'false');
+              });
+              renderGallery();
+            });
+            chipBar.appendChild(btn);
+          });
+        }
+
+        renderGallery();
+      }
+
+      /* ----------------------------------------------------------------------
+         4. ハッシュルーティング（9ページ切り替え＆セクションアンカー対応）
+         ---------------------------------------------------------------------- */
+      const VALID_ROUTES = ['top', 'life', 'wind', 'videos', 'guide', 'long', 'join', 'about', 'notice'];
+
+      function navigateTo(route, anchorId, updateHash) {
+        const targetRoute = VALID_ROUTES.indexOf(route) !== -1 ? route : 'top';
+
+        // 全ページ切り替え
+        VALID_ROUTES.forEach(function (r) {
+          const el = document.getElementById('page-' + r);
+          if (el) {
+            if (r === targetRoute) {
+              el.classList.add('is-active');
+            } else {
+              el.classList.remove('is-active');
+            }
+          }
+        });
+
+        // ナビゲーションの現在地表示
+        const navLinks = document.querySelectorAll('#main-nav .nav-link');
+        Array.prototype.forEach.call(navLinks, function (link) {
+          if (link.getAttribute('data-route') === targetRoute) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        if (updateHash) {
+          window.history.pushState(null, '', '#' + targetRoute);
+        }
+
+        // セクション指定がある場合は該当セクションへ、なければページ先頭へ
+        if (anchorId) {
+          const targetSection = document.querySelector('[data-section="' + anchorId + '"]');
+          if (targetSection) {
+            const headerOffset = 110;
+            const y = targetSection.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+            return;
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function initRouting() {
+        document.addEventListener('click', function (e) {
+          const link = e.target.closest('a[data-route]');
+          if (!link) return;
+          e.preventDefault();
+          const route = link.getAttribute('data-route');
+          const anchor = link.getAttribute('data-anchor');
+          navigateTo(route, anchor, true);
+        });
+
+        window.addEventListener('hashchange', function () {
+          const hash = window.location.hash.replace('#', '');
+          if (VALID_ROUTES.indexOf(hash) !== -1) {
+            navigateTo(hash, null, false);
+          }
+        });
+
+        const initialHash = window.location.hash.replace('#', '');
+        if (VALID_ROUTES.indexOf(initialHash) !== -1) {
+          navigateTo(initialHash, null, false);
+        } else {
+          navigateTo('top', null, false);
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', function () {
+        renderEpisodes();
+        renderAssets();
+        initRouting();
+      });
+    })();
+  </script>
+</body>
+</html>
