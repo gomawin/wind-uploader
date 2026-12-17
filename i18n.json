@@ -1470,13 +1470,13 @@
     "vi": "Thêm đoạn mở đầu zoom Trái Đất"
   },
   "opt.intro_note": {
-    "ja": "（スポットの位置へ約2秒でズーム。日付とスポット名が入ります）",
-    "en": "(zooms to the spot in ~2 s, with date & spot name)",
-    "de": "(Zoom zum Spot in ca. 2 s, mit Datum & Spotname)",
-    "fr": "(zoom sur le spot en ~2 s, avec date et nom du spot)",
-    "es": "(zoom al spot en ~2 s, con fecha y nombre del spot)",
-    "it": "(zoom sullo spot in ~2 s, con data e nome dello spot)",
-    "pt": "(zoom até o pico em ~2 s, com data e nome do pico)",
+    "ja": "（スポットの位置へ約3.6秒でズーム。日付とスポット名が入ります）",
+    "en": "(zooms to the spot in ~3.6 s, with date & spot name)",
+    "de": "(Zoom zum Spot in ca. 3.6 s, mit Datum & Spotname)",
+    "fr": "(zoom sur le spot en ~3.6 s, avec date et nom du spot)",
+    "es": "(zoom al spot en ~3.6 s, con fecha y nombre del spot)",
+    "it": "(zoom sullo spot in ~3.6 s, con data e nome dello spot)",
+    "pt": "(zoom até o pico em ~3.6 s, com data e nome do pico)",
     "vi": "(zoom tới điểm chơi trong ~2 giây, kèm ngày và tên điểm)"
   }
 }
