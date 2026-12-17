@@ -1258,5 +1258,205 @@
     "it": "Traduci automaticamente i commenti in altre lingue (traduzione del browser)",
     "pt": "Traduzir automaticamente comentários noutros idiomas (tradução do navegador)",
     "vi": "Tự động dịch bình luận bằng ngôn ngữ khác (dịch của trình duyệt)"
+  },
+  "opt.audio_label": {
+    "ja": "動画の音",
+    "en": "Video audio",
+    "de": "Videoton",
+    "fr": "Son de la vidéo",
+    "es": "Audio del video",
+    "it": "Audio del video",
+    "pt": "Áudio do vídeo",
+    "vi": "Âm thanh video"
+  },
+  "opt.audio_keep": {
+    "ja": "元の音を残す",
+    "en": "Keep original sound",
+    "de": "Originalton behalten",
+    "fr": "Garder le son d'origine",
+    "es": "Mantener el sonido original",
+    "it": "Mantieni l'audio originale",
+    "pt": "Manter o som original",
+    "vi": "Giữ âm thanh gốc"
+  },
+  "opt.audio_mute": {
+    "ja": "音を消す（無音）",
+    "en": "Mute (no sound)",
+    "de": "Stumm (ohne Ton)",
+    "fr": "Couper le son (muet)",
+    "es": "Silenciar (sin sonido)",
+    "it": "Disattiva audio (muto)",
+    "pt": "Silenciar (sem som)",
+    "vi": "Tắt tiếng (không âm thanh)"
+  },
+  "opt.bgm": {
+    "ja": "BGMを追加する",
+    "en": "Add background music (BGM)",
+    "de": "Hintergrundmusik (BGM) hinzufügen",
+    "fr": "Ajouter une musique de fond (BGM)",
+    "es": "Añadir música de fondo (BGM)",
+    "it": "Aggiungi musica di sottofondo (BGM)",
+    "pt": "Adicionar música de fundo (BGM)",
+    "vi": "Thêm nhạc nền (BGM)"
+  },
+  "opt.bgm_note": {
+    "ja": "（音源ファイルを自分で指定します）",
+    "en": "(choose your own audio file)",
+    "de": "(eigene Audiodatei wählen)",
+    "fr": "(choisissez votre propre fichier audio)",
+    "es": "(elige tu propio archivo de audio)",
+    "it": "(scegli il tuo file audio)",
+    "pt": "(escolha seu próprio arquivo de áudio)",
+    "vi": "(tự chọn tệp âm thanh)"
+  },
+  "bgm.notice_title": {
+    "ja": "⚠️ BGMのご利用上の注意（必ずお読みください）",
+    "en": "⚠️ Notes on using BGM (please read)",
+    "de": "⚠️ Hinweise zur BGM-Nutzung (bitte lesen)",
+    "fr": "⚠️ Remarques sur l'utilisation de la BGM (à lire)",
+    "es": "⚠️ Avisos sobre el uso de BGM (léelos)",
+    "it": "⚠️ Avvertenze sull'uso della BGM (da leggere)",
+    "pt": "⚠️ Avisos sobre o uso de BGM (leia)",
+    "vi": "⚠️ Lưu ý khi dùng BGM (vui lòng đọc)"
+  },
+  "bgm.n1": {
+    "ja": "BGMを利用する際は、規約に基づきご自身で配布元ページから直接ダウンロードした音源ファイルをご指定ください（当ツール側で音源の保存・再配布は行いません）。",
+    "en": "When using BGM, please select an audio file that you downloaded yourself, in accordance with its terms, directly from the distributor's page. This tool does not store or redistribute any audio.",
+    "de": "Wählen Sie für BGM bitte eine Audiodatei, die Sie gemäß den Nutzungsbedingungen selbst direkt von der Seite des Anbieters heruntergeladen haben. Dieses Tool speichert oder verbreitet keine Audiodateien.",
+    "fr": "Pour utiliser une BGM, sélectionnez un fichier audio que vous avez téléchargé vous-même, conformément à ses conditions, directement depuis la page du distributeur. Cet outil ne stocke ni ne redistribue aucun son.",
+    "es": "Para usar BGM, selecciona un archivo de audio que hayas descargado tú mismo, según sus términos, directamente desde la página del distribuidor. Esta herramienta no almacena ni redistribuye audio.",
+    "it": "Per usare la BGM, seleziona un file audio che hai scaricato tu stesso, nel rispetto dei termini, direttamente dalla pagina del distributore. Questo strumento non salva né ridistribuisce alcun audio.",
+    "pt": "Para usar BGM, selecione um arquivo de áudio que você mesmo baixou, de acordo com os termos, diretamente da página do distribuidor. Esta ferramenta não armazena nem redistribui áudio.",
+    "vi": "Khi dùng BGM, hãy chọn tệp âm thanh do chính bạn tải trực tiếp từ trang của nhà phân phối theo đúng điều khoản. Công cụ này không lưu hay phân phối lại âm thanh."
+  },
+  "bgm.n2": {
+    "ja": "「コンテンツID登録済み」の楽曲を使用すると、動画投稿サイト等で自動の権利申し立てが発生する場合があります。音源の利用条件の確認や公開時の対応はご自身の責任で行ってください。",
+    "en": "Using a track registered with Content ID may trigger automatic copyright claims on video-sharing sites. Checking the usage terms of the audio and handling publication are your own responsibility.",
+    "de": "Die Verwendung von Titeln, die bei Content ID registriert sind, kann auf Videoplattformen automatische Urheberrechtsansprüche auslösen. Die Prüfung der Nutzungsbedingungen und der Umgang bei der Veröffentlichung liegen in Ihrer Verantwortung.",
+    "fr": "L'utilisation d'un titre enregistré dans Content ID peut entraîner des revendications automatiques de droits d'auteur sur les sites de partage vidéo. La vérification des conditions d'utilisation et la gestion de la publication relèvent de votre responsabilité.",
+    "es": "Usar una pista registrada en Content ID puede provocar reclamaciones automáticas de derechos de autor en sitios de vídeo. Revisar las condiciones de uso y gestionar la publicación es responsabilidad tuya.",
+    "it": "L'uso di un brano registrato in Content ID può causare rivendicazioni automatiche di copyright sui siti di condivisione video. Verificare le condizioni d'uso e gestire la pubblicazione è una tua responsabilità.",
+    "pt": "Usar uma faixa registrada no Content ID pode gerar reivindicações automáticas de direitos autorais em sites de vídeo. Verificar os termos de uso e lidar com a publicação é de sua responsabilidade.",
+    "vi": "Dùng bản nhạc đã đăng ký Content ID có thể bị khiếu nại bản quyền tự động trên các trang chia sẻ video. Việc kiểm tra điều khoản sử dụng và xử lý khi đăng tải là trách nhiệm của bạn."
+  },
+  "bgm.n3": {
+    "ja": "選択した音源ファイルはサーバーへ保存せず、ブラウザのメモリ上で一時的に読み込んで処理します。お使いの端末のメモリ状況やファイルサイズによっては動作が重くなることがあるため、不安定な場合は他のタブを閉じるかページを再読み込みしてお試しください（処理結果や動作による損害等については責任を負いかねます）。",
+    "en": "The selected audio file is not saved to any server; it is loaded temporarily into the browser's memory and processed there. Depending on your device's memory and the file size, it may run slowly. If it becomes unstable, close other tabs or reload the page and try again (we are not responsible for any damage arising from the results or operation).",
+    "de": "Die gewählte Audiodatei wird nicht auf einem Server gespeichert, sondern nur vorübergehend im Browserspeicher geladen und verarbeitet. Je nach Gerätespeicher und Dateigröße kann es langsam laufen. Schließen Sie bei Instabilität andere Tabs oder laden Sie die Seite neu (für Schäden durch Ergebnis oder Betrieb wird keine Haftung übernommen).",
+    "fr": "Le fichier audio choisi n'est pas enregistré sur un serveur ; il est chargé temporairement dans la mémoire du navigateur pour être traité. Selon la mémoire de l'appareil et la taille du fichier, cela peut être lent. En cas d'instabilité, fermez d'autres onglets ou rechargez la page (nous déclinons toute responsabilité pour les dommages liés au résultat ou au fonctionnement).",
+    "es": "El archivo de audio elegido no se guarda en ningún servidor; se carga temporalmente en la memoria del navegador y se procesa allí. Según la memoria del dispositivo y el tamaño del archivo, puede ir lento. Si es inestable, cierra otras pestañas o recarga la página (no nos responsabilizamos de daños derivados del resultado o del funcionamiento).",
+    "it": "Il file audio scelto non viene salvato su alcun server; viene caricato temporaneamente nella memoria del browser ed elaborato lì. In base alla memoria del dispositivo e alla dimensione del file, può risultare lento. Se è instabile, chiudi le altre schede o ricarica la pagina (non siamo responsabili per danni derivanti dal risultato o dal funzionamento).",
+    "pt": "O arquivo de áudio escolhido não é salvo em nenhum servidor; ele é carregado temporariamente na memória do navegador e processado ali. Dependendo da memória do dispositivo e do tamanho do arquivo, pode ficar lento. Se instável, feche outras abas ou recarregue a página (não nos responsabilizamos por danos decorrentes do resultado ou da operação).",
+    "vi": "Tệp âm thanh đã chọn không được lưu lên máy chủ; nó chỉ được tải tạm vào bộ nhớ của trình duyệt để xử lý. Tùy bộ nhớ thiết bị và dung lượng tệp, máy có thể chạy chậm. Nếu không ổn định, hãy đóng các tab khác hoặc tải lại trang rồi thử lại (chúng tôi không chịu trách nhiệm về thiệt hại phát sinh từ kết quả hoặc hoạt động)."
+  },
+  "bgm.fade_note": {
+    "ja": "※BGMは動画の終わりに約3秒かけてフェードアウトします。音源が動画より短い場合はくり返し再生します。",
+    "en": "※ BGM fades out over about 3 seconds at the end of the video. If the audio is shorter than the video, it loops.",
+    "de": "※ Die BGM blendet am Videoende über ca. 3 Sekunden aus. Ist die Audiodatei kürzer als das Video, wird sie wiederholt.",
+    "fr": "※ La BGM s'estompe sur environ 3 secondes à la fin de la vidéo. Si le fichier est plus court que la vidéo, il boucle.",
+    "es": "※ La BGM se desvanece durante unos 3 segundos al final del video. Si el audio es más corto que el video, se repite.",
+    "it": "※ La BGM sfuma in circa 3 secondi alla fine del video. Se l'audio è più breve del video, viene ripetuto.",
+    "pt": "※ A BGM some em cerca de 3 segundos no fim do vídeo. Se o áudio for mais curto que o vídeo, ele se repete.",
+    "vi": "※ BGM sẽ nhỏ dần trong khoảng 3 giây ở cuối video. Nếu âm thanh ngắn hơn video, nó sẽ lặp lại."
+  },
+  "bgm.pick": {
+    "ja": "🎵 BGMファイルを選ぶ",
+    "en": "🎵 Choose BGM file",
+    "de": "🎵 BGM-Datei wählen",
+    "fr": "🎵 Choisir le fichier BGM",
+    "es": "🎵 Elegir archivo BGM",
+    "it": "🎵 Scegli il file BGM",
+    "pt": "🎵 Escolher arquivo BGM",
+    "vi": "🎵 Chọn tệp BGM"
+  },
+  "bgm.none": {
+    "ja": "ファイル未選択",
+    "en": "No file selected",
+    "de": "Keine Datei gewählt",
+    "fr": "Aucun fichier sélectionné",
+    "es": "Ningún archivo seleccionado",
+    "it": "Nessun file selezionato",
+    "pt": "Nenhum arquivo selecionado",
+    "vi": "Chưa chọn tệp"
+  },
+  "bgm.vol": {
+    "ja": "BGMの音量",
+    "en": "BGM volume",
+    "de": "BGM-Lautstärke",
+    "fr": "Volume de la BGM",
+    "es": "Volumen de la BGM",
+    "it": "Volume della BGM",
+    "pt": "Volume da BGM",
+    "vi": "Âm lượng BGM"
+  },
+  "bgm.ack": {
+    "ja": "上記の注意事項を読み、同意しました",
+    "en": "I have read and agree to the notes above",
+    "de": "Ich habe die obigen Hinweise gelesen und stimme zu",
+    "fr": "J'ai lu et j'accepte les remarques ci-dessus",
+    "es": "He leído y acepto los avisos anteriores",
+    "it": "Ho letto e accetto le avvertenze sopra",
+    "pt": "Li e concordo com os avisos acima",
+    "vi": "Tôi đã đọc và đồng ý với các lưu ý trên"
+  },
+  "bgm.err_nofile": {
+    "ja": "BGMのファイルを選んでください。",
+    "en": "Please choose a BGM file.",
+    "de": "Bitte wählen Sie eine BGM-Datei.",
+    "fr": "Veuillez choisir un fichier BGM.",
+    "es": "Elige un archivo BGM.",
+    "it": "Scegli un file BGM.",
+    "pt": "Escolha um arquivo BGM.",
+    "vi": "Vui lòng chọn tệp BGM."
+  },
+  "bgm.err_ack": {
+    "ja": "BGMの注意事項を確認し、チェックを入れてください。",
+    "en": "Please read the BGM notes and tick the checkbox.",
+    "de": "Bitte lesen Sie die BGM-Hinweise und setzen Sie das Häkchen.",
+    "fr": "Veuillez lire les remarques sur la BGM et cocher la case.",
+    "es": "Lee los avisos de BGM y marca la casilla.",
+    "it": "Leggi le avvertenze sulla BGM e spunta la casella.",
+    "pt": "Leia os avisos da BGM e marque a caixa.",
+    "vi": "Vui lòng đọc lưu ý về BGM và đánh dấu vào ô."
+  },
+  "bgm.err_decode": {
+    "ja": "BGMファイルを読み込めませんでした。別の形式（MP3・M4A・WAVなど）でお試しください。",
+    "en": "Could not read the BGM file. Please try another format (MP3, M4A, WAV, etc.).",
+    "de": "Die BGM-Datei konnte nicht gelesen werden. Bitte versuchen Sie ein anderes Format (MP3, M4A, WAV usw.).",
+    "fr": "Impossible de lire le fichier BGM. Essayez un autre format (MP3, M4A, WAV, etc.).",
+    "es": "No se pudo leer el archivo BGM. Prueba otro formato (MP3, M4A, WAV, etc.).",
+    "it": "Impossibile leggere il file BGM. Prova un altro formato (MP3, M4A, WAV, ecc.).",
+    "pt": "Não foi possível ler o arquivo BGM. Tente outro formato (MP3, M4A, WAV etc.).",
+    "vi": "Không đọc được tệp BGM. Hãy thử định dạng khác (MP3, M4A, WAV, v.v.)."
+  },
+  "bgm.err_big": {
+    "ja": "BGMファイルが大きすぎます（上限60MB）。サイズの小さいファイルをご指定ください。",
+    "en": "The BGM file is too large (limit 60 MB). Please choose a smaller file.",
+    "de": "Die BGM-Datei ist zu groß (Limit 60 MB). Bitte wählen Sie eine kleinere Datei.",
+    "fr": "Le fichier BGM est trop volumineux (limite 60 Mo). Choisissez un fichier plus petit.",
+    "es": "El archivo BGM es demasiado grande (límite 60 MB). Elige uno más pequeño.",
+    "it": "Il file BGM è troppo grande (limite 60 MB). Scegli un file più piccolo.",
+    "pt": "O arquivo BGM é grande demais (limite 60 MB). Escolha um arquivo menor.",
+    "vi": "Tệp BGM quá lớn (tối đa 60 MB). Hãy chọn tệp nhỏ hơn."
+  },
+  "bgm.err_noac": {
+    "ja": "このブラウザではBGMの合成に対応していません。",
+    "en": "This browser does not support mixing BGM.",
+    "de": "Dieser Browser unterstützt das Mischen von BGM nicht.",
+    "fr": "Ce navigateur ne permet pas de mixer la BGM.",
+    "es": "Este navegador no admite la mezcla de BGM.",
+    "it": "Questo browser non supporta il mix della BGM.",
+    "pt": "Este navegador não suporta a mixagem de BGM.",
+    "vi": "Trình duyệt này không hỗ trợ ghép BGM."
+  },
+  "bgm.loading": {
+    "ja": "BGMを読み込み中…",
+    "en": "Loading BGM…",
+    "de": "BGM wird geladen…",
+    "fr": "Chargement de la BGM…",
+    "es": "Cargando BGM…",
+    "it": "Caricamento BGM…",
+    "pt": "Carregando BGM…",
+    "vi": "Đang tải BGM…"
   }
 }

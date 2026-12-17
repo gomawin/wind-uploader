@@ -96,6 +96,13 @@ button.spstick{position:sticky;bottom:10px;background:var(--card);box-shadow:0 2
 .ask p{margin:0 0 4px;font-weight:600}
 label.opt{display:block;margin:8px 0 0;font-size:.95rem}
 label.opt input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+.audsel{margin-top:10px}.audsel label{display:block;font-size:.95rem;margin-bottom:4px}
+.bgmbox{border:1px solid var(--bd);border-radius:10px;padding:10px;margin-top:8px}
+.bgmbox details{border:1px solid #e0a030;border-radius:8px;padding:8px 10px;background:rgba(224,160,48,.10)}
+.bgmbox summary{font-weight:700;font-size:.92rem;cursor:pointer;list-style-position:inside}
+.bgmbox details p{margin:8px 0 0;font-size:.82rem;line-height:1.6}
+.bgmbox input[type=range]{width:100%;margin:6px 0 0;padding:0}
+#bgmName{margin-top:6px;word-break:break-all}
 .tsbox{margin-top:6px}
 .tsstat{margin-top:10px;padding:8px 10px;border:1px dashed var(--bd);border-radius:8px;line-height:1.5}
 .tsstat.ok{border-color:#2e9e5b;border-style:solid}
@@ -180,6 +187,30 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
   <label class="opt"><input type="checkbox" id="stab" checked><span data-i18n="opt.stab">手ブレ補正する</span><span class="mut" data-i18n="opt.stab_note">（画面の端が約9%ずつ切れます）</span></label>
   <label class="opt"><input type="checkbox" id="blurface" checked><span data-i18n="opt.blurface">人の顔をぼかす</span><span class="mut" data-i18n="opt.blurface_note">（ネット接続が必要です。時間がかかります）</span></label>
   <div id="faceStatus" class="mut"></div>
+
+  <div class="audsel">
+    <label for="audioMode" data-i18n="opt.audio_label">動画の音</label>
+    <select id="audioMode">
+      <option value="keep" data-i18n="opt.audio_keep">元の音を残す</option>
+      <option value="mute" data-i18n="opt.audio_mute">音を消す（無音）</option>
+    </select>
+  </div>
+  <label class="opt"><input type="checkbox" id="bgmOn"><span data-i18n="opt.bgm">BGMを追加する</span><span class="mut" data-i18n="opt.bgm_note">（音源ファイルを自分で指定します）</span></label>
+  <div id="bgmBox" class="bgmbox hide">
+    <details id="bgmNotice" open>
+      <summary data-i18n="bgm.notice_title">⚠️ BGMのご利用上の注意（必ずお読みください）</summary>
+      <p data-i18n="bgm.n1">BGMを利用する際は、規約に基づきご自身で配布元ページから直接ダウンロードした音源ファイルをご指定ください（当ツール側で音源の保存・再配布は行いません）。</p>
+      <p data-i18n="bgm.n2">「コンテンツID登録済み」の楽曲を使用すると、動画投稿サイト等で自動の権利申し立てが発生する場合があります。音源の利用条件の確認や公開時の対応はご自身の責任で行ってください。</p>
+      <p data-i18n="bgm.n3">選択した音源ファイルはサーバーへ保存せず、ブラウザのメモリ上で一時的に読み込んで処理します。お使いの端末のメモリ状況やファイルサイズによっては動作が重くなることがあるため、不安定な場合は他のタブを閉じるかページを再読み込みしてお試しください（処理結果や動作による損害等については責任を負いかねます）。</p>
+    </details>
+    <label class="opt"><input type="checkbox" id="bgmAck"><span data-i18n="bgm.ack">上記の注意事項を読み、同意しました</span></label>
+    <input type="file" id="bgmFile" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0" aria-hidden="true">
+    <label for="bgmFile" class="btn" style="cursor:pointer" data-i18n="bgm.pick">🎵 BGMファイルを選ぶ</label>
+    <div id="bgmName" class="mut" data-i18n="bgm.none">ファイル未選択</div>
+    <p class="mut" style="margin:10px 0 0"><b data-i18n="bgm.vol">BGMの音量</b> <span id="bgmVolVal">50</span>%</p>
+    <input type="range" id="bgmVol" min="0" max="100" step="5" value="50">
+    <p class="mut" style="margin:8px 0 0" data-i18n="bgm.fade_note">※BGMは動画の終わりに約3秒かけてフェードアウトします。音源が動画より短い場合はくり返し再生します。</p>
+  </div>
 </div>
 
 <div class="card" id="sec2Card">
@@ -2073,22 +2104,49 @@ function graphCanvas(gw, lim, banner) {
 }
 
 let ac, an;
-function prepAudio(v) {
+function prepAudio(v, keep) {
   try {
     if (!ac) { const AC = window.AudioContext || window.webkitAudioContext; ac = new AC(); an = ac.createMediaElementSource(v); }
     ac.resume();
     const dst = ac.createMediaStreamDestination();
-    an.disconnect(); an.connect(dst);
+    an.disconnect(); if (keep) an.connect(dst);
     return dst;
   } catch (e) { return null; }
+}
+
+// BGM: the chosen file is only decoded into memory (never stored or uploaded)
+const BGM_MAX_BYTES = 60 * 1024 * 1024, BGM_FADE_SEC = 3;
+async function loadBgm() {
+  const f = $("bgmFile").files && $("bgmFile").files[0];
+  if (!f) throw new Error(t("bgm.err_nofile", "BGMのファイルを選んでください。"));
+  if (f.size > BGM_MAX_BYTES) throw new Error(t("bgm.err_big", "BGMファイルが大きすぎます（上限60MB）。"));
+  if (!ac) throw new Error(t("bgm.err_noac", "このブラウザではBGMの合成に対応していません。"));
+  try {
+    const ab = await f.arrayBuffer();
+    const buf = await new Promise((res, rej) => { const p = ac.decodeAudioData(ab, res, rej); if (p && p.catch) p.catch(rej); });
+    return { buf, vol: Math.max(0, Math.min(1, (+$("bgmVol").value || 0) / 100)) };
+  } catch (e) { throw new Error(t("bgm.err_decode", "BGMファイルを読み込めませんでした。")); }
 }
 
 $("ok").onclick = async () => {
   if (!clips.length) return;
   M = getMeta();
   if (!M.sp || !isAllowedSpot(M.sp)) return;
-  const dst = prepAudio($("src"));
+  const keepAudio = $("audioMode").value !== "mute";
+  const useBgm = $("bgmOn").checked;
+  if (useBgm) {
+    if (!$("bgmFile").files || !$("bgmFile").files[0]) { alert(t("bgm.err_nofile", "BGMのファイルを選んでください。")); return; }
+    if (!$("bgmAck").checked) { alert(t("bgm.err_ack", "BGMの注意事項を確認し、チェックを入れてください。")); $("bgmNotice").open = true; $("bgmBox").scrollIntoView({ block: "center" }); return; }
+  }
+  const dst0 = prepAudio($("src"), keepAudio);
+  const dst = (keepAudio || useBgm) ? dst0 : null;
   $("ok").disabled = true; $("result").hidden = true; $("work").hidden = false;
+  let bgm = null;
+  if (useBgm) {
+    $("state").textContent = t("bgm.loading", "BGMを読み込み中…");
+    try { bgm = await loadBgm(); }
+    catch (e) { alert(e.message); $("ok").disabled = false; $("work").hidden = true; return; }
+  }
   let fd = null;
   if ($("blurface").checked) {
     $("state").textContent = t("work.default", "Processing…");
@@ -2101,7 +2159,8 @@ $("ok").onclick = async () => {
     catch (e) { tracks = null; if (!confirm("Continue without face blur?")) { $("ok").disabled = false; $("work").hidden = true; return; } }
   }
   $("state").textContent = `${t("work.default", "Processing…")} 0%`;
-  try { await burn(dst, tracks); } catch (e) { alert(e.message); $("ok").disabled = false; $("work").hidden = true; return; }
+  try { await burn(dst, tracks, bgm); } catch (e) { bgm = null; alert(e.message); $("ok").disabled = false; $("work").hidden = true; return; }
+  bgm = null; // release decoded BGM from memory
   $("ok").disabled = false; $("work").hidden = true;
   showResult();
 };
@@ -2488,7 +2547,7 @@ function makeEndCard(W, H, cw) {
   return { cv, h };
 }
 
-async function burn(dst, faceTracks) {
+async function burn(dst, faceTracks, bgm) {
   if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream)
     throw new Error("MediaRecorder unsupported");
   const v = $("src");
@@ -2706,6 +2765,14 @@ async function burn(dst, faceTracks) {
     requestAnimationFrame(loop);
   };
   rec.start(1000); t0 = performance.now(); loop();
+  let bgmSrc = null, bgmGain = null;
+  if (bgm && dst && ac) {
+    try {
+      bgmSrc = ac.createBufferSource(); bgmSrc.buffer = bgm.buf; bgmSrc.loop = true;
+      bgmGain = ac.createGain(); bgmGain.gain.value = bgm.vol;
+      bgmSrc.connect(bgmGain); bgmGain.connect(dst); bgmSrc.start();
+    } catch (e) { bgmSrc = bgmGain = null; }
+  }
 
   await sleep(INTRO_SEC * 1000);
   for (let i = 0; i < clips.length; i++) {
@@ -2733,11 +2800,21 @@ async function burn(dst, faceTracks) {
     S.mode = "snap";
   }
   v.onended = null; v.pause();
-  if (nData) { gStart = (performance.now() - t0) / 1000; await sleep(graphTotal * 1000); }
+  const endIn = nData ? graphTotal : 0;
+  const holdSec = bgmGain ? Math.max(endIn, BGM_FADE_SEC) : endIn; // keep the last frame long enough for the fade-out
+  if (bgmGain) {
+    const now = ac.currentTime, fs = Math.min(BGM_FADE_SEC, holdSec), g = bgmGain.gain;
+    g.cancelScheduledValues(now);
+    g.setValueAtTime(bgm.vol, now + holdSec - fs);
+    g.linearRampToValueAtTime(0, now + holdSec);
+  }
+  if (nData) gStart = (performance.now() - t0) / 1000;
+  if (holdSec > 0) await sleep(holdSec * 1000);
   alive = false;
   render(nData ? gStart + graphTotal : tClips);
   await sleep(200);
   rec.stop(); await stopped;
+  try { if (bgmSrc) { bgmSrc.stop(); bgmSrc.disconnect(); bgmGain.disconnect(); } } catch (e) {}
   try { if (wl) wl.release(); } catch (e) {}
   blob = new Blob(chunks, { type: rec.mimeType || "video/webm" });
   diag = { stabOn: !!stab, stab: stab ? Object.assign({}, stab.stats) : null, faceOn, face: faceOn ? Object.assign({}, faceScan || {}, fcount) : null };
@@ -2923,6 +3000,26 @@ async function upload() {
   const v = lsGet("wl_" + id); if (v !== null) $(id).checked = v === "1";
   $(id).addEventListener("change", () => { lsSet("wl_" + id, $(id).checked ? "1" : "0"); if (id === "blurface") prepFace(); });
 });
+
+{
+  const am = lsGet("wl_audioMode"); if (am === "keep" || am === "mute") $("audioMode").value = am;
+  $("audioMode").addEventListener("change", () => lsSet("wl_audioMode", $("audioMode").value));
+  const bv = lsGet("wl_bgmVol"); if (bv !== null && !isNaN(+bv)) $("bgmVol").value = Math.max(0, Math.min(100, +bv));
+  const showVol = () => { $("bgmVolVal").textContent = $("bgmVol").value; };
+  showVol();
+  $("bgmVol").addEventListener("input", () => { showVol(); lsSet("wl_bgmVol", $("bgmVol").value); });
+  $("bgmOn").addEventListener("change", () => {
+    const on = $("bgmOn").checked;
+    $("bgmBox").classList.toggle("hide", !on);
+    if (on) { $("bgmNotice").open = true; $("bgmBox").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    else { $("bgmAck").checked = false; }
+  });
+  $("bgmFile").addEventListener("change", () => {
+    const f = $("bgmFile").files && $("bgmFile").files[0], n = $("bgmName");
+    if (f) { n.removeAttribute("data-i18n"); n.textContent = `${f.name} (${(f.size / 1048576).toFixed(1)}MB)`; }
+    else { n.setAttribute("data-i18n", "bgm.none"); n.textContent = t("bgm.none", "ファイル未選択"); }
+  });
+}
 
 $("langSelect").addEventListener("change", e => {
   const next = e.target.value;
