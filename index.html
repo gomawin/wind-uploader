@@ -204,8 +204,8 @@ a.logbtn{display:block;padding:12px;border:1px solid var(--ac);border-radius:10p
       <p data-i18n="bgm.n3">選択した音源ファイルはサーバーへ保存せず、ブラウザのメモリ上で一時的に読み込んで処理します。お使いの端末のメモリ状況やファイルサイズによっては動作が重くなることがあるため、不安定な場合は他のタブを閉じるかページを再読み込みしてお試しください（処理結果や動作による損害等については責任を負いかねます）。</p>
     </details>
     <label class="opt"><input type="checkbox" id="bgmAck"><span data-i18n="bgm.ack">上記の注意事項を読み、同意しました</span></label>
-    <input type="file" id="bgmFile" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0" aria-hidden="true">
-    <label for="bgmFile" class="btn" style="cursor:pointer" data-i18n="bgm.pick">🎵 BGMファイルを選ぶ</label>
+    <input type="file" id="bgmFile" disabled accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0" aria-hidden="true">
+    <label for="bgmFile" id="bgmPick" class="btn" style="opacity:.45;pointer-events:none;cursor:not-allowed" aria-disabled="true" data-i18n="bgm.pick">🎵 BGMファイルを選ぶ</label>
     <div id="bgmName" class="mut" data-i18n="bgm.none">ファイル未選択</div>
     <p class="mut" style="margin:10px 0 0"><b data-i18n="bgm.vol">BGMの音量</b> <span id="bgmVolVal">50</span>%</p>
     <input type="range" id="bgmVol" min="0" max="100" step="5" value="50">
@@ -3017,8 +3017,19 @@ async function upload() {
     const on = $("bgmOn").checked;
     $("bgmBox").classList.toggle("hide", !on);
     if (on) { $("bgmNotice").open = true; $("bgmBox").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
-    else { $("bgmAck").checked = false; }
+    else { $("bgmAck").checked = false; syncAck(); }
   });
+  // BGM file picker is usable only after the notes are acknowledged
+  const syncAck = () => {
+    const ok = $("bgmAck").checked, pick = $("bgmPick");
+    $("bgmFile").disabled = !ok;
+    pick.style.opacity = ok ? "" : ".45";
+    pick.style.pointerEvents = ok ? "" : "none";
+    pick.style.cursor = ok ? "pointer" : "not-allowed";
+    pick.setAttribute("aria-disabled", ok ? "false" : "true");
+  };
+  $("bgmAck").addEventListener("change", syncAck);
+  syncAck();
   $("bgmFile").addEventListener("change", () => {
     const f = $("bgmFile").files && $("bgmFile").files[0], n = $("bgmName");
     if (f) { n.removeAttribute("data-i18n"); n.textContent = `${f.name} (${(f.size / 1048576).toFixed(1)}MB)`; }
