@@ -144,6 +144,12 @@ button.sp.on .spsub,button.sp.on .spcnt{color:rgba(255,255,255,.85)}
   display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1.2;text-align:left;
 }
 .badge-spot small{font-size:.68rem;font-weight:400;opacity:.88}
+.badge-map{
+  background:var(--subbg);color:var(--ac);border:1px solid var(--ac);
+  padding:4px 9px;border-radius:999px;font-size:.76rem;font-weight:700;
+  text-decoration:none;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
+}
+.badge-map:hover{background:var(--ac);color:#fff}
 .badge-nick{background:var(--subbg);color:var(--fg);border:1px solid var(--bd);padding:2px 8px;border-radius:999px;font-size:.78rem;cursor:pointer}
 .log-note{margin:0;font-size:.86rem;white-space:pre-wrap;background:var(--subbg);padding:7px 9px;border-radius:7px;line-height:1.45}
 
@@ -623,6 +629,16 @@ const BUILTIN_I18N = {
   "pt": "Desconhecido",
   "vi": "Không rõ"
  },
+ "log.map_link": {
+  "ja": "Google Map",
+  "en": "Google Map",
+  "de": "Google Map",
+  "fr": "Google Map",
+  "es": "Google Map",
+  "it": "Google Map",
+  "pt": "Google Map",
+  "vi": "Google Map"
+ },
  "log.anon": {
   "ja": "匿名",
   "en": "Anonymous",
@@ -970,7 +986,6 @@ const SPOTS_URLS = [
 ];
 
 const HRS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
-// l = m/s、kn = ノット（index.htmlと同じ区分）
 const LV = {
   w: { l: "0", kn: "0", c: "#FFFFFF" },
   b: { l: "0-4", kn: "0-8", c: "#378ADD" },
@@ -996,9 +1011,9 @@ const isYmd = s => /^\d{4}-\d{2}-\d{2}$/.test(s || "");
 
 let ALL_LOGS = [];
 let FILTERED_LOGS = [];
-let SPOT_META = new Map();   // 名前 / id → メタ情報
-let SPOT_CANDS = [];         // ログに登場するスポット候補
-let fSpotVal = "";           // 選択中のスポット名
+let SPOT_META = new Map();
+let SPOT_CANDS = [];
+let fSpotVal = "";
 let RENDER_LIMIT = 30;
 const PAGE_STEP = 30;
 const MAX_SPOT_ITEMS = 80;
@@ -1010,7 +1025,6 @@ function normText(s) {
     .toLowerCase()
     .trim();
 }
-// index.htmlと同じ検索用正規化（アクセント除去・ベトナム語đ対応）
 function normalizeSearchText(str) {
   return String(str || "")
     .normalize("NFKC")
@@ -1041,6 +1055,25 @@ function pickFirstString(obj, keys) {
   }
   return "";
 }
+function parseCoord(val) {
+  if (typeof val === "number" && Number.isFinite(val)) return val;
+  if (typeof val === "string" && val.trim() !== "") {
+    const n = Number(val.trim());
+    if (Number.isFinite(n)) return n;
+  }
+  return null;
+}
+function extractLatLng(obj) {
+  if (!obj || typeof obj !== "object") return { lat: null, lng: null };
+  const latRaw = obj.lat ?? obj.latitude ?? obj.coords?.lat ?? obj.location?.lat ?? null;
+  const lngRaw = obj.lon ?? obj.lng ?? obj.longitude ?? obj.coords?.lon ?? obj.coords?.lng ?? obj.location?.lon ?? obj.location?.lng ?? null;
+  const lat = parseCoord(latRaw);
+  const lng = parseCoord(lngRaw);
+  if (lat !== null && lng !== null && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
+    return { lat, lng };
+  }
+  return { lat: null, lng: null };
+}
 function collectStrings(val, out) {
   if (!val) return;
   if (typeof val === "string" || typeof val === "number") {
@@ -1061,7 +1094,7 @@ function cleanCommentText(rawNote) {
   return String(rawNote)
     .split(/\r?\n/)
     .map(line => line.replace(/^\s*(?:\d+\s*[\.\)]\s*)?\d{1,2}:\d{2}\s*clip\s*[:：]\s*/i, "").trim())
-    .map(line => line.replace(/(\d{1,2}:\d{2})\s*clip\b/gi, "This Moment · $1"))   // 旧形式「07:44 clip」→新形式
+    .map(line => line.replace(/(\d{1,2}:\d{2})\s*clip\b/gi, "This Moment · $1"))
     .filter(Boolean)
     .join("\n");
 }
@@ -1105,7 +1138,7 @@ async function fetchFirstOk(urls) {
   throw new Error(lastErr);
 }
 
-/* spots.json → SPOT_META（index.htmlの parseSportsJson と同じ考え方：名前＋英語名＋全文字列を検索対象に） */
+/* spots.json → SPOT_META（名前・英語名・検索文字列・緯度経度） */
 async function loadSpots() {
   SPOT_META = new Map();
   try {
@@ -1114,6 +1147,7 @@ async function loadSpots() {
     const items = Array.isArray(data) ? data : (data.spots || data.data || []);
     for (const item of items) {
       let name = "", id = "", idEn = "", enLabel = "", localLabel = "", subLabel = "";
+      let coords = { lat: null, lng: null };
       const tokens = [];
       if (typeof item === "string") {
         name = item.trim();
@@ -1130,18 +1164,27 @@ async function loadSpots() {
         localLabel = pickFirstString(item, ["local", "name_local", "local_name", "native", "nameLocal", "現地語"]);
         const alt = enLabel || localLabel || pickFirstString(item, ["region", "country"]);
         if (alt && alt !== name) subLabel = alt;
+        coords = extractLatLng(item);
         collectStrings(item, tokens);
         if (idEn) tokens.push(idEn);
       }
       if (!name) continue;
-      const meta = { name, id: id || name, sub: subLabel, en: enLabel, norm: normalizeSearchText(tokens.join(" ")) };
+      const meta = {
+        name,
+        id: id || name,
+        sub: subLabel,
+        en: enLabel,
+        lat: coords.lat,
+        lng: coords.lng,
+        norm: normalizeSearchText(tokens.join(" "))
+      };
       SPOT_META.set(name, meta);
       if (id) SPOT_META.set(id, meta);
     }
   } catch (e) {}
 }
 
-/* ログ1件 → スポット名・英語名(sub)・検索用文字列 */
+/* ログ1件 → スポット名・英語名(sub)・検索用文字列・緯度経度 */
 function spotInfo(r) {
   const byId = r.spot_id ? SPOT_META.get(r.spot_id) : null;
   const name = r.spot_name || (byId && byId.name) || r.spot_id || "";
@@ -1151,8 +1194,16 @@ function spotInfo(r) {
     const en = idToEnglish(r.spot_id);
     if (en && en !== name) sub = en;
   }
+  const recCoords = extractLatLng(r);
+  const lat = recCoords.lat !== null ? recCoords.lat : (meta ? meta.lat : null);
+  const lng = recCoords.lng !== null ? recCoords.lng : (meta ? meta.lng : null);
   const norm = normalizeSearchText([meta ? meta.norm : "", name, r.spot_id || "", sub].join(" "));
-  return { name, sub, norm };
+  return { name, sub, norm, lat, lng };
+}
+
+function googleMapUrl(lat, lng) {
+  if (lat === null || lng === null) return "";
+  return `https://www.google.com/maps?q=${encodeURIComponent(`${lat},${lng}`)}`;
 }
 
 function parseJsonl(text) {
@@ -1193,7 +1244,6 @@ function populateFilterOptions() {
   $("nickList").innerHTML = sortedNicks.map(n => `<option value="${escapeHtml(n)}">`).join("");
 }
 
-/* スポット検索リスト（名前＋英語名を表示） */
 function renderSpotPick() {
   const box = $("spotPick");
   const inp = $("fSpotSearch");
@@ -1242,7 +1292,7 @@ function syncUIToUrlParams() {
   const to = $("fTo").value.trim();
   const nick = $("fNick").value.trim();
   if (from) p.set("from", from);
-  if (to !== todayStr()) p.set("to", to);   // 既定(今日)のときはURLに出さない。空＝上限なし
+  if (to !== todayStr()) p.set("to", to);
   if (nick) p.set("nick", nick);
   if (fSpotVal) p.set("spot", fSpotVal);
   const lg = new URLSearchParams(location.search).get("lang");
@@ -1356,14 +1406,14 @@ async function hydrateOgpThumbnails() {
   }
 }
 
-/* ===== コメント翻訳（ブラウザ内蔵の Translator / LanguageDetector API を使用。非対応ブラウザは外部翻訳リンクにフォールバック） ===== */
+/* ===== コメント翻訳 ===== */
 const LS_AUTOTR = "wl_autotr";
 const HAS_TRANSLATOR = typeof self.Translator !== "undefined";
 const HAS_DETECTOR = typeof self.LanguageDetector !== "undefined";
 let RENDER_TOKEN = 0;
 let TR_DETECTOR = null;
-const TR_CACHE = new Map();       // "src>dst|text" → 訳文
-const TR_ENGINES = new Map();     // "src>dst" → Translator
+const TR_CACHE = new Map();
+const TR_ENGINES = new Map();
 
 function heuristicLang(text) {
   if (/[\u3040-\u30ff]/.test(text)) return "ja";
@@ -1405,7 +1455,7 @@ async function translateNote(wrap, forceShow) {
   const btn = wrap.querySelector("[data-tr]");
   const out = wrap.querySelector(".log-note-tr");
   if (!btn || !out) return;
-  if (!forceShow && !out.classList.contains("hide")) {          // 表示中 → 閉じる
+  if (!forceShow && !out.classList.contains("hide")) {
     out.classList.add("hide");
     btn.textContent = t("log.tr_btn", "Translate");
     return;
@@ -1437,7 +1487,6 @@ async function translateNote(wrap, forceShow) {
       ? t("log.tr_btn", "Translate") : t("log.tr_hide", "Hide translation");
   }
 }
-// 描画後：コメントの言語を判定し、自分の言語と違うものだけに翻訳ボタンを出す
 async function setupNoteTranslation(token) {
   if (!HAS_TRANSLATOR) return;
   const auto = $("autoTr").checked;
@@ -1446,7 +1495,7 @@ async function setupNoteTranslation(token) {
     const text = wrap.querySelector(".ntxt").textContent;
     const src = await detectLang(text);
     if (token !== RENDER_TOKEN) return;
-    if (src && src === curLang) continue;                       // すでに自分の言語
+    if (src && src === curLang) continue;
     wrap.querySelector(".tr-row").classList.remove("hide");
     if (auto) await translateNote(wrap, true);
   }
@@ -1470,10 +1519,15 @@ function renderLogs() {
   const unitCap = escapeHtml(t("log.unit_cap", "kn / m/s"));
   const tblAria = escapeHtml(t("log.table_aria", ""));
   const viewMedia = escapeHtml(t("log.view_media", ""));
+  const mapLabel = escapeHtml(t("log.map_link", "Google Map"));
 
   $("logList").innerHTML = slice.map(r => {
     const si = spotInfo(r);
     const sp = si.name || t("log.unknown_spot", "?");
+    const mapHref = googleMapUrl(si.lat, si.lng);
+    const mapLinkHtml = mapHref
+      ? `<a class="badge-map" href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${sp} (${si.lat}, ${si.lng})`)}">🗺️ ${mapLabel} ↗</a>`
+      : "";
     const nick = (r.author && r.author.name) ? r.author.name : t("log.anon", "Anonymous");
     const hm = formatHm(r.shot_hm);
     const obs = r.obs || {};
@@ -1542,6 +1596,7 @@ function renderLogs() {
           <div class="log-title">
             <span class="badge-date">${escapeHtml(formatDateLocal(r.date))}${hm ? ` <small class="mut">${escapeHtml(hm)}</small>` : ""}</span>
             <button type="button" class="badge-spot" data-set-spot="${escapeHtml(si.name)}"><span>${escapeHtml(sp)}</span>${si.sub ? `<small>${escapeHtml(si.sub)}</small>` : ""}</button>
+            ${mapLinkHtml}
             <button type="button" class="badge-nick" data-set-nick="${escapeHtml(nick)}">👤 ${escapeHtml(nick)}</button>
           </div>
         </div>
@@ -1566,7 +1621,6 @@ function renderLogs() {
   setupNoteTranslation(++RENDER_TOKEN);
 }
 
-/* 言語変更時：静的テキスト＋動的描画をまとめて更新 */
 function rerenderAll() {
   applyI18nToDOM();
   renderLegend();
@@ -1654,7 +1708,6 @@ $("logList").addEventListener("click", e => {
 
 window.addEventListener("popstate", () => { readUrlParamsToUI(); applyFilters(true); });
 
-// 言語切替（index.htmlと共通の localStorage キー wl_lang に保存）
 $("langSelect").addEventListener("change", e => {
   const next = e.target.value;
   if (!SUPPORTED_LANGS.includes(next)) return;
@@ -1662,7 +1715,6 @@ $("langSelect").addEventListener("change", e => {
   lsSet(LS_LANG, next);
   rerenderAll();
 });
-// 別タブ（index.html）で言語が変わったらこちらも追従
 window.addEventListener("storage", e => {
   if (e.key !== LS_LANG || !e.newValue || !SUPPORTED_LANGS.includes(e.newValue) || e.newValue === curLang) return;
   curLang = e.newValue;
@@ -1686,7 +1738,6 @@ async function init() {
 $("btnReload").onclick = init;
 $("btnBannerReload").onclick = init;
 
-// 初期表示：まず内蔵辞書で即描画 → i18n.json を読めたら反映
 applyI18nToDOM();
 renderLegend();
 $("fTo").value = todayStr();
