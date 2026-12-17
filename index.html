@@ -2109,7 +2109,12 @@ function prepAudio(v, keep) {
     if (!ac) { const AC = window.AudioContext || window.webkitAudioContext; ac = new AC(); an = ac.createMediaElementSource(v); }
     ac.resume();
     const dst = ac.createMediaStreamDestination();
-    an.disconnect(); if (keep) an.connect(dst);
+    an.disconnect();
+    // Always keep the media element's audio "pulled" by the graph (muted = gain 0).
+    // An unconnected MediaElementSource can stall video playback, which froze the output.
+    const mg = ac.createGain(); mg.gain.value = keep ? 1 : 0;
+    an.connect(mg); mg.connect(dst);
+    if (!keep) mg.connect(ac.destination); // silent, just keeps the pipeline running
     return dst;
   } catch (e) { return null; }
 }
