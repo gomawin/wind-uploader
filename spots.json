@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated": "2026-12-08",
- "count": 3753,
+ "updated": "2026-12-18",
+ "count": 3800,
  "spots": [
   {
    "id": "jolly_beach_aq",
@@ -33781,103 +33781,427 @@
    "lon": 107.184
   },
   {
-    "id": "hookipa_maui",
-    "name": "Ho'okipa Beach Park",
-    "display": "Ho'okipa Beach Park（ハワイ・マウイ島・ウィンド/ウィング）",
-    "country": "US",
-    "tz": "Pacific/Honolulu",
-    "lat": 20.935,
-    "lon": -156.356
+   "id": "hookipa_maui",
+   "name": "Ho'okipa Beach Park",
+   "display": "Ho'okipa Beach Park（ハワイ・マウイ島・ウィンド/ウィング）",
+   "country": "US",
+   "tz": "Pacific/Honolulu",
+   "lat": 20.935,
+   "lon": -156.356
   },
   {
-    "id": "kanaha_beach_maui",
-    "name": "Kanaha Beach Park",
-    "display": "Kanaha Beach Park（ハワイ・マウイ島・カフルイ）",
-    "country": "US",
-    "tz": "Pacific/Honolulu",
-    "lat": 20.899,
-    "lon": -156.44
+   "id": "kanaha_beach_maui",
+   "name": "Kanaha Beach Park",
+   "display": "Kanaha Beach Park（ハワイ・マウイ島・カフルイ）",
+   "country": "US",
+   "tz": "Pacific/Honolulu",
+   "lat": 20.899,
+   "lon": -156.44
   },
   {
-    "id": "spreckelsville_maui",
-    "name": "Spreckelsville",
-    "display": "Spreckelsville（ハワイ・マウイ島・北岸）",
-    "country": "US",
-    "tz": "Pacific/Honolulu",
-    "lat": 20.903,
-    "lon": -156.462
+   "id": "spreckelsville_maui",
+   "name": "Spreckelsville",
+   "display": "Spreckelsville（ハワイ・マウイ島・北岸）",
+   "country": "US",
+   "tz": "Pacific/Honolulu",
+   "lat": 20.903,
+   "lon": -156.462
   },
   {
-    "id": "kalama_park_kihei",
-    "name": "Kalama Beach Park",
-    "display": "Kalama Beach Park（ハワイ・マウイ島・キヘイ）",
-    "country": "US",
-    "tz": "Pacific/Honolulu",
-    "lat": 20.73,
-    "lon": -156.453
+   "id": "kalama_park_kihei",
+   "name": "Kalama Beach Park",
+   "display": "Kalama Beach Park（ハワイ・マウイ島・キヘイ）",
+   "country": "US",
+   "tz": "Pacific/Honolulu",
+   "lat": 20.73,
+   "lon": -156.453
   },
   {
-    "id": "mala_wharf_lahaina",
-    "name": "Mala Wharf",
-    "display": "Mala Wharf（ハワイ・マウイ島・ラハイナ）",
-    "country": "US",
-    "tz": "Pacific/Honolulu",
-    "lat": 20.885,
-    "lon": -156.687
+   "id": "mala_wharf_lahaina",
+   "name": "Mala Wharf",
+   "display": "Mala Wharf（ハワイ・マウイ島・ラハイナ）",
+   "country": "US",
+   "tz": "Pacific/Honolulu",
+   "lat": 20.885,
+   "lon": -156.687
   },
   {
-    "id": "kailua_beach_oahu",
-    "name": "Kailua Beach Park",
-    "display": "Kailua Beach Park（ハワイ・オアフ島・カイルア）",
-    "country": "US",
-    "tz": "Pacific/Honolulu",
-    "lat": 21.397,
-    "lon": -157.727
+   "id": "kailua_beach_oahu",
+   "name": "Kailua Beach Park",
+   "display": "Kailua Beach Park（ハワイ・オアフ島・カイルア）",
+   "country": "US",
+   "tz": "Pacific/Honolulu",
+   "lat": 21.397,
+   "lon": -157.727
   },
   {
-    "id": "waikiki_beach_oahu",
-    "name": "Waikiki Beach",
-    "display": "Waikiki Beach（ハワイ・オアフ島・ワイキキ）",
-    "country": "US",
-    "tz": "Pacific/Honolulu",
-    "lat": 21.276,
-    "lon": -157.827
+   "id": "waikiki_beach_oahu",
+   "name": "Waikiki Beach",
+   "display": "Waikiki Beach（ハワイ・オアフ島・ワイキキ）",
+   "country": "US",
+   "tz": "Pacific/Honolulu",
+   "lat": 21.276,
+   "lon": -157.827
   },
   {
-    "id": "ala_moana_oahu",
-    "name": "Ala Moana Beach Park",
-    "display": "Ala Moana Beach Park（ハワイ・オアフ島・ホノルル）",
-    "country": "US",
-    "tz": "Pacific/Honolulu",
-    "lat": 21.29,
-    "lon": -157.845
+   "id": "ala_moana_oahu",
+   "name": "Ala Moana Beach Park",
+   "display": "Ala Moana Beach Park（ハワイ・オアフ島・ホノルル）",
+   "country": "US",
+   "tz": "Pacific/Honolulu",
+   "lat": 21.29,
+   "lon": -157.845
   },
   {
-    "id": "kailua_kona_hi",
-    "name": "Kailua-Kona",
-    "display": "Kailua-Kona（ハワイ・ハワイ島・コナ）",
-    "country": "US",
-    "tz": "Pacific/Honolulu",
-    "lat": 19.647,
-    "lon": -155.993
+   "id": "kailua_kona_hi",
+   "name": "Kailua-Kona",
+   "display": "Kailua-Kona（ハワイ・ハワイ島・コナ）",
+   "country": "US",
+   "tz": "Pacific/Honolulu",
+   "lat": 19.647,
+   "lon": -155.993
   },
   {
-    "id": "anaehoomalu_bay_hi",
-    "name": "Anaeho'omalu Bay",
-    "display": "Anaeho'omalu Bay（ハワイ・ハワイ島・ワイコロア）",
-    "country": "US",
-    "tz": "Pacific/Honolulu",
-    "lat": 19.914,
-    "lon": -155.892
+   "id": "anaehoomalu_bay_hi",
+   "name": "Anaeho'omalu Bay",
+   "display": "Anaeho'omalu Bay（ハワイ・ハワイ島・ワイコロア）",
+   "country": "US",
+   "tz": "Pacific/Honolulu",
+   "lat": 19.914,
+   "lon": -155.892
   },
   {
-    "id": "poipu_beach_kauai",
-    "name": "Poipu Beach Park",
-    "display": "Poipu Beach Park（ハワイ・カウアイ島・ポイプ）",
-    "country": "US",
-    "tz": "Pacific/Honolulu",
-    "lat": 21.873,
-    "lon": -159.458
+   "id": "poipu_beach_kauai",
+   "name": "Poipu Beach Park",
+   "display": "Poipu Beach Park（ハワイ・カウアイ島・ポイプ）",
+   "country": "US",
+   "tz": "Pacific/Honolulu",
+   "lat": 21.873,
+   "lon": -159.458
+  },
+  {
+   "id": "ru_blagoveshchenskaya",
+   "name": "Blagoveshchenskaya (Blaga)",
+   "display": "Blagoveshchenskaya / Blaga（ロシア・アナパ・黒海・カイト有名）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 45.0615,
+   "lon": 37.0587
+  },
+  {
+   "id": "ru_anapa",
+   "name": "Anapa",
+   "display": "Anapa（ロシア・アナパ・黒海）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 44.8908,
+   "lon": 37.3005
+  },
+  {
+   "id": "ru_golenkaya_kosa",
+   "name": "Golenkaya Spit (Kiziltashsky Liman)",
+   "display": "Golenkaya Spit / Kiziltashsky Liman（ロシア・タマン半島・黒海）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 45.0797,
+   "lon": 36.9977
+  },
+  {
+   "id": "ru_temryuk",
+   "name": "Temryuk",
+   "display": "Temryuk（ロシア・クラスノダール地方・アゾフ海）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 45.2689,
+   "lon": 37.3975
+  },
+  {
+   "id": "ru_myskhako",
+   "name": "Myskhako (Novorossiysk)",
+   "display": "Myskhako（ロシア・ノヴォロシースク・黒海）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 44.6615,
+   "lon": 37.7641
+  },
+  {
+   "id": "ru_yeysk",
+   "name": "Yeysk (Sea of Azov)",
+   "display": "Yeysk（ロシア・クラスノダール地方・アゾフ海）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 46.8,
+   "lon": 38.2666
+  },
+  {
+   "id": "ru_yasenskaya_spit",
+   "name": "Yasenskaya Spit",
+   "display": "Yasenskaya Spit（ロシア・クラスノダール地方・アゾフ海）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 46.2517,
+   "lon": 38.2967
+  },
+  {
+   "id": "ru_dolzhanskaya_spit",
+   "name": "Dolzhanskaya Spit",
+   "display": "Dolzhanskaya Spit（ロシア・クラスノダール地方・アゾフ海）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 46.6337,
+   "lon": 37.8025
+  },
+  {
+   "id": "ru_pavlo_ochakovo",
+   "name": "Pavlo-Ochakovo Spit",
+   "display": "Pavlo-Ochakovo Spit（ロシア・ロストフ州・アゾフ海）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 47.0409,
+   "lon": 39.1048
+  },
+  {
+   "id": "ru_beglitskaya_spit",
+   "name": "Beglitskaya Spit",
+   "display": "Beglitskaya Spit（ロシア・ロストフ州・タガンログ湾）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 47.1217,
+   "lon": 38.5834
+  },
+  {
+   "id": "ru_kitebeach_kaliningrad",
+   "name": "KiteBeach Kaliningrad",
+   "display": "KiteBeach Kaliningrad（ロシア・カリーニングラード州・ヴィスワ潟）",
+   "country": "RU",
+   "tz": "Europe/Kaliningrad",
+   "lat": 54.6344,
+   "lon": 20.2891
+  },
+  {
+   "id": "ru_baltiyskaya_kosa",
+   "name": "Baltiyskaya Kosa (Baltic Spit)",
+   "display": "Baltiyskaya Kosa（ロシア・カリーニングラード州・バルト海）",
+   "country": "RU",
+   "tz": "Europe/Kaliningrad",
+   "lat": 54.6234,
+   "lon": 19.8661
+  },
+  {
+   "id": "ru_yantarny",
+   "name": "Yantarny",
+   "display": "Yantarny（ロシア・カリーニングラード州・バルト海）",
+   "country": "RU",
+   "tz": "Europe/Kaliningrad",
+   "lat": 54.8838,
+   "lon": 19.9309
+  },
+  {
+   "id": "ru_zelenogradsk",
+   "name": "Zelenogradsk Beach",
+   "display": "Zelenogradsk（ロシア・カリーニングラード州・バルト海）",
+   "country": "RU",
+   "tz": "Europe/Kaliningrad",
+   "lat": 54.9575,
+   "lon": 20.4524
+  },
+  {
+   "id": "ru_morskoye_curonian",
+   "name": "Morskoye (Curonian Spit)",
+   "display": "Morskoye（ロシア・カリーニングラード州・クルシュー砂州）",
+   "country": "RU",
+   "tz": "Europe/Kaliningrad",
+   "lat": 55.2291,
+   "lon": 20.9183
+  },
+  {
+   "id": "ru_kronstadt",
+   "name": "Kronstadt",
+   "display": "Kronstadt（ロシア・サンクトペテルブルク・フィンランド湾）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 60.0276,
+   "lon": 29.6641
+  },
+  {
+   "id": "ru_zelenogorsk_spb",
+   "name": "Zelenogorsk",
+   "display": "Zelenogorsk（ロシア・サンクトペテルブルク・フィンランド湾）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 60.1894,
+   "lon": 29.6983
+  },
+  {
+   "id": "ru_lakhta_spb",
+   "name": "Lakhta",
+   "display": "Lakhta（ロシア・サンクトペテルブルク・フィンランド湾）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 59.9796,
+   "lon": 30.1673
+  },
+  {
+   "id": "ru_kokkorevo_ladoga",
+   "name": "Kokkorevo (Lake Ladoga)",
+   "display": "Kokkorevo - ラドガ湖（ロシア・レニングラード州）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 60.0646,
+   "lon": 31.0639
+  },
+  {
+   "id": "ru_moscow_strogino",
+   "name": "Strogino (Moscow)",
+   "display": "Strogino（ロシア・モスクワ）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 55.7974,
+   "lon": 37.4303
+  },
+  {
+   "id": "ru_pestovo",
+   "name": "Pestovo Reservoir",
+   "display": "Pestovo 貯水池（ロシア・モスクワ州）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 56.0667,
+   "lon": 37.7
+  },
+  {
+   "id": "ru_pyatnitsa",
+   "name": "Pyatnitsa",
+   "display": "Pyatnitsa（ロシア・モスクワ州）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 56.0833,
+   "lon": 36.8
+  },
+  {
+   "id": "ru_akatovo",
+   "name": "Akatovo",
+   "display": "Akatovo（ロシア・モスクワ州）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 55.7975,
+   "lon": 36.0635
+  },
+  {
+   "id": "ru_kudinovo",
+   "name": "Kudinovo",
+   "display": "Kudinovo（ロシア・モスクワ州）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 55.7619,
+   "lon": 38.2066
+  },
+  {
+   "id": "ru_pleshcheyevo",
+   "name": "Lake Pleshcheyevo",
+   "display": "Pleshcheyevo湖（ロシア・ヤロスラヴリ州・ペレスラヴリ）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 56.7637,
+   "lon": 38.7825
+  },
+  {
+   "id": "ru_lake_nero",
+   "name": "Lake Nero (Rostov Veliky)",
+   "display": "Nero湖（ロシア・ヤロスラヴリ州・ロストフ）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 57.2,
+   "lon": 39.4166
+  },
+  {
+   "id": "ru_rybinsk",
+   "name": "Rybinsk Reservoir",
+   "display": "Rybinsk 貯水池（ロシア・ヤロスラヴリ州）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 58.1,
+   "lon": 38.6833
+  },
+  {
+   "id": "ru_cape_fedosov",
+   "name": "Cape Fedosov",
+   "display": "Cape Fedosov（ロシア・ヴォログダ州）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 59.0565,
+   "lon": 37.8326
+  },
+  {
+   "id": "ru_belozersk",
+   "name": "Belozersk (Lake Beloye)",
+   "display": "Belozersk - ベロエ湖（ロシア・ヴォログダ州）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 60.0333,
+   "lon": 37.7833
+  },
+  {
+   "id": "ru_voronezh_kite_beach",
+   "name": "Voronezh Kite Beach",
+   "display": "Voronezh Kite Beach（ロシア・ヴォロネジ・貯水池）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 51.6965,
+   "lon": 39.2564
+  },
+  {
+   "id": "ru_verkhnepogromnoe",
+   "name": "Verkhnepogromnoe (Volgograd Reservoir)",
+   "display": "Verkhnepogromnoe（ロシア・ヴォルゴグラード州・ヴォルゴグラード貯水池）",
+   "country": "RU",
+   "tz": "Europe/Volgograd",
+   "lat": 48.9591,
+   "lon": 44.8546
+  },
+  {
+   "id": "ru_shershni_chelyabinsk",
+   "name": "Shershni Reservoir (Chelyabinsk)",
+   "display": "Shershni 貯水池（ロシア・チェリャビンスク）",
+   "country": "RU",
+   "tz": "Asia/Yekaterinburg",
+   "lat": 55.15,
+   "lon": 61.3
+  },
+  {
+   "id": "ru_kaspiysk",
+   "name": "Kaspiysk",
+   "display": "Kaspiysk（ロシア・ダゲスタン・カスピ海）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 42.88,
+   "lon": 47.65
+  },
+  {
+   "id": "ru_sulak_dagestan",
+   "name": "Sulak (Dagestan)",
+   "display": "Sulak（ロシア・ダゲスタン・カスピ海・ラグーン）",
+   "country": "RU",
+   "tz": "Europe/Moscow",
+   "lat": 43.283,
+   "lon": 47.533
+  },
+  {
+   "id": "ru_khuzhir_baikal",
+   "name": "Khuzhir (Olkhon Island, Lake Baikal)",
+   "display": "Khuzhir - バイカル湖オリホン島（ロシア・イルクーツク州）",
+   "country": "RU",
+   "tz": "Asia/Irkutsk",
+   "lat": 53.1944,
+   "lon": 107.3417
+  },
+  {
+   "id": "ru_shamora_vladivostok",
+   "name": "Shamora (Vladivostok)",
+   "display": "Shamora（ロシア・沿海地方・ウラジオストク・アムール湾）",
+   "country": "RU",
+   "tz": "Asia/Vladivostok",
+   "lat": 43.1931,
+   "lon": 132.113
   }
  ]
 }
