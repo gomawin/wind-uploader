@@ -7,7 +7,13 @@
     "es": "RideLog | WingFoil, Windsurf, Kitesurf & ParaWing RideLog y Video",
     "it": "RideLog | WingFoil, Windsurf, Kitesurf & ParaWing RideLog e Video",
     "pt": "RideLog | WingFoil, Windsurf, Kitesurf & ParaWing RideLog e Vídeo",
-    "vi": "RideLog | Lướt ván cánh, Lướt ván buồm, Lướt ván diều & ParaWing RideLog & Video"
+    "vi": "RideLog | Lướt ván cánh, Lướt ván buồm, Lướt ván diều & ParaWing RideLog & Video",
+    "ru": "RideLog | Вингфойл, виндсёрфинг, кайтсёрфинг и ParaWing — RideLog и создание видео",
+    "ko": "RideLog | 윙포일·윈드서핑·카이트서핑·파라윙 라이드로그 & 영상 제작",
+    "zh": "RideLog | WingFoil·风帆冲浪·风筝冲浪·ParaWing 骑行日志与视频制作",
+    "el": "RideLog | WingFoil, Windsurf, Kitesurf & ParaWing — RideLog και δημιουργία βίντεο",
+    "nl": "RideLog | WingFoil, windsurfen, kitesurfen & ParaWing RideLog & video maken",
+    "ar": "RideLog | ونغ فويل وويند سيرف وكايت سيرف وParaWing — سجل الجلسات وصانع الفيديو"
   },
   "app.heading": {
     "ja": "🌬 RideLog",
@@ -17,7 +23,13 @@
     "es": "🌬 RideLog",
     "it": "🌬 RideLog",
     "pt": "🌬 RideLog",
-    "vi": "🌬 RideLog"
+    "vi": "🌬 RideLog",
+    "ru": "🌬 RideLog",
+    "ko": "🌬 RideLog",
+    "zh": "🌬 RideLog",
+    "el": "🌬 RideLog",
+    "nl": "🌬 RideLog",
+    "ar": "🌬 RideLog"
   },
   "lang.label": {
     "ja": "表示言語",
@@ -27,7 +39,13 @@
     "es": "Idioma",
     "it": "Lingua",
     "pt": "Idioma",
-    "vi": "Ngôn ngữ"
+    "vi": "Ngôn ngữ",
+    "ru": "Язык",
+    "ko": "언어",
+    "zh": "语言",
+    "el": "Γλώσσα",
+    "nl": "Taal",
+    "ar": "اللغة"
   },
   "intro.title": {
     "ja": "RideLog でできること（無料・登録なし）",
@@ -37,7 +55,13 @@
     "es": "Funciones de RideLog (Gratis, sin registro)",
     "it": "Funzioni di RideLog (Gratis, senza account)",
     "pt": "Recursos do RideLog (Grátis, sem cadastro)",
-    "vi": "Tính năng của RideLog (Miễn phí, không cần đăng ký)"
+    "vi": "Tính năng của RideLog (Miễn phí, không cần đăng ký)",
+    "ru": "Что можно делать с RideLog (бесплатно, без регистрации)",
+    "ko": "RideLog로 할 수 있는 일 (무료, 회원가입 불필요)",
+    "zh": "RideLog 能做什么（免费，无需注册）",
+    "el": "Τι μπορείτε να κάνετε με το RideLog (δωρεάν, χωρίς εγγραφή)",
+    "nl": "Wat kun je met RideLog doen (gratis, zonder account)",
+    "ar": "ماذا يمكنك أن تفعل مع RideLog (مجاني وبدون تسجيل)"
   },
   "intro.b1_head": {
     "ja": "🎬 動画づくり",
@@ -47,7 +71,13 @@
     "es": "🎬 Crear video",
     "it": "🎬 Crea video",
     "pt": "🎬 Criar vídeo",
-    "vi": "🎬 Tạo video"
+    "vi": "🎬 Tạo video",
+    "ru": "🎬 Создание видео",
+    "ko": "🎬 영상 제작",
+    "zh": "🎬 视频制作",
+    "el": "🎬 Δημιουργία βίντεο",
+    "nl": "🎬 Video maken",
+    "ar": "🎬 صانع الفيديو"
   },
   "intro.b1_body": {
     "ja": "：顔ぼかし・ブレ補正・風グラフ・文字入れ・動画結合を自動で行い、ご自身のSNSにそのまま投稿できる記録動画を作れます。",
@@ -57,7 +87,13 @@
     "es": ": Difumina caras, estabiliza, añade gráfico de viento y texto y une clips.",
     "it": ": Sfoca i volti, stabilizza, aggiunge grafico vento e testo e unisce le clip.",
     "pt": ": Borra rostos, estabiliza, adiciona gráfico de vento e texto e une clipes.",
-    "vi": ": Tự động làm mờ mặt, chống rung, chèn biểu đồ gió & chữ và ghép video."
+    "vi": ": Tự động làm mờ mặt, chống rung, chèn biểu đồ gió & chữ và ghép video.",
+    "ru": ": автоматически размывает лица, стабилизирует видео, добавляет график ветра и текст и склеивает клипы для публикации в соцсетях.",
+    "ko": ": 얼굴 자동 블러, 흔들림 보정, 바람 그래프와 텍스트 추가, 클립 병합까지 한 번에 — SNS 게시용 영상을 만듭니다.",
+    "zh": "：自动模糊人脸、视频防抖、叠加风力图表与文字，并合并多个片段，方便发布到社交平台。",
+    "el": ": Θολώνει αυτόματα τα πρόσωπα, σταθεροποιεί το βίντεο, προσθέτει γράφημα ανέμου και κείμενο και ενώνει κλιπ για αναρτήσεις στα social.",
+    "nl": ": Maakt gezichten automatisch onscherp, stabiliseert, voegt windgrafiek en tekst toe en voegt clips samen voor social media.",
+    "ar": ": يطمس الوجوه تلقائيًا، ويثبّت الفيديو، ويضيف مخطط الرياح والنصوص، ويدمج المقاطع للنشر على وسائل التواصل."
   },
   "intro.b2_head": {
     "ja": "📝 RideLogの共有",
@@ -67,7 +103,13 @@
     "es": "📝 Compartir viento",
     "it": "📝 Condividi vento",
     "pt": "📝 Compartilhar vento",
-    "vi": "📝 Chia sẻ RideLog"
+    "vi": "📝 Chia sẻ RideLog",
+    "ru": "📝 Поделиться RideLog",
+    "ko": "📝 라이드로그 공유",
+    "zh": "📝 分享 RideLog",
+    "el": "📝 Κοινοποίηση RideLog",
+    "nl": "📝 RideLog delen",
+    "ar": "📝 مشاركة RideLog"
   },
   "intro.b2_body": {
     "ja": "：その日の風（時間別の風速・風向き）を、みんなのRideLog一覧に残せます。",
@@ -77,7 +119,13 @@
     "es": ": Guarda viento y dirección por hora en la lista compartida.",
     "it": ": Salva vento e direzione ora per ora nell'elenco condiviso.",
     "pt": ": Salve vento e direção por hora na lista compartilhada.",
-    "vi": ": Lưu tốc độ và hướng gió theo giờ vào danh sách RideLog chung."
+    "vi": ": Lưu tốc độ và hướng gió theo giờ vào danh sách RideLog chung.",
+    "ru": ": сохраняйте почасовую скорость и направление ветра в общий список RideLog.",
+    "ko": ": 시간별 풍속과 풍향을 공유 RideLog 목록에 저장합니다.",
+    "zh": "：将每小时的风速与风向保存到公共 RideLog 列表。",
+    "el": ": Αποθηκεύστε την ωριαία ταχύτητα και κατεύθυνση ανέμου στην κοινή λίστα RideLog.",
+    "nl": ": Sla de windsnelheid en -richting per uur op in de gedeelde RideLog-lijst.",
+    "ar": ": احفظ سرعة الرياح واتجاهها كل ساعة في قائمة RideLog المشتركة."
   },
   "intro.both": {
     "ja": "どちらか片方だけでも、両方使ってもOKです。まずはご自身の動画づくりにお気軽にお使いください。",
@@ -87,7 +135,13 @@
     "es": "Usa una función o ambas. Empieza libremente con tu video.",
     "it": "Usa una o entrambe le funzioni. Inizia pure dal tuo video.",
     "pt": "Use um ou ambos os recursos. Comece à vontade pelo seu vídeo.",
-    "vi": "Dùng một hoặc cả hai đều được. Hãy bắt đầu thoải mái với video của bạn."
+    "vi": "Dùng một hoặc cả hai đều được. Hãy bắt đầu thoải mái với video của bạn.",
+    "ru": "Используйте любую функцию или обе сразу. Можно начать со своего видео.",
+    "ko": "한쪽만 써도, 둘 다 써도 좋습니다. 먼저 내 영상으로 시작해 보세요.",
+    "zh": "可以只使用其中一项，也可以两项都用。欢迎先从你自己的视频开始。",
+    "el": "Χρησιμοποιήστε όποια λειτουργία θέλετε ή και τις δύο. Ξεκινήστε άνετα με το δικό σας βίντεο.",
+    "nl": "Gebruik één functie of allebei. Begin gerust met je eigen video.",
+    "ar": "يمكنك استخدام إحدى الميزتين أو كلتيهما. ابدأ بفيديو خاص بك متى شئت."
   },
   "intro.dup_head": {
     "ja": "💡 同じ日・同じスポットが重なっても大歓迎です！",
@@ -97,7 +151,13 @@
     "es": "💡 ¡Mismo día y spot bienvenidos!",
     "it": "💡 Stesso giorno e spot benvenuti!",
     "pt": "💡 Mesmo dia e pico são bem-vindos!",
-    "vi": "💡 Trùng ngày và spot vẫn rất hoan nghênh!"
+    "vi": "💡 Trùng ngày và spot vẫn rất hoan nghênh!",
+    "ru": "💡 Повторяющиеся даты и споты — это нормально!",
+    "ko": "💡 같은 날짜·같은 스팟의 중복 기록도 환영합니다!",
+    "zh": "💡 同一日期、同一地点的重复记录也欢迎！",
+    "el": "💡 Επιτρέπονται και διπλές ημερομηνίες και spots!",
+    "nl": "💡 Dubbele data en spots zijn welkom!",
+    "ar": "💡 السجلات المكررة لنفس اليوم والموقع مرحّب بها!"
   },
   "intro.dup_body": {
     "ja": "風の強さや乗れた感覚は人によって違うからこそ、複数の記録が重なるほど現地のリアルな状況が分かりやすくなります。",
@@ -107,7 +167,13 @@
     "es": "Cada uno siente el viento distinto; más registros aclaran la condición real.",
     "it": "Ognuno sente il vento diversamente; più log chiariscono le condizioni reali.",
     "pt": "Cada um sente o vento de um jeito; mais relatos deixam tudo mais claro.",
-    "vi": "Cảm nhận gió mỗi người mỗi khác; càng nhiều ghi nhận càng rõ thực tế."
+    "vi": "Cảm nhận gió mỗi người mỗi khác; càng nhiều ghi nhận càng rõ thực tế.",
+    "ru": "Каждый ощущает ветер по-своему — чем больше записей, тем яснее реальные условия на споте.",
+    "ko": "바람을 느끼는 방식은 사람마다 다릅니다. 기록이 많을수록 스팟의 실제 컨디션이 더 분명해집니다.",
+    "zh": "每个人对风的感受不同，记录越多，越能还原地点的真实状况。",
+    "el": "Ο καθένας νιώθει τον άνεμο διαφορετικά — όσα περισσότερα logs, τόσο πιο καθαρές οι πραγματικές συνθήκες του spot.",
+    "nl": "Iedereen ervaart wind anders — met meer logs worden de echte omstandigheden op een spot duidelijker.",
+    "ar": "كلٌّ يشعر بالرياح بطريقته، وكلما زادت السجلات اتضحت ظروف الموقع الحقيقية أكثر."
   },
   "seo.sports": {
     "ja": "対応スポーツ：ウイングフォイル (WingFoil) ・ ウインドサーフィン (Windsurfing) ・ カイトサーフィン (Kitesurfing) ・ パラウイング (ParaWing)",
@@ -117,7 +183,13 @@
     "es": "Deportes: WingFoil · Windsurf (Windsurfing) · Kitesurf (Kitesurfing) · ParaWing",
     "it": "Sport: WingFoil · Windsurf (Windsurfing) · Kitesurf (Kitesurfing) · ParaWing",
     "pt": "Esportes: WingFoil · Windsurf (Windsurfing) · Kitesurf (Kitesurfing) · ParaWing",
-    "vi": "Môn thể thao: Lướt ván cánh (WingFoil) · Lướt ván buồm (Windsurfing) · Lướt ván diều (Kitesurfing) · ParaWing"
+    "vi": "Môn thể thao: Lướt ván cánh (WingFoil) · Lướt ván buồm (Windsurfing) · Lướt ván diều (Kitesurfing) · ParaWing",
+    "ru": "Виды спорта: вингфойл · виндсёрфинг · кайтсёрфинг · ParaWing",
+    "ko": "종목: 윙포일 · 윈드서핑 · 카이트서핑 · 파라윙",
+    "zh": "运动项目：WingFoil · 风帆冲浪 · 风筝冲浪 · ParaWing",
+    "el": "Αθλήματα: WingFoil · Windsurf · Kitesurf · ParaWing",
+    "nl": "Sporten: WingFoil · windsurfen · kitesurfen · ParaWing",
+    "ar": "الرياضات: ونغ فويل · ويند سيرف · كايت سيرف · ParaWing"
   },
   "btn.view_log": {
     "ja": "📊 みんなのRideLogを見る（log.html）",
@@ -127,7 +199,13 @@
     "es": "📊 Ver RideLog (log.html)",
     "it": "📊 Vedi RideLog (log.html)",
     "pt": "📊 Ver RideLog (log.html)",
-    "vi": "📊 Xem RideLog (log.html)"
+    "vi": "📊 Xem RideLog (log.html)",
+    "ru": "📊 Открыть RideLog (log.html)",
+    "ko": "📊 RideLog 보기 (log.html)",
+    "zh": "📊 查看 RideLog（log.html）",
+    "el": "📊 Προβολή RideLog (log.html)",
+    "nl": "📊 RideLog bekijken (log.html)",
+    "ar": "📊 عرض RideLog (log.html)"
   },
   "btn.view_log_short": {
     "ja": "📊 log.html で見る",
@@ -137,7 +215,13 @@
     "es": "📊 Abrir log.html",
     "it": "📊 Apri log.html",
     "pt": "📊 Abrir log.html",
-    "vi": "📊 Mở log.html"
+    "vi": "📊 Mở log.html",
+    "ru": "📊 Открыть log.html",
+    "ko": "📊 log.html 열기",
+    "zh": "📊 打开 log.html",
+    "el": "📊 Άνοιγμα log.html",
+    "nl": "📊 log.html openen",
+    "ar": "📊 فتح log.html"
   },
   "restored.msg": {
     "ja": "5分以内に戻ってきたので、前の入力内容を復元しました。",
@@ -147,7 +231,13 @@
     "es": "Datos anteriores restaurados (en menos de 5 min).",
     "it": "Dati precedenti ripristinati (entro 5 min).",
     "pt": "Dados anteriores restaurados (em até 5 min).",
-    "vi": "Đã khôi phục dữ liệu nhập trước đó (trong 5 phút)."
+    "vi": "Đã khôi phục dữ liệu nhập trước đó (trong 5 phút).",
+    "ru": "Восстановлены ваши прежние данные (в пределах 5 минут).",
+    "ko": "5분 이내에 입력한 이전 내용을 복원했습니다.",
+    "zh": "已恢复你 5 分钟内的上次输入。",
+    "el": "Επαναφέρθηκαν οι προηγούμενες καταχωρίσεις σας (εντός 5 λεπτών).",
+    "nl": "Je eerdere invoer (binnen 5 minuten) is hersteld.",
+    "ar": "تمت استعادة مدخلاتك السابقة خلال آخر 5 دقائق."
   },
   "btn.clear_sess": {
     "ja": "最初からやり直す",
@@ -157,7 +247,13 @@
     "es": "Empezar de nuevo",
     "it": "Ricomincia",
     "pt": "Recomeçar",
-    "vi": "Làm lại từ đầu"
+    "vi": "Làm lại từ đầu",
+    "ru": "Начать заново",
+    "ko": "처음부터 다시",
+    "zh": "重新开始",
+    "el": "Ξεκίνα από την αρχή",
+    "nl": "Opnieuw beginnen",
+    "ar": "ابدأ من جديد"
   },
   "sec1.title": {
     "ja": "① 動画を選ぶ（複数選べます。撮影時刻の古い順に自動でつなぎます）",
@@ -167,7 +263,13 @@
     "es": "① Elegir videos (Varios permitidos, orden cronológico)",
     "it": "① Scegli video (Più file OK, ordine cronologico)",
     "pt": "① Escolher vídeos (Vários permitidos, ordem cronológica)",
-    "vi": "① Chọn video (Chọn nhiều file, tự sắp xếp theo giờ)"
+    "vi": "① Chọn video (Chọn nhiều file, tự sắp xếp theo giờ)",
+    "ru": "① Выберите видео (можно несколько, сортировка от старых к новым)",
+    "ko": "① 영상 선택 (여러 개 가능, 오래된 순 정렬)",
+    "zh": "① 选择视频（可多选，按时间从早到晚排序）",
+    "el": "① Επιλογή βίντεο (πολλά επιτρέπονται, ταξινόμηση από το παλαιότερο)",
+    "nl": "① Video's kiezen (meerdere mogelijk, oudste eerst)",
+    "ar": "① اختيار الفيديوهات (يمكن اختيار عدة ملفات، مرتّبة من الأقدم)"
   },
   "btn.pick_video": {
     "ja": "📂 動画の一覧から選ぶ（複数OK）",
@@ -177,7 +279,13 @@
     "es": "📂 Seleccionar videos",
     "it": "📂 Seleziona video",
     "pt": "📂 Selecionar vídeos",
-    "vi": "📂 Chọn danh sách video"
+    "vi": "📂 Chọn danh sách video",
+    "ru": "📂 Выбрать видео (можно несколько)",
+    "ko": "📂 영상 선택 (여러 개 가능)",
+    "zh": "📂 选择视频（可多选）",
+    "el": "📂 Επιλογή βίντεο (πολλά)",
+    "nl": "📂 Video's kiezen (meerdere)",
+    "ar": "📂 اختيار الفيديوهات (عدة ملفات)"
   },
   "opt.stab": {
     "ja": "手ブレ補正する",
@@ -187,7 +295,13 @@
     "es": "Estabilizar",
     "it": "Stabilizza",
     "pt": "Estabilizar",
-    "vi": "Chống rung"
+    "vi": "Chống rung",
+    "ru": "Стабилизировать видео",
+    "ko": "영상 흔들림 보정",
+    "zh": "视频防抖",
+    "el": "Σταθεροποίηση βίντεο",
+    "nl": "Video stabiliseren",
+    "ar": "تثبيت الفيديو"
   },
   "opt.stab_note": {
     "ja": "（画面の端が約9%ずつ切れます）",
@@ -197,7 +311,13 @@
     "es": " (~9 % recorte de borde)",
     "it": " (~9% ritaglio bordi)",
     "pt": " (~9% corte nas bordas)",
-    "vi": " (Cắt viền khoảng 9%)"
+    "vi": " (Cắt viền khoảng 9%)",
+    "ru": " (края обрезаются на ~9 %)",
+    "ko": " (가장자리 약 9% 잘림)",
+    "zh": " (边缘约裁切 9%)",
+    "el": " (περικοπή άκρων ~9%)",
+    "nl": " (ca. 9% randcrop)",
+    "ar": " (قص الحواف بنحو 9%)"
   },
   "opt.blurface": {
     "ja": "人の顔をぼかす",
@@ -207,7 +327,13 @@
     "es": "Difuminar caras",
     "it": "Sfoca volti",
     "pt": "Borrar rostos",
-    "vi": "Làm mờ khuôn mặt"
+    "vi": "Làm mờ khuôn mặt",
+    "ru": "Размыть лица",
+    "ko": "얼굴 블러 처리",
+    "zh": "模糊人脸",
+    "el": "Θόλωμα προσώπων",
+    "nl": "Gezichten onscherp maken",
+    "ar": "طمس الوجوه"
   },
   "opt.blurface_note": {
     "ja": "（ネット接続が必要です。時間がかかります）",
@@ -217,7 +343,13 @@
     "es": " (Requiere internet; tarda un poco)",
     "it": " (Richiede internet; richiede tempo)",
     "pt": " (Requer internet; demora um pouco)",
-    "vi": " (Cần mạng; mất thêm thời gian)"
+    "vi": " (Cần mạng; mất thêm thời gian)",
+    "ru": " (нужен интернет; занимает время)",
+    "ko": " (인터넷 필요, 시간이 걸립니다)",
+    "zh": " (需要联网，耗时较长)",
+    "el": " (απαιτεί σύνδεση στο διαδίκτυο· χρειάζεται χρόνο)",
+    "nl": " (internet nodig; kost tijd)",
+    "ar": " (يتطلب الإنترنت؛ يستغرق وقتًا)"
   },
   "sec2.title": {
     "ja": "② 場所・日付・コメント",
@@ -227,7 +359,13 @@
     "es": "② Spot, fecha y notas",
     "it": "② Spot, data e note",
     "pt": "② Pico, data e notas",
-    "vi": "② Điểm chơi, ngày & ghi chú"
+    "vi": "② Điểm chơi, ngày & ghi chú",
+    "ru": "② Спот, дата и заметки",
+    "ko": "② 스팟·날짜·메모",
+    "zh": "② 地点、日期与备注",
+    "el": "② Spot, ημερομηνία και σημειώσεις",
+    "nl": "② Spot, datum & notities",
+    "ar": "② الموقع والتاريخ والملاحظات"
   },
   "spot.loading": {
     "ja": "スポット一覧を読み込み中…",
@@ -237,7 +375,13 @@
     "es": "Cargando spots…",
     "it": "Caricamento spot…",
     "pt": "Carregando picos…",
-    "vi": "Đang tải danh sách điểm chơi…"
+    "vi": "Đang tải danh sách điểm chơi…",
+    "ru": "Загрузка спотов…",
+    "ko": "스팟 불러오는 중…",
+    "zh": "正在加载地点…",
+    "el": "Φόρτωση spots…",
+    "nl": "Spots laden…",
+    "ar": "جارٍ تحميل المواقع…"
   },
   "spot.search_ph": {
     "ja": "スポット検索（日本語・English・現地語・国名など）",
@@ -247,7 +391,13 @@
     "es": "Buscar spot (EN, local, país…)",
     "it": "Cerca spot (EN, locale, paese…)",
     "pt": "Buscar pico (EN, local, país…)",
-    "vi": "Tìm điểm chơi (EN, địa phương, quốc gia…)"
+    "vi": "Tìm điểm chơi (EN, địa phương, quốc gia…)",
+    "ru": "Поиск спота (EN, местное название, страна…)",
+    "ko": "스팟 검색 (영어, 현지어, 국가…)",
+    "zh": "搜索地点（英文、当地语言、国家…）",
+    "el": "Αναζήτηση spot (EN, τοπικό όνομα, χώρα…)",
+    "nl": "Spots zoeken (EN, lokaal, land…)",
+    "ar": "ابحث عن موقع (EN، محلي، دولة…)"
   },
   "btn.clear": {
     "ja": "クリア",
@@ -257,7 +407,13 @@
     "es": "Limpiar",
     "it": "Pulisci",
     "pt": "Limpar",
-    "vi": "Xóa"
+    "vi": "Xóa",
+    "ru": "Очистить",
+    "ko": "지우기",
+    "zh": "清除",
+    "el": "Καθαρισμός",
+    "nl": "Wissen",
+    "ar": "مسح"
   },
   "spot.last_head": {
     "ja": "▼前回選択",
@@ -267,7 +423,13 @@
     "es": "▼Último elegido",
     "it": "▼Ultima scelta",
     "pt": "▼Último escolhido",
-    "vi": "▼Đã chọn gần đây"
+    "vi": "▼Đã chọn gần đây",
+    "ru": "▼Последний выбор",
+    "ko": "▼최근 선택",
+    "zh": "▼上次选择",
+    "el": "▼Τελευταία επιλογή",
+    "nl": "▼Laatst gekozen",
+    "ar": "▼آخر اختيار"
   },
   "spot.main_head": {
     "ja": "▼主要スポット",
@@ -277,7 +439,13 @@
     "es": "▼Spots principales",
     "it": "▼Spot principali",
     "pt": "▼Picos principais",
-    "vi": "▼Điểm chơi chính"
+    "vi": "▼Điểm chơi chính",
+    "ru": "▼Основные споты",
+    "ko": "▼주요 스팟",
+    "zh": "▼主要地点",
+    "el": "▼Κύρια spots",
+    "nl": "▼Hoofdspots",
+    "ar": "▼المواقع الرئيسية"
   },
   "btn.show_all": {
     "ja": "すべて表示",
@@ -287,7 +455,13 @@
     "es": "Mostrar todo",
     "it": "Mostra tutto",
     "pt": "Mostrar tudo",
-    "vi": "Hiện tất cả"
+    "vi": "Hiện tất cả",
+    "ru": "Показать все",
+    "ko": "모두 보기",
+    "zh": "显示全部",
+    "el": "Εμφάνιση όλων",
+    "nl": "Alles tonen",
+    "ar": "عرض الكل"
   },
   "spot.all_head": {
     "ja": "▼スポット一覧",
@@ -297,7 +471,13 @@
     "es": "▼Todos los spots",
     "it": "▼Tutti gli spot",
     "pt": "▼Todos os picos",
-    "vi": "▼Tất cả điểm chơi"
+    "vi": "▼Tất cả điểm chơi",
+    "ru": "▼Все споты",
+    "ko": "▼전체 스팟",
+    "zh": "▼全部地点",
+    "el": "▼Όλα τα spots",
+    "nl": "▼Alle spots",
+    "ar": "▼كل المواقع"
   },
   "btn.close": {
     "ja": "閉じる",
@@ -307,7 +487,13 @@
     "es": "Cerrar",
     "it": "Chiudi",
     "pt": "Fechar",
-    "vi": "Đóng"
+    "vi": "Đóng",
+    "ru": "Закрыть",
+    "ko": "닫기",
+    "zh": "关闭",
+    "el": "Κλείσιμο",
+    "nl": "Sluiten",
+    "ar": "إغلاق"
   },
   "date.label": {
     "ja": "日付",
@@ -317,7 +503,13 @@
     "es": "Fecha",
     "it": "Data",
     "pt": "Data",
-    "vi": "Ngày"
+    "vi": "Ngày",
+    "ru": "Дата",
+    "ko": "날짜",
+    "zh": "日期",
+    "el": "Ημερομηνία",
+    "nl": "Datum",
+    "ar": "التاريخ"
   },
   "common.label": {
     "ja": "全動画に共通で表示する文字",
@@ -327,7 +519,13 @@
     "es": "Texto común",
     "it": "Testo comune",
     "pt": "Texto comum",
-    "vi": "Chữ hiển thị chung cho mọi clip"
+    "vi": "Chữ hiển thị chung cho mọi clip",
+    "ru": "Общий текст на видео",
+    "ko": "공통 오버레이 텍스트",
+    "zh": "通用叠加文字",
+    "el": "Κοινό κείμενο επικάλυψης",
+    "nl": "Algemene overlaytekst",
+    "ar": "النص الظاهر على الفيديو (عام)"
   },
   "common.hint": {
     "ja": "（デフォルトで日付と英語スポット名が入ります）",
@@ -337,7 +535,13 @@
     "es": " (Por defecto: fecha y nombre del spot)",
     "it": " (Predefinito: data e nome spot)",
     "pt": " (Padrão: data e nome do pico)",
-    "vi": " (Mặc định có ngày & tên tiếng Anh)"
+    "vi": " (Mặc định có ngày & tên tiếng Anh)",
+    "ru": " (по умолчанию — дата и название спота на английском)",
+    "ko": " (기본값: 날짜와 영문 스팟 이름)",
+    "zh": " (默认为日期和英文地点名)",
+    "el": " (προεπιλογή: ημερομηνία και αγγλικό όνομα του spot)",
+    "nl": " (standaard: datum en Engelse spotnaam)",
+    "ar": " (الافتراضي: التاريخ واسم الموقع بالإنجليزية)"
   },
   "perclip.label": {
     "ja": "動画ごとの固有コメント",
@@ -347,7 +551,13 @@
     "es": "Notas por clip",
     "it": "Note per clip",
     "pt": "Notas por clipe",
-    "vi": "Ghi chú riêng từng clip"
+    "vi": "Ghi chú riêng từng clip",
+    "ru": "Заметки для каждого клипа",
+    "ko": "클립별 메모",
+    "zh": "各片段备注",
+    "el": "Σημειώσεις ανά κλιπ",
+    "nl": "Notities per clip",
+    "ar": "ملاحظات لكل مقطع"
   },
   "perclip.hint": {
     "ja": "（空欄なら出しません）",
@@ -357,7 +567,13 @@
     "es": " (Dejar vacío para ocultar)",
     "it": " (Lascia vuoto per nascondere)",
     "pt": " (Deixe em branco para ocultar)",
-    "vi": " (Để trống sẽ không hiện)"
+    "vi": " (Để trống sẽ không hiện)",
+    "ru": " (оставьте пустым, чтобы скрыть)",
+    "ko": " (비워 두면 표시되지 않음)",
+    "zh": " (留空则不显示)",
+    "el": " (αφήστε κενό για απόκρυψη)",
+    "nl": " (leeg laten = verbergen)",
+    "ar": " (اتركه فارغًا لإخفائه)"
   },
   "sec3.title": {
     "ja": "③ 時間別の風（8〜18時・上段: kn ／ 下段: m/s と風向き）",
@@ -367,7 +583,13 @@
     "es": "③ Viento por hora (8–18h · kn / m/s y Dir)",
     "it": "③ Vento orario (8–18h · kn / m/s e Dir)",
     "pt": "③ Vento por hora (8–18h · kn / m/s e Dir)",
-    "vi": "③ Gió theo giờ (8–18h · kn / m/s & Hướng)"
+    "vi": "③ Gió theo giờ (8–18h · kn / m/s & Hướng)",
+    "ru": "③ Ветер по часам (8–18 ч · kn / m/s и направление)",
+    "ko": "③ 시간별 바람 (8–18시 · kn / m/s 및 풍향)",
+    "zh": "③ 每小时风况（8–18 时 · kn / m/s 与风向）",
+    "el": "③ Ωριαίος άνεμος (8–18h · kn / m/s & κατεύθυνση)",
+    "nl": "③ Wind per uur (8–18 u · kn / m/s & richting)",
+    "ar": "③ الرياح بالساعة (8–18 · kn / m/s والاتجاه)"
   },
   "sec3.desc": {
     "ja": "時間ごとに風速と風向きをタップして選びます。動画では最後の動画のあとに6秒間グラフが出ます。",
@@ -377,7 +599,13 @@
     "es": "Elige viento y dirección por hora. Gráfico 6s al final.",
     "it": "Scegli vento e direzione per ora. Grafico 6s alla fine.",
     "pt": "Escolha vento e direção por hora. Gráfico por 6s no final.",
-    "vi": "Chọn tốc độ và hướng gió từng giờ. Biểu đồ hiện 6 giây ở cuối."
+    "vi": "Chọn tốc độ và hướng gió từng giờ. Biểu đồ hiện 6 giây ở cuối.",
+    "ru": "Выбирайте скорость и направление ветра для каждого часа. График показывается 6 секунд после клипов.",
+    "ko": "시간별로 풍속과 풍향을 탭해 선택하세요. 그래프는 클립 뒤에 6초간 표시됩니다.",
+    "zh": "点按选择每小时的风速与风向。图表会在片段结束后显示 6 秒。",
+    "el": "Πατήστε για να επιλέξετε ταχύτητα και κατεύθυνση ανέμου ανά ώρα. Το γράφημα εμφανίζεται για 6 δευτ. μετά τα κλιπ.",
+    "nl": "Tik de windsnelheid en -richting per uur aan. De grafiek staat 6 seconden in beeld na de clips.",
+    "ar": "اضغط لاختيار سرعة الرياح واتجاهها لكل ساعة. يظهر المخطط لمدة 6 ثوانٍ بعد المقاطع."
   },
   "sec4.title": {
     "ja": "④ 動画をつくる",
@@ -387,7 +615,13 @@
     "es": "④ Crear video",
     "it": "④ Crea video",
     "pt": "④ Criar vídeo",
-    "vi": "④ Tạo video"
+    "vi": "④ Tạo video",
+    "ru": "④ Создать видео",
+    "ko": "④ 영상 만들기",
+    "zh": "④ 生成视频",
+    "el": "④ Δημιουργία βίντεο",
+    "nl": "④ Video maken",
+    "ar": "④ إنشاء الفيديو"
   },
   "btn.burn": {
     "ja": "🔥 文字とグラフを焼き付ける",
@@ -397,7 +631,13 @@
     "es": "🔥 Grabar texto y gráfico",
     "it": "🔥 Imprimi testo e grafico",
     "pt": "🔥 Gravar texto e gráfico",
-    "vi": "🔥 Ghi chữ và biểu đồ"
+    "vi": "🔥 Ghi chữ và biểu đồ",
+    "ru": "🔥 Вшить текст и график",
+    "ko": "🔥 텍스트·그래프 합성하기",
+    "zh": "🔥 合成文字与图表",
+    "el": "🔥 Ενσωμάτωση κειμένου & γραφήματος",
+    "nl": "🔥 Tekst & grafiek inbranden",
+    "ar": "🔥 دمج النص والمخطط في الفيديو"
   },
   "sec4.note": {
     "ja": "※処理中は画面を消さず、このタブを開いたままにしてください。",
@@ -407,7 +647,13 @@
     "es": "Mantén la pantalla activa y la pestaña abierta.",
     "it": "Tieni schermo attivo e scheda aperta.",
     "pt": "Mantenha a tela ativa e a aba aberta.",
-    "vi": "Giữ màn hình sáng và mở tab này trong khi xử lý."
+    "vi": "Giữ màn hình sáng và mở tab này trong khi xử lý.",
+    "ru": "Не гасите экран и не закрывайте вкладку, пока идёт обработка.",
+    "ko": "처리 중에는 화면을 켜 둔 채 이 탭을 열어 두세요.",
+    "zh": "处理期间请保持屏幕常亮并保持此标签页打开。",
+    "el": "Κρατήστε την οθόνη ενεργή και την καρτέλα ανοιχτή κατά την επεξεργασία.",
+    "nl": "Houd het scherm aan en dit tabblad open tijdens het verwerken.",
+    "ar": "أبقِ الشاشة مضاءة وعلامة التبويب مفتوحة أثناء المعالجة."
   },
   "work.default": {
     "ja": "処理中…",
@@ -417,7 +663,13 @@
     "es": "Procesando…",
     "it": "Elaborazione…",
     "pt": "Processando…",
-    "vi": "Đang xử lý…"
+    "vi": "Đang xử lý…",
+    "ru": "Обработка…",
+    "ko": "처리 중…",
+    "zh": "处理中…",
+    "el": "Επεξεργασία…",
+    "nl": "Bezig met verwerken…",
+    "ar": "جارٍ المعالجة…"
   },
   "sec5.title": {
     "ja": "⑤ 確認してアップロード",
@@ -427,7 +679,13 @@
     "es": "⑤ Vista previa y subir",
     "it": "⑤ Anteprima e carica",
     "pt": "⑤ Prévia e enviar",
-    "vi": "⑤ Xem lại & đăng tải"
+    "vi": "⑤ Xem lại & đăng tải",
+    "ru": "⑤ Просмотр и загрузка",
+    "ko": "⑤ 미리보기 및 업로드",
+    "zh": "⑤ 预览与上传",
+    "el": "⑤ Προεπισκόπηση & μεταφόρτωση",
+    "nl": "⑤ Voorvertoning & uploaden",
+    "ar": "⑤ المعاينة والرفع"
   },
   "title.local_hint": {
     "ja": "（お使いの言語で自動作成しました）",
@@ -437,7 +695,13 @@
     "es": " (Generado auto. en tu idioma)",
     "it": " (Generato auto. nella tua lingua)",
     "pt": " (Gerado auto. no seu idioma)",
-    "vi": " (Tự tạo theo ngôn ngữ của bạn)"
+    "vi": " (Tự tạo theo ngôn ngữ của bạn)",
+    "ru": " (создаётся автоматически на вашем языке)",
+    "ko": " (사용 중인 언어로 자동 생성)",
+    "zh": " (自动以你的语言生成)",
+    "el": " (δημιουργείται αυτόματα στη γλώσσα σας)",
+    "nl": " (automatisch in jouw taal)",
+    "ar": " (يُنشأ تلقائيًا بلغتك)"
   },
   "btn.copy_title": {
     "ja": "📋 タイトルをコピー",
@@ -447,7 +711,13 @@
     "es": "📋 Copiar título",
     "it": "📋 Copia titolo",
     "pt": "📋 Copiar título",
-    "vi": "📋 Sao chép tiêu đề"
+    "vi": "📋 Sao chép tiêu đề",
+    "ru": "📋 Копировать заголовок",
+    "ko": "📋 제목 복사",
+    "zh": "📋 复制标题",
+    "el": "📋 Αντιγραφή τίτλου",
+    "nl": "📋 Titel kopiëren",
+    "ar": "📋 نسخ العنوان"
   },
   "title.en_label": {
     "ja": "英語タイトル（English）",
@@ -457,7 +727,13 @@
     "es": "Título en inglés (English)",
     "it": "Titolo in inglese (English)",
     "pt": "Título em inglês (English)",
-    "vi": "Tiêu đề tiếng Anh (English)"
+    "vi": "Tiêu đề tiếng Anh (English)",
+    "ru": "Заголовок на английском",
+    "ko": "영문 제목",
+    "zh": "英文标题",
+    "el": "Αγγλικός τίτλος",
+    "nl": "Engelse titel",
+    "ar": "العنوان بالإنجليزية"
   },
   "title.en_hint": {
     "ja": "（海外の視聴者向けに自動作成しました）",
@@ -467,7 +743,13 @@
     "es": " (Generado auto. para audiencia internacional)",
     "it": " (Generato auto. per il pubblico internazionale)",
     "pt": " (Gerado auto. para o público internacional)",
-    "vi": " (Tự tạo cho người xem quốc tế)"
+    "vi": " (Tự tạo cho người xem quốc tế)",
+    "ru": " (создаётся автоматически для зрителей из других стран)",
+    "ko": " (해외 시청자를 위해 자동 생성)",
+    "zh": " (为海外观众自动生成)",
+    "el": " (δημιουργείται αυτόματα για διεθνείς θεατές)",
+    "nl": " (automatisch voor internationale kijkers)",
+    "ar": " (يُنشأ تلقائيًا للمشاهدين الدوليين)"
   },
   "btn.copy_title_en": {
     "ja": "📋 英語タイトルをコピー",
@@ -477,7 +759,13 @@
     "es": "📋 Copiar título en inglés",
     "it": "📋 Copia titolo inglese",
     "pt": "📋 Copiar título em inglês",
-    "vi": "📋 Sao chép tiêu đề tiếng Anh"
+    "vi": "📋 Sao chép tiêu đề tiếng Anh",
+    "ru": "📋 Копировать английский заголовок",
+    "ko": "📋 영문 제목 복사",
+    "zh": "📋 复制英文标题",
+    "el": "📋 Αντιγραφή αγγλικού τίτλου",
+    "nl": "📋 Engelse titel kopiëren",
+    "ar": "📋 نسخ العنوان الإنجليزي"
   },
   "tags.label": {
     "ja": "ハッシュタグ",
@@ -487,17 +775,29 @@
     "es": "Hashtags",
     "it": "Hashtag",
     "pt": "Hashtags",
-    "vi": "Hashtag"
+    "vi": "Hashtag",
+    "ru": "Хештеги",
+    "ko": "해시태그",
+    "zh": "话题标签",
+    "el": "Hashtags",
+    "nl": "Hashtags",
+    "ar": "الوسوم"
   },
   "tags.hint": {
-    "ja": "（8言語で自動作成しました）",
-    "en": " (Auto-generated in 8 languages)",
-    "de": " (Automatisch in 8 Sprachen)",
-    "fr": " (Générés auto. en 8 langues)",
-    "es": " (Generados auto. en 8 idiomas)",
-    "it": " (Generati auto. in 8 lingue)",
-    "pt": " (Gerados auto. em 8 idiomas)",
-    "vi": " (Tự tạo bằng 8 ngôn ngữ)"
+    "ja": "（14言語で自動作成しました）",
+    "en": " (Auto-generated in 14 languages)",
+    "de": " (Automatisch in 14 Sprachen)",
+    "fr": " (Générés auto. en 14 langues)",
+    "es": " (Generados auto. en 14 idiomas)",
+    "it": " (Generati auto. in 14 lingue)",
+    "pt": " (Gerados auto. em 14 idiomas)",
+    "vi": " (Tự tạo bằng 14 ngôn ngữ)",
+    "ru": " (создаётся автоматически на 14 языках)",
+    "ko": " (14개 언어로 자동 생성)",
+    "zh": " (自动生成 14 种语言)",
+    "el": " (δημιουργούνται αυτόματα σε 14 γλώσσες)",
+    "nl": " (automatisch in 14 talen)",
+    "ar": " (يُنشأ تلقائيًا بـ 14 لغة)"
   },
   "btn.copy_tags": {
     "ja": "📋 ハッシュタグをコピー",
@@ -507,7 +807,13 @@
     "es": "📋 Copiar hashtags",
     "it": "📋 Copia hashtag",
     "pt": "📋 Copiar hashtags",
-    "vi": "📋 Sao chép hashtag"
+    "vi": "📋 Sao chép hashtag",
+    "ru": "📋 Копировать хештеги",
+    "ko": "📋 해시태그 복사",
+    "zh": "📋 复制话题标签",
+    "el": "📋 Αντιγραφή hashtags",
+    "nl": "📋 Hashtags kopiëren",
+    "ar": "📋 نسخ الوسوم"
   },
   "btn.share": {
     "ja": "📤 ご自身のSNSアプリに投稿",
@@ -517,7 +823,13 @@
     "es": "📤 Publicar en apps sociales",
     "it": "📤 Condividi sulle app social",
     "pt": "📤 Compartilhar nos apps",
-    "vi": "📤 Đăng lên mạng xã hội"
+    "vi": "📤 Đăng lên mạng xã hội",
+    "ru": "📤 Поделиться в соцсетях",
+    "ko": "📤 SNS 앱으로 공유",
+    "zh": "📤 分享到社交应用",
+    "el": "📤 Κοινοποίηση σε εφαρμογές social",
+    "nl": "📤 Delen naar social-apps",
+    "ar": "📤 مشاركة إلى تطبيقات التواصل"
   },
   "share.hint": {
     "ja": "共有画面で投稿したいアプリを選んでください。",
@@ -527,7 +839,13 @@
     "es": "Elige la app en el menú para compartir.",
     "it": "Scegli l'app nel menu di condivisione.",
     "pt": "Escolha o app no menu de compartilhar.",
-    "vi": "Chọn ứng dụng trong bảng chia sẻ."
+    "vi": "Chọn ứng dụng trong bảng chia sẻ.",
+    "ru": "Выберите нужное приложение в окне «Поделиться».",
+    "ko": "공유 시트에서 사용할 앱을 선택하세요.",
+    "zh": "请在分享面板中选择目标应用。",
+    "el": "Επιλέξτε την εφαρμογή προορισμού στο φύλλο κοινοποίησης.",
+    "nl": "Kies de gewenste app in het deelmenu.",
+    "ar": "اختر التطبيق المطلوب من قائمة المشاركة."
   },
   "btn.save_local": {
     "ja": "動画を端末に保存",
@@ -537,7 +855,13 @@
     "es": "Guardar video",
     "it": "Salva video",
     "pt": "Salvar vídeo",
-    "vi": "Lưu video về máy"
+    "vi": "Lưu video về máy",
+    "ru": "Сохранить видео на устройство",
+    "ko": "기기에 영상 저장",
+    "zh": "保存视频到设备",
+    "el": "Αποθήκευση βίντεο στη συσκευή",
+    "nl": "Video op apparaat opslaan",
+    "ar": "حفظ الفيديو على الجهاز"
   },
   "save.hint": {
     "ja": "アプリが出ないときは端末に保存してから各アプリへ追加してください。",
@@ -547,7 +871,13 @@
     "es": "Si no aparece, guarda en el dispositivo y súbelo en la app.",
     "it": "Se non appare, salva sul dispositivo e caricalo dall'app.",
     "pt": "Se não aparecer, salve no aparelho e adicione no app.",
-    "vi": "Nếu không thấy app, hãy lưu về máy rồi thêm vào ứng dụng."
+    "vi": "Nếu không thấy app, hãy lưu về máy rồi thêm vào ứng dụng.",
+    "ru": "Если нужного приложения нет в списке, сохраните видео на устройство и добавьте его уже внутри приложения.",
+    "ko": "사용하려는 앱이 목록에 없으면 기기에 저장한 뒤 앱 안에서 추가하세요.",
+    "zh": "如果列表中没有你的应用，请先保存到设备，再在应用内添加。",
+    "el": "Αν η εφαρμογή σας δεν εμφανίζεται, αποθηκεύστε στη συσκευή και προσθέστε το βίντεο μέσα από την εφαρμογή.",
+    "nl": "Staat je app er niet bij? Sla de video op en voeg hem toe in de app zelf.",
+    "ar": "إذا لم يظهر تطبيقك في القائمة، فاحفظ الفيديو على الجهاز ثم أضفه من داخل التطبيق."
   },
   "sec6.title": {
     "ja": "⑥ RideLogを共有する（任意）",
@@ -557,7 +887,13 @@
     "es": "⑥ Compartir RideLog (Opcional)",
     "it": "⑥ Condividi RideLog (Opzionale)",
     "pt": "⑥ Compartilhar RideLog (Opcional)",
-    "vi": "⑥ Chia sẻ RideLog (Tùy chọn)"
+    "vi": "⑥ Chia sẻ RideLog (Tùy chọn)",
+    "ru": "⑥ Поделиться RideLog (необязательно)",
+    "ko": "⑥ RideLog 공유 (선택)",
+    "zh": "⑥ 分享 RideLog（可选）",
+    "el": "⑥ Κοινοποίηση RideLog (προαιρετικά)",
+    "nl": "⑥ RideLog delen (optioneel)",
+    "ar": "⑥ مشاركة RideLog (اختياري)"
   },
   "sec6.desc": {
     "ja": "選んだ風をみんなのRideLog一覧（log.html）に追加します。",
@@ -567,7 +903,13 @@
     "es": "Añade el viento elegido a la lista compartida (log.html).",
     "it": "Aggiunge il vento scelto all'elenco condiviso (log.html).",
     "pt": "Adiciona o vento escolhido à lista compartilhada (log.html).",
-    "vi": "Thêm gió đã chọn vào danh sách RideLog chung (log.html)."
+    "vi": "Thêm gió đã chọn vào danh sách RideLog chung (log.html).",
+    "ru": "Добавляет выбранные данные о ветре в общий список RideLog (log.html).",
+    "ko": "선택한 바람 정보를 공유 RideLog 목록(log.html)에 추가합니다.",
+    "zh": "将所选风况添加到公共 RideLog 列表（log.html）。",
+    "el": "Προσθέτει τα επιλεγμένα στοιχεία ανέμου στην κοινή λίστα RideLog (log.html).",
+    "nl": "Voegt de gekozen windgegevens toe aan de gedeelde RideLog-lijst (log.html).",
+    "ar": "يضيف بيانات الرياح المحددة إلى قائمة RideLog المشتركة (log.html)."
   },
   "lurl.label": {
     "ja": "公開URL（空欄でもOK）",
@@ -577,7 +919,13 @@
     "es": "URL pública (Opcional)",
     "it": "URL pubblico (Facoltativo)",
     "pt": "URL pública (Opcional)",
-    "vi": "URL công khai (Tùy chọn)"
+    "vi": "URL công khai (Tùy chọn)",
+    "ru": "Ссылка на публикацию (необязательно)",
+    "ko": "공개 게시물 URL (선택)",
+    "zh": "公开帖子链接（可选）",
+    "el": "Δημόσιο URL ανάρτησης (προαιρετικό)",
+    "nl": "Openbare post-URL (optioneel)",
+    "ar": "رابط المنشور العام (اختياري)"
   },
   "lnick.label": {
     "ja": "ニックネーム（空欄可・端末に保存されます）",
@@ -587,7 +935,13 @@
     "es": "Apodo (Opcional, guardado aquí)",
     "it": "Nickname (Facoltativo, salvato sul dispositivo)",
     "pt": "Apelido (Opcional, salvo no aparelho)",
-    "vi": "Biệt danh (Tùy chọn, lưu trên máy)"
+    "vi": "Biệt danh (Tùy chọn, lưu trên máy)",
+    "ru": "Ник (необязательно, сохраняется на устройстве)",
+    "ko": "닉네임 (선택, 기기에 저장됨)",
+    "zh": "昵称（可选，保存在设备上）",
+    "el": "Ψευδώνυμο (προαιρετικό, αποθηκεύεται στη συσκευή)",
+    "nl": "Bijnaam (optioneel, opgeslagen op dit apparaat)",
+    "ar": "اسم مستعار (اختياري، يُحفظ على الجهاز)"
   },
   "ts.idle": {
     "ja": "🔒 人間確認は「RideLogを共有する」を押すと始まります。",
@@ -597,7 +951,13 @@
     "es": "🔒 La verificación inicia al tocar Compartir registro.",
     "it": "🔒 Verifica avviata toccando Condividi log.",
     "pt": "🔒 Verificação inicia ao tocar Compartilhar log.",
-    "vi": "🔒 Xác minh chạy khi bấm chia sẻ RideLog."
+    "vi": "🔒 Xác minh chạy khi bấm chia sẻ RideLog.",
+    "ru": "🔒 Проверка «я не робот» начнётся после нажатия «Поделиться RideLog».",
+    "ko": "🔒 'RideLog 공유'를 누르면 사람 확인이 시작됩니다.",
+    "zh": "🔒 点击“分享 RideLog”后将开始人机验证。",
+    "el": "🔒 Ο έλεγχος ανθρώπου ξεκινά όταν πατήσετε «Κοινοποίηση RideLog».",
+    "nl": "🔒 De mensencontrole start zodra je op ‘RideLog delen’ tikt.",
+    "ar": "🔒 يبدأ التحقق من أنك إنسان عند الضغط على «مشاركة RideLog»."
   },
   "btn.ts_retry": {
     "ja": "🔄 もう一度確認する",
@@ -607,7 +967,13 @@
     "es": "🔄 Reintentar",
     "it": "🔄 Riprova",
     "pt": "🔄 Tentar novamente",
-    "vi": "🔄 Kiểm tra lại"
+    "vi": "🔄 Kiểm tra lại",
+    "ru": "🔄 Повторить проверку",
+    "ko": "🔄 다시 확인",
+    "zh": "🔄 重新验证",
+    "el": "🔄 Επανάληψη ελέγχου",
+    "nl": "🔄 Opnieuw controleren",
+    "ar": "🔄 إعادة التحقق"
   },
   "btn.share_log": {
     "ja": "📝 RideLogを共有する",
@@ -617,7 +983,13 @@
     "es": "📝 Compartir RideLog",
     "it": "📝 Condividi RideLog",
     "pt": "📝 Compartilhar RideLog",
-    "vi": "📝 Chia sẻ RideLog"
+    "vi": "📝 Chia sẻ RideLog",
+    "ru": "📝 Поделиться RideLog",
+    "ko": "📝 RideLog 공유",
+    "zh": "📝 分享 RideLog",
+    "el": "📝 Κοινοποίηση RideLog",
+    "nl": "📝 RideLog delen",
+    "ar": "📝 مشاركة RideLog"
   },
   "urlask.msg": {
     "ja": "可能な場合は公開URLを指定してください。",
@@ -627,7 +999,13 @@
     "es": "Indica una URL pública si es posible.",
     "it": "Inserisci un URL pubblico se disponibile.",
     "pt": "Informe uma URL pública se possível.",
-    "vi": "Hãy nhập URL công khai nếu có."
+    "vi": "Hãy nhập URL công khai nếu có.",
+    "ru": "Если есть, укажите ссылку на публичную публикацию.",
+    "ko": "공개 URL이 있다면 입력해 주세요.",
+    "zh": "如有公开链接，请填写。",
+    "el": "Αν υπάρχει δημόσιο URL, παρακαλούμε εισαγάγετέ το.",
+    "nl": "Vul een openbare URL in als je die hebt.",
+    "ar": "يُرجى إدخال رابط عام إن وُجد."
   },
   "btn.urlask_skip": {
     "ja": "公開URLを指定しないで進む",
@@ -637,7 +1015,13 @@
     "es": "Continuar sin URL",
     "it": "Continua senza URL",
     "pt": "Continuar sem URL",
-    "vi": "Tiếp tục không cần URL"
+    "vi": "Tiếp tục không cần URL",
+    "ru": "Продолжить без ссылки",
+    "ko": "URL 없이 계속",
+    "zh": "不填链接继续",
+    "el": "Συνέχεια χωρίς URL",
+    "nl": "Doorgaan zonder URL",
+    "ar": "المتابعة بدون رابط"
   },
   "btn.back": {
     "ja": "戻る",
@@ -647,7 +1031,13 @@
     "es": "Volver",
     "it": "Indietro",
     "pt": "Voltar",
-    "vi": "Quay lại"
+    "vi": "Quay lại",
+    "ru": "Назад",
+    "ko": "뒤로",
+    "zh": "返回",
+    "el": "Πίσω",
+    "nl": "Terug",
+    "ar": "رجوع"
   },
   "conf.msg": {
     "ja": "この内容で共有します。よろしいですか？",
@@ -657,7 +1047,13 @@
     "es": "¿Compartir con estos datos?",
     "it": "Condividere con questi dettagli?",
     "pt": "Compartilhar com estes dados?",
-    "vi": "Chia sẻ với nội dung này?"
+    "vi": "Chia sẻ với nội dung này?",
+    "ru": "Поделиться с этими данными?",
+    "ko": "이 내용으로 공유할까요?",
+    "zh": "按以上内容分享吗？",
+    "el": "Να γίνει κοινοποίηση με αυτά τα στοιχεία;",
+    "nl": "Delen met deze gegevens?",
+    "ar": "هل تريد المشاركة بهذه التفاصيل؟"
   },
   "btn.conf_yes": {
     "ja": "✅ はい、共有する（1回だけ）",
@@ -667,7 +1063,13 @@
     "es": "✅ Sí, compartir (1 vez)",
     "it": "✅ Sì, condividi (1 volta)",
     "pt": "✅ Sim, compartilhar (1 vez)",
-    "vi": "✅ Có, chia sẻ (1 lần)"
+    "vi": "✅ Có, chia sẻ (1 lần)",
+    "ru": "✅ Да, поделиться один раз",
+    "ko": "✅ 예, 한 번 공유",
+    "zh": "✅ 是，分享一次",
+    "el": "✅ Ναι, μία κοινοποίηση",
+    "nl": "✅ Ja, één keer delen",
+    "ar": "✅ نعم، شارك مرة واحدة"
   },
   "btn.cancel": {
     "ja": "やめる",
@@ -677,7 +1079,13 @@
     "es": "Cancelar",
     "it": "Annulla",
     "pt": "Cancelar",
-    "vi": "Hủy"
+    "vi": "Hủy",
+    "ru": "Отмена",
+    "ko": "취소",
+    "zh": "取消",
+    "el": "Ακύρωση",
+    "nl": "Annuleren",
+    "ar": "إلغاء"
   },
   "done.msg": {
     "ja": "✅ RideLogを共有しました。ありがとうございます！",
@@ -687,7 +1095,13 @@
     "es": "✅ RideLog compartido. ¡Gracias!",
     "it": "✅ RideLog condiviso. Grazie!",
     "pt": "✅ RideLog compartilhado. Obrigado!",
-    "vi": "✅ Đã chia sẻ RideLog. Cảm ơn bạn!"
+    "vi": "✅ Đã chia sẻ RideLog. Cảm ơn bạn!",
+    "ru": "✅ RideLog опубликован. Спасибо!",
+    "ko": "✅ RideLog를 공유했습니다. 감사합니다!",
+    "zh": "✅ RideLog 已分享，谢谢！",
+    "el": "✅ Το RideLog κοινοποιήθηκε. Ευχαριστούμε!",
+    "nl": "✅ RideLog gedeeld. Bedankt!",
+    "ar": "✅ تمت مشاركة RideLog. شكرًا لك!"
   },
   "done.wait": {
     "ja": "一覧に表示されるまで数分かかることがあります。",
@@ -697,7 +1111,13 @@
     "es": "Puede tardar unos minutos.",
     "it": "Può richiedere alcuni minuti.",
     "pt": "Pode levar alguns minutos.",
-    "vi": "Có thể mất vài phút để hiển thị."
+    "vi": "Có thể mất vài phút để hiển thị.",
+    "ru": "Публикация может появиться через несколько минут.",
+    "ko": "표시되기까지 몇 분 걸릴 수 있습니다.",
+    "zh": "可能需要几分钟才会显示。",
+    "el": "Μπορεί να χρειαστούν μερικά λεπτά για να εμφανιστεί.",
+    "nl": "Het kan een paar minuten duren voordat het zichtbaar is.",
+    "ar": "قد يستغرق ظهورها بضع دقائق."
   },
   "sec6.foot": {
     "ja": "※重複送信や短時間の連続送信は制限されます。",
@@ -707,7 +1127,13 @@
     "es": "*Duplicados y envíos muy seguidos limitados.",
     "it": "*Duplicati e invii troppo ravvicinati limitati.",
     "pt": "*Duplicados e envios muito rápidos limitados.",
-    "vi": "*Hạn chế gửi trùng hoặc gửi liên tục."
+    "vi": "*Hạn chế gửi trùng hoặc gửi liên tục.",
+    "ru": "*Повторные и слишком частые отправки ограничиваются.",
+    "ko": "*중복·연속 제출은 횟수가 제한됩니다.",
+    "zh": "*重复或过于频繁的提交会受到频率限制。",
+    "el": "*Οι διπλές ή πολύ συχνές υποβολές περιορίζονται.",
+    "nl": "*Dubbele of snel herhaalde inzendingen worden beperkt.",
+    "ar": "*يتم تقييد عمليات الإرسال المكررة أو المتتالية بسرعة."
   },
   "log.title": {
     "ja": "RideLog一覧｜ウイングフォイル・ウインドサーフィン・カイトサーフィン・パラウイング",
@@ -717,7 +1143,13 @@
     "es": "Lista de RideLog | WingFoil, Windsurf, Kitesurf, ParaWing",
     "it": "Elenco RideLog | WingFoil, Windsurf, Kitesurf, ParaWing",
     "pt": "Lista de RideLog | WingFoil, Windsurf, Kitesurf, ParaWing",
-    "vi": "Danh sách RideLog | Lướt ván cánh, Lướt ván buồm, Lướt ván diều, ParaWing"
+    "vi": "Danh sách RideLog | Lướt ván cánh, Lướt ván buồm, Lướt ván diều, ParaWing",
+    "ru": "Список RideLog | Вингфойл, виндсёрфинг, кайтсёрфинг, ParaWing",
+    "ko": "RideLog 목록 | 윙포일·윈드서핑·카이트서핑·파라윙",
+    "zh": "RideLog 列表 | WingFoil·风帆冲浪·风筝冲浪·ParaWing",
+    "el": "Λίστα RideLog | WingFoil, Windsurf, Kitesurf, ParaWing",
+    "nl": "RideLog-lijst | WingFoil, windsurfen, kitesurfen, ParaWing",
+    "ar": "قائمة RideLog | ونغ فويل، ويند سيرف، كايت سيرف، ParaWing"
   },
   "log.meta_desc": {
     "ja": "ウイングフォイル・ウインドサーフィン・カイトサーフィン・パラウイングのRideLog（時間別の風速・風向き）を投稿・閲覧できる無料の掲示板です。動画がなくても投稿OK。",
@@ -727,7 +1159,13 @@
     "es": "Tablero gratuito para publicar y ver RideLog (viento por hora) de WingFoil, windsurf, kitesurf y ParaWing. No hace falta vídeo.",
     "it": "Bacheca gratuita per pubblicare e consultare RideLog (vento orario) di WingFoil, windsurf, kitesurf e ParaWing. Il video non è obbligatorio.",
     "pt": "Quadro gratuito para publicar e ver RideLog (vento por hora) de WingFoil, windsurf, kitesurf e ParaWing. Vídeo não é obrigatório.",
-    "vi": "Bảng miễn phí để đăng và xem RideLog (gió theo giờ) cho lướt ván cánh, lướt ván buồm, lướt ván diều và ParaWing. Không cần video."
+    "vi": "Bảng miễn phí để đăng và xem RideLog (gió theo giờ) cho lướt ván cánh, lướt ván buồm, lướt ván diều và ParaWing. Không cần video.",
+    "ru": "Бесплатная доска для публикации и просмотра RideLog (почасовая скорость и направление ветра) по вингфойлу, виндсёрфингу, кайтсёрфингу и ParaWing. Видео не требуется.",
+    "ko": "윙포일·윈드서핑·카이트서핑·파라윙의 RideLog(시간별 풍속·풍향)를 올리고 둘러볼 수 있는 무료 게시판입니다. 영상 없이도 이용할 수 있어요.",
+    "zh": "免费的 RideLog（每小时风速与风向）发布与浏览平台，适用于 WingFoil、风帆冲浪、风筝冲浪和 ParaWing。无需视频。",
+    "el": "Ένας δωρεάν πίνακας για ανάρτηση και περιήγηση RideLog (ωριαία ταχύτητα και κατεύθυνση ανέμου) για WingFoil, Windsurf, Kitesurf και ParaWing. Δεν απαιτείται βίντεο.",
+    "nl": "Een gratis prikbord om RideLog (windsnelheid en -richting per uur) te plaatsen en te bekijken voor WingFoil, windsurfen, kitesurfen en ParaWing. Geen video nodig.",
+    "ar": "لوحة مجانية لنشر وتصفح RideLog (سرعة الرياح واتجاهها كل ساعة) لرياضات ونغ فويل وويند سيرف وكايت سيرف وParaWing. لا حاجة إلى فيديو."
   },
   "log.heading": {
     "ja": "🌬 RideLog一覧",
@@ -737,7 +1175,13 @@
     "es": "🌬 Lista de RideLog",
     "it": "🌬 Elenco RideLog",
     "pt": "🌬 Lista de RideLog",
-    "vi": "🌬 Danh sách RideLog"
+    "vi": "🌬 Danh sách RideLog",
+    "ru": "🌬 Список RideLog",
+    "ko": "🌬 RideLog 목록",
+    "zh": "🌬 RideLog 列表",
+    "el": "🌬 Λίστα RideLog",
+    "nl": "🌬 RideLog-lijst",
+    "ar": "🌬 قائمة RideLog"
   },
   "log.post_btn": {
     "ja": "＋ RideLogを投稿する",
@@ -747,7 +1191,13 @@
     "es": "+ Publicar un RideLog",
     "it": "+ Pubblica un RideLog",
     "pt": "+ Publicar um RideLog",
-    "vi": "+ Đăng RideLog"
+    "vi": "+ Đăng RideLog",
+    "ru": "+ Добавить RideLog",
+    "ko": "+ RideLog 올리기",
+    "zh": "+ 发布 RideLog",
+    "el": "+ Νέο RideLog",
+    "nl": "+ RideLog plaatsen",
+    "ar": "+ نشر RideLog"
   },
   "log.welcome_title": {
     "ja": "🤝 だれでも気軽にRideLogを投稿できます！みんなで情報共有しよう",
@@ -757,7 +1207,13 @@
     "es": "🤝 ¡Cualquiera puede publicar un RideLog! Compartamos información",
     "it": "🤝 Chiunque può pubblicare un RideLog! Condividiamo le informazioni",
     "pt": "🤝 Qualquer pessoa pode publicar um RideLog! Vamos partilhar informação",
-    "vi": "🤝 Ai cũng có thể đăng RideLog! Cùng chia sẻ thông tin nhé"
+    "vi": "🤝 Ai cũng có thể đăng RideLog! Cùng chia sẻ thông tin nhé",
+    "ru": "🤝 Опубликовать RideLog может каждый! Делимся информацией вместе",
+    "ko": "🤝 누구나 RideLog를 올릴 수 있어요! 함께 정보를 나눠요",
+    "zh": "🤝 人人都可以发布 RideLog！一起分享信息吧",
+    "el": "🤝 Όλοι μπορούν να αναρτήσουν RideLog! Ας μοιραστούμε πληροφορίες μαζί",
+    "nl": "🤝 Iedereen kan een RideLog plaatsen! Laten we samen info delen",
+    "ar": "🤝 يمكن لأي شخص نشر RideLog! لنتشارك المعلومات معًا"
   },
   "log.welcome_text": {
     "ja": "「今日はこんな感じで楽しんでたよ！」という現地のリアルな体感をみんなで持ち寄る掲示板です。動画がなくても、風データだけの投稿も大歓迎です。",
@@ -767,7 +1223,13 @@
     "es": "Un tablero donde todos comparten sus sensaciones reales en el spot: «¡Así disfruté hoy!». Las publicaciones solo con datos de viento, sin vídeo, son muy bienvenidas.",
     "it": "Una bacheca dove tutti condividono le sensazioni reali sul posto: «Ecco come mi sono divertito oggi!». Sono benvenuti anche i post con soli dati sul vento, senza video.",
     "pt": "Um quadro onde todos partilham as sensações reais no local: «Foi assim que aproveitei hoje!». Publicações só com dados de vento, sem vídeo, são muito bem-vindas.",
-    "vi": "Bảng nơi mọi người chia sẻ cảm nhận thực tế tại điểm chơi: “Hôm nay mình đã chơi như thế này!”. Bài đăng chỉ có dữ liệu gió, không cần video, đều được hoan nghênh."
+    "vi": "Bảng nơi mọi người chia sẻ cảm nhận thực tế tại điểm chơi: “Hôm nay mình đã chơi như thế này!”. Bài đăng chỉ có dữ liệu gió, không cần video, đều được hoan nghênh.",
+    "ru": "Доска, где каждый делится живыми впечатлениями на месте: «Вот как я сегодня покатался!». Записи только с данными о ветре, без видео, очень приветствуются.",
+    "ko": "“오늘은 이렇게 즐겼어요!” 같은 현장의 생생한 느낌을 모두가 나누는 게시판입니다. 영상 없이 바람 정보만 올리는 글도 대환영입니다.",
+    "zh": "这是一个大家分享现场真实感受的平台，比如“今天我是这样玩的！”。只有风况数据、没有视频的帖子也非常欢迎。",
+    "el": "Ένας πίνακας όπου όλοι μοιράζονται πραγματικές εντυπώσεις από το spot, όπως «Έτσι απόλαυσα τη σημερινή μέρα!». Αναρτήσεις μόνο με δεδομένα ανέμου, χωρίς βίντεο, είναι ευπρόσδεκτες.",
+    "nl": "Een prikbord waar iedereen echte indrukken ter plekke deelt, zoals “Zo heb ik vandaag genoten!”. Berichten met alleen winddata, zonder video, zijn van harte welkom.",
+    "ar": "لوحة يشارك فيها الجميع انطباعاتهم الحقيقية من الموقع مثل «هكذا استمتعت اليوم!». المنشورات التي تحتوي على بيانات الرياح فقط وبدون فيديو مرحّب بها جدًا."
   },
   "log.welcome_note": {
     "ja": "※風速や風向きは厳密な数値でなくても大丈夫です。すべて投稿者本人の感覚による目安として気軽に入力してください。",
@@ -777,7 +1239,13 @@
     "es": "* La velocidad y la dirección del viento no tienen que ser exactas. Todo es una estimación personal de quien publica, así que introdúcelo con tranquilidad.",
     "it": "* Velocità e direzione del vento non devono essere precise. Sono tutte stime personali di chi pubblica, quindi inseriscile con tranquillità.",
     "pt": "* A velocidade e a direção do vento não precisam de ser exatas. Tudo é uma estimativa pessoal de quem publica, por isso preencha à vontade.",
-    "vi": "* Tốc độ và hướng gió không cần chính xác tuyệt đối. Tất cả chỉ là ước lượng theo cảm nhận của người đăng, cứ nhập thoải mái nhé."
+    "vi": "* Tốc độ và hướng gió không cần chính xác tuyệt đối. Tất cả chỉ là ước lượng theo cảm nhận của người đăng, cứ nhập thoải mái nhé.",
+    "ru": "* Скорость и направление ветра не обязаны быть точными. Всё это — приблизительная оценка автора, так что вводите спокойно, без лишней строгости.",
+    "ko": "* 풍속과 풍향은 정확하지 않아도 괜찮습니다. 모두 작성자의 대략적인 추정이니 부담 없이 입력해 주세요.",
+    "zh": "* 风速和风向不必精确。一切均为发布者的大致估计，请放心随意填写。",
+    "el": "* Η ταχύτητα και η κατεύθυνση του ανέμου δεν χρειάζεται να είναι ακριβείς. Όλα είναι εκτιμήσεις του ίδιου του χρήστη, οπότε συμπληρώστε τα άνετα.",
+    "nl": "* Windsnelheid en -richting hoeven niet exact te zijn. Alles is een ruwe schatting van de plaatser, dus vul het gerust vrijblijvend in.",
+    "ar": "* ليس من الضروري أن تكون سرعة الرياح واتجاهها دقيقين. كل شيء تقدير تقريبي من الناشر، فلا تتردد في إدخاله بسهولة."
   },
   "log.saved_banner": {
     "ja": "✅ 保存直後のため、反映に数秒〜数十秒かかる場合があります。見当たらない場合は再読込を押してください。",
@@ -787,7 +1255,13 @@
     "es": "✅ Guardado hace un momento. Puede tardar de unos segundos a un minuto en aparecer. Si no lo ves, pulsa Recargar.",
     "it": "✅ Appena salvato. Potrebbero volerci da pochi secondi a un minuto. Se non lo vedi, premi Ricarica.",
     "pt": "✅ Acabou de ser guardado. Pode demorar de alguns segundos a um minuto a aparecer. Se não vir, carregue em Recarregar.",
-    "vi": "✅ Vừa lưu xong. Có thể mất vài giây đến một phút để hiển thị. Nếu chưa thấy, hãy bấm Tải lại."
+    "vi": "✅ Vừa lưu xong. Có thể mất vài giây đến một phút để hiển thị. Nếu chưa thấy, hãy bấm Tải lại.",
+    "ru": "✅ Сохранено. Запись может появиться через несколько секунд или минуту. Если её не видно, нажмите «Обновить».",
+    "ko": "✅ 방금 저장했습니다. 표시되기까지 몇 초에서 1분쯤 걸릴 수 있어요. 보이지 않으면 새로고침을 눌러 주세요.",
+    "zh": "✅ 已保存。可能需要几秒到一分钟才会显示。如果没有看到，请点击“重新加载”。",
+    "el": "✅ Αποθηκεύτηκε. Ίσως χρειαστούν από λίγα δευτερόλεπτα έως ένα λεπτό για να εμφανιστεί. Αν δεν το βλέπετε, πατήστε «Επαναφόρτωση».",
+    "nl": "✅ Zojuist opgeslagen. Het kan enkele seconden tot een minuut duren voordat het verschijnt. Zie je het niet, druk dan op Herladen.",
+    "ar": "✅ تم الحفظ للتو. قد يستغرق الظهور من بضع ثوانٍ إلى دقيقة. إذا لم تره، فاضغط «إعادة التحميل»."
   },
   "log.reload": {
     "ja": "↻ 再読込",
@@ -797,7 +1271,13 @@
     "es": "↻ Recargar",
     "it": "↻ Ricarica",
     "pt": "↻ Recarregar",
-    "vi": "↻ Tải lại"
+    "vi": "↻ Tải lại",
+    "ru": "↻ Обновить",
+    "ko": "↻ 새로고침",
+    "zh": "↻ 重新加载",
+    "el": "↻ Επαναφόρτωση",
+    "nl": "↻ Herladen",
+    "ar": "↻ إعادة التحميل"
   },
   "log.filter_btn": {
     "ja": "🔍 絞り込み（期間・スポット・ニックネーム）",
@@ -807,7 +1287,13 @@
     "es": "🔍 Filtrar (periodo, spot, apodo)",
     "it": "🔍 Filtra (periodo, spot, nickname)",
     "pt": "🔍 Filtrar (período, spot, apelido)",
-    "vi": "🔍 Lọc (thời gian, điểm chơi, biệt danh)"
+    "vi": "🔍 Lọc (thời gian, điểm chơi, biệt danh)",
+    "ru": "🔍 Фильтр (период, спот, ник)",
+    "ko": "🔍 필터 (기간, 스팟, 닉네임)",
+    "zh": "🔍 筛选（时间段、地点、昵称）",
+    "el": "🔍 Φίλτρο (περίοδος, spot, ψευδώνυμο)",
+    "nl": "🔍 Filter (periode, spot, bijnaam)",
+    "ar": "🔍 تصفية (الفترة، الموقع، الاسم المستعار)"
   },
   "log.copy_url": {
     "ja": "🔗 URLコピー",
@@ -817,7 +1303,13 @@
     "es": "🔗 Copiar URL",
     "it": "🔗 Copia URL",
     "pt": "🔗 Copiar URL",
-    "vi": "🔗 Sao chép URL"
+    "vi": "🔗 Sao chép URL",
+    "ru": "🔗 Копировать ссылку",
+    "ko": "🔗 URL 복사",
+    "zh": "🔗 复制链接",
+    "el": "🔗 Αντιγραφή URL",
+    "nl": "🔗 URL kopiëren",
+    "ar": "🔗 نسخ الرابط"
   },
   "log.update": {
     "ja": "↻ 更新",
@@ -827,7 +1319,13 @@
     "es": "↻ Actualizar",
     "it": "↻ Aggiorna",
     "pt": "↻ Atualizar",
-    "vi": "↻ Làm mới"
+    "vi": "↻ Làm mới",
+    "ru": "↻ Обновить",
+    "ko": "↻ 새로고침",
+    "zh": "↻ 刷新",
+    "el": "↻ Ανανέωση",
+    "nl": "↻ Vernieuwen",
+    "ar": "↻ تحديث"
   },
   "log.date_from": {
     "ja": "から（空欄＝すべて）",
@@ -837,7 +1335,13 @@
     "es": "Desde (vacío = todo)",
     "it": "Dal (vuoto = tutto)",
     "pt": "De (vazio = tudo)",
-    "vi": "Từ (để trống = tất cả)"
+    "vi": "Từ (để trống = tất cả)",
+    "ru": "С (пусто = все)",
+    "ko": "시작일 (비우면 전체)",
+    "zh": "起始日期（留空 = 全部）",
+    "el": "Από (κενό = όλα)",
+    "nl": "Van (leeg = alles)",
+    "ar": "من (فارغ = الكل)"
   },
   "log.date_to": {
     "ja": "まで（初期値：今日）",
@@ -847,7 +1351,13 @@
     "es": "Hasta (por defecto: hoy)",
     "it": "Al (predefinito: oggi)",
     "pt": "Até (predefinido: hoje)",
-    "vi": "Đến (mặc định: hôm nay)"
+    "vi": "Đến (mặc định: hôm nay)",
+    "ru": "По (по умолчанию — сегодня)",
+    "ko": "종료일 (기본값: 오늘)",
+    "zh": "截止日期（默认：今天）",
+    "el": "Έως (προεπιλογή: σήμερα)",
+    "nl": "Tot (standaard: vandaag)",
+    "ar": "إلى (الافتراضي: اليوم)"
   },
   "log.date_hint": {
     "ja": "日付はカレンダーから選べます。",
@@ -857,7 +1367,13 @@
     "es": "Elige las fechas en el calendario.",
     "it": "Scegli le date dal calendario.",
     "pt": "Escolha as datas no calendário.",
-    "vi": "Chọn ngày từ lịch."
+    "vi": "Chọn ngày từ lịch.",
+    "ru": "Выберите даты в календаре.",
+    "ko": "달력에서 날짜를 선택하세요.",
+    "zh": "请从日历中选择日期。",
+    "el": "Επιλέξτε ημερομηνίες από το ημερολόγιο.",
+    "nl": "Kies datums in de kalender.",
+    "ar": "اختر التواريخ من التقويم."
   },
   "log.spot": {
     "ja": "スポット",
@@ -867,7 +1383,13 @@
     "es": "Spot",
     "it": "Spot",
     "pt": "Spot",
-    "vi": "Điểm chơi"
+    "vi": "Điểm chơi",
+    "ru": "Спот",
+    "ko": "스팟",
+    "zh": "地点",
+    "el": "Spot",
+    "nl": "Spot",
+    "ar": "الموقع"
   },
   "log.spot_ph": {
     "ja": "スポット検索（日本語・English・現地語・国名など）",
@@ -877,7 +1399,13 @@
     "es": "Buscar spot (japonés, inglés, nombre local, país…)",
     "it": "Cerca spot (giapponese, inglese, nome locale, paese…)",
     "pt": "Pesquisar spot (japonês, inglês, nome local, país…)",
-    "vi": "Tìm điểm chơi (tiếng Nhật, English, tên địa phương, quốc gia…)"
+    "vi": "Tìm điểm chơi (tiếng Nhật, English, tên địa phương, quốc gia…)",
+    "ru": "Поиск спота (японский, английский, местное название, страна…)",
+    "ko": "스팟 검색 (일본어, 영어, 현지 이름, 국가…)",
+    "zh": "搜索地点（日语、英语、当地名称、国家…）",
+    "el": "Αναζήτηση spot (ιαπωνικά, αγγλικά, τοπικό όνομα, χώρα…)",
+    "nl": "Spots zoeken (Japans, Engels, lokale naam, land…)",
+    "ar": "ابحث عن موقع (يابانية، إنجليزية، اسم محلي، دولة…)"
   },
   "log.spot_none": {
     "ja": "該当するスポットがありません",
@@ -887,7 +1415,13 @@
     "es": "Ningún spot coincide",
     "it": "Nessuno spot corrispondente",
     "pt": "Nenhum spot encontrado",
-    "vi": "Không có điểm chơi phù hợp"
+    "vi": "Không có điểm chơi phù hợp",
+    "ru": "Подходящих спотов нет",
+    "ko": "일치하는 스팟이 없습니다",
+    "zh": "没有匹配的地点",
+    "el": "Δεν βρέθηκαν spots",
+    "nl": "Geen overeenkomende spots",
+    "ar": "لا توجد مواقع مطابقة"
   },
   "log.nick": {
     "ja": "ニックネーム",
@@ -897,7 +1431,13 @@
     "es": "Apodo",
     "it": "Nickname",
     "pt": "Apelido",
-    "vi": "Biệt danh"
+    "vi": "Biệt danh",
+    "ru": "Ник",
+    "ko": "닉네임",
+    "zh": "昵称",
+    "el": "Ψευδώνυμο",
+    "nl": "Bijnaam",
+    "ar": "الاسم المستعار"
   },
   "log.nick_ph": {
     "ja": "ニックネームで絞り込み…",
@@ -907,7 +1447,13 @@
     "es": "Filtrar por apodo…",
     "it": "Filtra per nickname…",
     "pt": "Filtrar por apelido…",
-    "vi": "Lọc theo biệt danh…"
+    "vi": "Lọc theo biệt danh…",
+    "ru": "Фильтр по нику…",
+    "ko": "닉네임으로 필터…",
+    "zh": "按昵称筛选…",
+    "el": "Φίλτρο ανά ψευδώνυμο…",
+    "nl": "Filteren op bijnaam…",
+    "ar": "التصفية بالاسم المستعار…"
   },
   "log.reset_all": {
     "ja": "すべて解除",
@@ -917,7 +1463,13 @@
     "es": "Borrar todo",
     "it": "Cancella tutto",
     "pt": "Limpar tudo",
-    "vi": "Xóa tất cả"
+    "vi": "Xóa tất cả",
+    "ru": "Сбросить всё",
+    "ko": "모두 지우기",
+    "zh": "全部清除",
+    "el": "Εκκαθάριση όλων",
+    "nl": "Alles wissen",
+    "ar": "مسح الكل"
   },
   "log.legend_title": {
     "ja": "風速",
@@ -927,7 +1479,13 @@
     "es": "Velocidad del viento",
     "it": "Velocità del vento",
     "pt": "Velocidade do vento",
-    "vi": "Tốc độ gió"
+    "vi": "Tốc độ gió",
+    "ru": "Скорость ветра",
+    "ko": "풍속",
+    "zh": "风速",
+    "el": "Ταχύτητα ανέμου",
+    "nl": "Windsnelheid",
+    "ar": "سرعة الرياح"
   },
   "log.legend_note": {
     "ja": "※風速や風向きは投稿者の感覚です ／ 矢印＝風の吹く向き（上が北） ／ ●＝風向未指定 ／ 上段: kn・下段: m/s",
@@ -937,7 +1495,13 @@
     "es": "* Velocidad y dirección del viento: estimación de quien publica / Flecha = hacia dónde sopla (arriba = N) / ● = sin dirección / arriba: kn, abajo: m/s",
     "it": "* Velocità e direzione del vento: stima di chi pubblica / Freccia = verso cui soffia (alto = N) / ● = senza direzione / sopra: kn, sotto: m/s",
     "pt": "* Velocidade e direção do vento: estimativa de quem publica / Seta = para onde sopra (topo = N) / ● = sem direção / cima: kn, baixo: m/s",
-    "vi": "* Tốc độ và hướng gió là ước lượng của người đăng / Mũi tên = hướng gió thổi tới (trên = B) / ● = không rõ hướng / trên: kn, dưới: m/s"
+    "vi": "* Tốc độ và hướng gió là ước lượng của người đăng / Mũi tên = hướng gió thổi tới (trên = B) / ● = không rõ hướng / trên: kn, dưới: m/s",
+    "ru": "* Скорость и направление ветра — оценка автора / Стрелка = по ветру (верх = С) / ● = направление не указано / Вверху: kn, внизу: m/s",
+    "ko": "* 풍속·풍향은 작성자의 추정치입니다 / 화살표 = 바람이 향하는 방향 (위쪽 = 북) / ● = 풍향 없음 / 위: kn, 아래: m/s",
+    "zh": "* 风速和风向为发布者的估计值 / 箭头 = 下风方向（上方 = 北） / ● = 无风向 / 上：kn，下：m/s",
+    "el": "* Η ταχύτητα και η κατεύθυνση του ανέμου είναι εκτίμηση του χρήστη / Βέλος = προς τα πού φυσά (πάνω = Β) / ● = χωρίς κατεύθυνση / Πάνω: kn, κάτω: m/s",
+    "nl": "* Windsnelheid en -richting zijn een schatting van de plaatser / Pijl = meewind (boven = N) / ● = geen richting / Boven: kn, onder: m/s",
+    "ar": "* سرعة الرياح واتجاهها تقدير من الناشر / السهم = اتجاه هبوب الرياح (الأعلى = الشمال) / ● = بلا اتجاه / الأعلى: kn، الأسفل: m/s"
   },
   "log.unit_cap": {
     "ja": "上段: kn ／ 下段: m/s",
@@ -947,7 +1511,13 @@
     "es": "Arriba: kn / Abajo: m/s",
     "it": "Sopra: kn / Sotto: m/s",
     "pt": "Cima: kn / Baixo: m/s",
-    "vi": "Trên: kn / Dưới: m/s"
+    "vi": "Trên: kn / Dưới: m/s",
+    "ru": "Вверху: kn / внизу: m/s",
+    "ko": "위: kn / 아래: m/s",
+    "zh": "上：kn / 下：m/s",
+    "el": "Πάνω: kn / Κάτω: m/s",
+    "nl": "Boven: kn / Onder: m/s",
+    "ar": "الأعلى: kn / الأسفل: m/s"
   },
   "log.loading": {
     "ja": "ログを読み込み中…",
@@ -957,7 +1527,13 @@
     "es": "Cargando registros…",
     "it": "Caricamento dei log…",
     "pt": "A carregar registos…",
-    "vi": "Đang tải log…"
+    "vi": "Đang tải log…",
+    "ru": "Загрузка записей…",
+    "ko": "로그 불러오는 중…",
+    "zh": "正在加载记录…",
+    "el": "Φόρτωση logs…",
+    "nl": "Logs laden…",
+    "ar": "جارٍ تحميل السجلات…"
   },
   "log.status_all": {
     "ja": "全{total}件（最新順）",
@@ -967,7 +1543,13 @@
     "es": "{total} registros (más recientes primero)",
     "it": "{total} log (dal più recente)",
     "pt": "{total} registos (mais recentes primeiro)",
-    "vi": "{total} log (mới nhất trước)"
+    "vi": "{total} log (mới nhất trước)",
+    "ru": "Записей: {total} (сначала новые)",
+    "ko": "로그 {total}건 (최신순)",
+    "zh": "共 {total} 条记录（最新在前）",
+    "el": "{total} logs (πρώτα τα νεότερα)",
+    "nl": "{total} logs (nieuwste eerst)",
+    "ar": "{total} سجل (الأحدث أولًا)"
   },
   "log.status_filtered": {
     "ja": "絞り込み: {hit}件 / 全{total}件（最新順）",
@@ -977,7 +1559,13 @@
     "es": "Filtrado: {hit} de {total} registros (más recientes primero)",
     "it": "Filtrati: {hit} su {total} log (dal più recente)",
     "pt": "Filtrado: {hit} de {total} registos (mais recentes primeiro)",
-    "vi": "Đã lọc: {hit} / {total} log (mới nhất trước)"
+    "vi": "Đã lọc: {hit} / {total} log (mới nhất trước)",
+    "ru": "Отфильтровано: {hit} из {total} (сначала новые)",
+    "ko": "필터 결과: 전체 {total}건 중 {hit}건 (최신순)",
+    "zh": "筛选结果：共 {total} 条中的 {hit} 条（最新在前）",
+    "el": "Φιλτραρισμένα: {hit} από {total} logs (πρώτα τα νεότερα)",
+    "nl": "Gefilterd: {hit} van {total} logs (nieuwste eerst)",
+    "ar": "بعد التصفية: {hit} من أصل {total} سجل (الأحدث أولًا)"
   },
   "log.empty": {
     "ja": "条件に一致するRideLogがありません。",
@@ -987,7 +1575,13 @@
     "es": "Ningún RideLog coincide con los filtros.",
     "it": "Nessun RideLog corrisponde ai filtri.",
     "pt": "Nenhum RideLog corresponde aos filtros.",
-    "vi": "Không có RideLog nào phù hợp với bộ lọc."
+    "vi": "Không có RideLog nào phù hợp với bộ lọc.",
+    "ru": "Нет записей RideLog, подходящих под фильтры.",
+    "ko": "필터에 맞는 RideLog가 없습니다.",
+    "zh": "没有符合筛选条件的 RideLog。",
+    "el": "Κανένα RideLog δεν ταιριάζει με τα φίλτρα σας.",
+    "nl": "Geen RideLog komt overeen met je filters.",
+    "ar": "لا توجد سجلات RideLog تطابق عوامل التصفية."
   },
   "log.more": {
     "ja": "さらに表示する",
@@ -997,7 +1591,13 @@
     "es": "Mostrar más",
     "it": "Mostra altro",
     "pt": "Mostrar mais",
-    "vi": "Xem thêm"
+    "vi": "Xem thêm",
+    "ru": "Показать ещё",
+    "ko": "더 보기",
+    "zh": "显示更多",
+    "el": "Περισσότερα",
+    "nl": "Meer tonen",
+    "ar": "عرض المزيد"
   },
   "log.unknown_date": {
     "ja": "日付不明",
@@ -1007,7 +1607,13 @@
     "es": "Fecha desconocida",
     "it": "Data sconosciuta",
     "pt": "Data desconhecida",
-    "vi": "Không rõ ngày"
+    "vi": "Không rõ ngày",
+    "ru": "Дата неизвестна",
+    "ko": "날짜 미상",
+    "zh": "日期未知",
+    "el": "Άγνωστη ημερομηνία",
+    "nl": "Onbekende datum",
+    "ar": "تاريخ غير معروف"
   },
   "log.unknown_spot": {
     "ja": "不明",
@@ -1017,7 +1623,13 @@
     "es": "Desconocido",
     "it": "Sconosciuto",
     "pt": "Desconhecido",
-    "vi": "Không rõ"
+    "vi": "Không rõ",
+    "ru": "Неизвестно",
+    "ko": "알 수 없음",
+    "zh": "未知",
+    "el": "Άγνωστο",
+    "nl": "Onbekend",
+    "ar": "غير معروف"
   },
   "log.anon": {
     "ja": "匿名",
@@ -1027,7 +1639,13 @@
     "es": "Anónimo",
     "it": "Anonimo",
     "pt": "Anónimo",
-    "vi": "Ẩn danh"
+    "vi": "Ẩn danh",
+    "ru": "Аноним",
+    "ko": "익명",
+    "zh": "匿名",
+    "el": "Ανώνυμος",
+    "nl": "Anoniem",
+    "ar": "مجهول"
   },
   "log.view_media": {
     "ja": "動画・投稿を見る",
@@ -1037,7 +1655,13 @@
     "es": "Ver vídeo / publicación",
     "it": "Guarda video / post",
     "pt": "Ver vídeo / publicação",
-    "vi": "Xem video / bài đăng"
+    "vi": "Xem video / bài đăng",
+    "ru": "Открыть видео / публикацию",
+    "ko": "영상 / 게시물 보기",
+    "zh": "查看视频 / 帖子",
+    "el": "Προβολή βίντεο / ανάρτησης",
+    "nl": "Video / post bekijken",
+    "ar": "عرض الفيديو / المنشور"
   },
   "log.table_aria": {
     "ja": "8時から18時の風速・風向",
@@ -1047,7 +1671,13 @@
     "es": "Velocidad y dirección del viento de 8 a 18 h",
     "it": "Velocità e direzione del vento dalle 8 alle 18",
     "pt": "Velocidade e direção do vento das 8 às 18 h",
-    "vi": "Tốc độ và hướng gió từ 8 đến 18 giờ"
+    "vi": "Tốc độ và hướng gió từ 8 đến 18 giờ",
+    "ru": "Скорость и направление ветра с 8:00 до 18:00",
+    "ko": "8시부터 18시까지의 풍속과 풍향",
+    "zh": "8:00 至 18:00 的风速与风向",
+    "el": "Ταχύτητα και κατεύθυνση ανέμου από τις 8:00 έως τις 18:00",
+    "nl": "Windsnelheid en -richting van 8:00 tot 18:00",
+    "ar": "سرعة الرياح واتجاهها من 8:00 إلى 18:00"
   },
   "log.copied": {
     "ja": "絞り込みURLをコピーしました！",
@@ -1057,7 +1687,13 @@
     "es": "¡URL de filtros copiada!",
     "it": "URL dei filtri copiato!",
     "pt": "URL dos filtros copiado!",
-    "vi": "Đã sao chép URL bộ lọc!"
+    "vi": "Đã sao chép URL bộ lọc!",
+    "ru": "Ссылка с фильтром скопирована!",
+    "ko": "필터 URL을 복사했습니다!",
+    "zh": "筛选链接已复制！",
+    "el": "Το URL φίλτρου αντιγράφηκε!",
+    "nl": "Filter-URL gekopieerd!",
+    "ar": "تم نسخ رابط التصفية!"
   },
   "log.copy_manual": {
     "ja": "アドレスバーのURLをコピーしてください。",
@@ -1067,7 +1703,13 @@
     "es": "Copia la URL desde la barra de direcciones.",
     "it": "Copia l’URL dalla barra degli indirizzi.",
     "pt": "Copie o URL da barra de endereços.",
-    "vi": "Hãy sao chép URL từ thanh địa chỉ."
+    "vi": "Hãy sao chép URL từ thanh địa chỉ.",
+    "ru": "Скопируйте ссылку из адресной строки.",
+    "ko": "주소창에서 URL을 복사해 주세요.",
+    "zh": "请从地址栏复制链接。",
+    "el": "Αντιγράψτε το URL από τη γραμμή διευθύνσεων.",
+    "nl": "Kopieer de URL uit de adresbalk.",
+    "ar": "يُرجى نسخ الرابط من شريط العنوان."
   },
   "log.load_fail": {
     "ja": "❌ ログの読み込みに失敗しました（{err}）。",
@@ -1077,7 +1719,13 @@
     "es": "❌ No se pudieron cargar los registros ({err}).",
     "it": "❌ Impossibile caricare i log ({err}).",
     "pt": "❌ Falha ao carregar os registos ({err}).",
-    "vi": "❌ Không tải được log ({err})."
+    "vi": "❌ Không tải được log ({err}).",
+    "ru": "❌ Не удалось загрузить записи ({err}).",
+    "ko": "❌ 로그를 불러오지 못했습니다 ({err}).",
+    "zh": "❌ 加载记录失败（{err}）。",
+    "el": "❌ Αποτυχία φόρτωσης logs ({err}).",
+    "nl": "❌ Logs laden mislukt ({err}).",
+    "ar": "❌ تعذّر تحميل السجلات ({err})."
   },
   "log.no_dir": {
     "ja": "風向なし",
@@ -1087,7 +1735,13 @@
     "es": "Sin dirección",
     "it": "Senza direzione",
     "pt": "Sem direção",
-    "vi": "Không rõ hướng"
+    "vi": "Không rõ hướng",
+    "ru": "Без направления",
+    "ko": "풍향 없음",
+    "zh": "无风向",
+    "el": "Χωρίς κατεύθυνση",
+    "nl": "Geen richting",
+    "ar": "بلا اتجاه"
   },
   "log.seo_sports": {
     "ja": "対応スポーツ：ウイングフォイル (WingFoil) ・ ウインドサーフィン (Windsurfing) ・ カイトサーフィン (Kitesurfing) ・ パラウイング (ParaWing)。あなたのRideLogを投稿・閲覧できます。",
@@ -1097,7 +1751,13 @@
     "es": "Deportes compatibles: WingFoil, windsurf (Windsurfing), kitesurf (Kitesurfing), ParaWing. Publica y consulta tu RideLog.",
     "it": "Sport supportati: WingFoil, windsurf (Windsurfing), kitesurf (Kitesurfing), ParaWing. Pubblica e consulta il tuo RideLog.",
     "pt": "Desportos suportados: WingFoil, windsurf (Windsurfing), kitesurf (Kitesurfing), ParaWing. Publique e consulte o seu RideLog.",
-    "vi": "Môn thể thao hỗ trợ: Lướt ván cánh (WingFoil), Lướt ván buồm (Windsurfing), Lướt ván diều (Kitesurfing), ParaWing. Đăng và xem RideLog của bạn."
+    "vi": "Môn thể thao hỗ trợ: Lướt ván cánh (WingFoil), Lướt ván buồm (Windsurfing), Lướt ván diều (Kitesurfing), ParaWing. Đăng và xem RideLog của bạn.",
+    "ru": "Поддерживаемые виды спорта: вингфойл (WingFoil), виндсёрфинг, кайтсёрфинг, ParaWing. Публикуйте и просматривайте RideLog своих сессий.",
+    "ko": "지원 종목: 윙포일(WingFoil), 윈드서핑, 카이트서핑, 파라윙. 세션 RideLog를 올리고 둘러보세요.",
+    "zh": "支持的运动：WingFoil（翼帆冲浪）、风帆冲浪、风筝冲浪、ParaWing。发布并浏览你的出海 RideLog。",
+    "el": "Υποστηριζόμενα αθλήματα: WingFoil, Windsurf, Kitesurf (Kiteboarding), ParaWing. Αναρτήστε και δείτε το RideLog των συνεδριών σας.",
+    "nl": "Ondersteunde sporten: WingFoil (wingfoilen), windsurfen, kitesurfen (kiteboarden), ParaWing. Plaats en bekijk je sessie-RideLog.",
+    "ar": "الرياضات المدعومة: ونغ فويل (WingFoil)، ويند سيرف، كايت سيرف، ParaWing. انشر وتصفّح سجل جلساتك RideLog."
   },
   "dir.N": {
     "ja": "北",
@@ -1107,7 +1767,13 @@
     "es": "N",
     "it": "N",
     "pt": "N",
-    "vi": "B"
+    "vi": "B",
+    "ru": "С",
+    "ko": "북",
+    "zh": "北",
+    "el": "Β",
+    "nl": "N",
+    "ar": "ش"
   },
   "dir.NE": {
     "ja": "北東",
@@ -1117,7 +1783,13 @@
     "es": "NE",
     "it": "NE",
     "pt": "NE",
-    "vi": "ĐB"
+    "vi": "ĐB",
+    "ru": "СВ",
+    "ko": "북동",
+    "zh": "东北",
+    "el": "ΒΑ",
+    "nl": "NO",
+    "ar": "ش‑شرق"
   },
   "dir.E": {
     "ja": "東",
@@ -1127,7 +1799,13 @@
     "es": "E",
     "it": "E",
     "pt": "L",
-    "vi": "Đ"
+    "vi": "Đ",
+    "ru": "В",
+    "ko": "동",
+    "zh": "东",
+    "el": "Α",
+    "nl": "O",
+    "ar": "شرق"
   },
   "dir.SE": {
     "ja": "南東",
@@ -1137,7 +1815,13 @@
     "es": "SE",
     "it": "SE",
     "pt": "SE",
-    "vi": "ĐN"
+    "vi": "ĐN",
+    "ru": "ЮВ",
+    "ko": "남동",
+    "zh": "东南",
+    "el": "ΝΑ",
+    "nl": "ZO",
+    "ar": "ج‑شرق"
   },
   "dir.S": {
     "ja": "南",
@@ -1147,7 +1831,13 @@
     "es": "S",
     "it": "S",
     "pt": "S",
-    "vi": "N"
+    "vi": "N",
+    "ru": "Ю",
+    "ko": "남",
+    "zh": "南",
+    "el": "Ν",
+    "nl": "Z",
+    "ar": "ج"
   },
   "dir.SW": {
     "ja": "南西",
@@ -1157,7 +1847,13 @@
     "es": "SO",
     "it": "SO",
     "pt": "SO",
-    "vi": "TN"
+    "vi": "TN",
+    "ru": "ЮЗ",
+    "ko": "남서",
+    "zh": "西南",
+    "el": "ΝΔ",
+    "nl": "ZW",
+    "ar": "ج‑غرب"
   },
   "dir.W": {
     "ja": "西",
@@ -1167,7 +1863,13 @@
     "es": "O",
     "it": "O",
     "pt": "O",
-    "vi": "T"
+    "vi": "T",
+    "ru": "З",
+    "ko": "서",
+    "zh": "西",
+    "el": "Δ",
+    "nl": "W",
+    "ar": "غرب"
   },
   "dir.NW": {
     "ja": "北西",
@@ -1177,7 +1879,13 @@
     "es": "NO",
     "it": "NO",
     "pt": "NO",
-    "vi": "TB"
+    "vi": "TB",
+    "ru": "СЗ",
+    "ko": "북서",
+    "zh": "西北",
+    "el": "ΒΔ",
+    "nl": "NW",
+    "ar": "ش‑غرب"
   },
   "log.period": {
     "ja": "期間",
@@ -1187,7 +1895,13 @@
     "es": "Período",
     "it": "Periodo",
     "pt": "Período",
-    "vi": "Khoảng thời gian"
+    "vi": "Khoảng thời gian",
+    "ru": "Период",
+    "ko": "기간",
+    "zh": "时间段",
+    "el": "Περίοδος",
+    "nl": "Periode",
+    "ar": "الفترة"
   },
   "log.tr_btn": {
     "ja": "🌐 翻訳",
@@ -1197,7 +1911,13 @@
     "es": "🌐 Traducir",
     "it": "🌐 Traduci",
     "pt": "🌐 Traduzir",
-    "vi": "🌐 Dịch"
+    "vi": "🌐 Dịch",
+    "ru": "🌐 Перевести",
+    "ko": "🌐 번역",
+    "zh": "🌐 翻译",
+    "el": "🌐 Μετάφραση",
+    "nl": "🌐 Vertalen",
+    "ar": "🌐 ترجمة"
   },
   "log.tr_hide": {
     "ja": "🌐 翻訳を閉じる",
@@ -1207,7 +1927,13 @@
     "es": "🌐 Ocultar traducción",
     "it": "🌐 Nascondi traduzione",
     "pt": "🌐 Ocultar tradução",
-    "vi": "🌐 Ẩn bản dịch"
+    "vi": "🌐 Ẩn bản dịch",
+    "ru": "🌐 Скрыть перевод",
+    "ko": "🌐 번역 숨기기",
+    "zh": "🌐 隐藏翻译",
+    "el": "🌐 Απόκρυψη μετάφρασης",
+    "nl": "🌐 Vertaling verbergen",
+    "ar": "🌐 إخفاء الترجمة"
   },
   "log.tr_loading": {
     "ja": "翻訳中…",
@@ -1217,7 +1943,13 @@
     "es": "Traduciendo…",
     "it": "Traduzione…",
     "pt": "A traduzir…",
-    "vi": "Đang dịch…"
+    "vi": "Đang dịch…",
+    "ru": "Перевод…",
+    "ko": "번역 중…",
+    "zh": "翻译中…",
+    "el": "Μετάφραση…",
+    "nl": "Vertalen…",
+    "ar": "جارٍ الترجمة…"
   },
   "log.tr_dl": {
     "ja": "翻訳データを準備中… {p}%",
@@ -1227,7 +1959,13 @@
     "es": "Preparando datos de traducción… {p}%",
     "it": "Preparazione dei dati di traduzione… {p}%",
     "pt": "A preparar dados de tradução… {p}%",
-    "vi": "Đang chuẩn bị dữ liệu dịch… {p}%"
+    "vi": "Đang chuẩn bị dữ liệu dịch… {p}%",
+    "ru": "Подготовка данных для перевода… {p}%",
+    "ko": "번역 데이터 준비 중… {p}%",
+    "zh": "正在准备翻译数据… {p}%",
+    "el": "Προετοιμασία δεδομένων μετάφρασης… {p}%",
+    "nl": "Vertaalgegevens voorbereiden… {p}%",
+    "ar": "جارٍ تجهيز بيانات الترجمة… {p}%"
   },
   "log.tr_fail": {
     "ja": "翻訳できませんでした。",
@@ -1237,7 +1975,13 @@
     "es": "No se pudo traducir.",
     "it": "Impossibile tradurre.",
     "pt": "Não foi possível traduzir.",
-    "vi": "Không thể dịch."
+    "vi": "Không thể dịch.",
+    "ru": "Не удалось перевести.",
+    "ko": "번역할 수 없습니다.",
+    "zh": "无法翻译。",
+    "el": "Δεν ήταν δυνατή η μετάφραση.",
+    "nl": "Vertalen is niet gelukt.",
+    "ar": "تعذّرت الترجمة."
   },
   "log.tr_ext": {
     "ja": "このブラウザ内では翻訳できません。外部の翻訳サイトで開く ↗",
@@ -1247,7 +1991,13 @@
     "es": "No se puede traducir en este navegador. Abrir en un traductor externo ↗",
     "it": "Impossibile tradurre in questo browser. Apri in un traduttore esterno ↗",
     "pt": "Não é possível traduzir neste navegador. Abrir num tradutor externo ↗",
-    "vi": "Trình duyệt này không dịch được. Mở bằng trình dịch bên ngoài ↗"
+    "vi": "Trình duyệt này không dịch được. Mở bằng trình dịch bên ngoài ↗",
+    "ru": "В этом браузере перевод недоступен. Откройте во внешнем переводчике ↗",
+    "ko": "이 브라우저에서는 번역할 수 없습니다. 외부 번역기로 열기 ↗",
+    "zh": "此浏览器内无法翻译。请在外部翻译工具中打开 ↗",
+    "el": "Δεν είναι δυνατή η μετάφραση σε αυτό το πρόγραμμα περιήγησης. Άνοιγμα σε εξωτερικό μεταφραστή ↗",
+    "nl": "Vertalen is in deze browser niet mogelijk. Openen in een externe vertaler ↗",
+    "ar": "لا يمكن الترجمة داخل هذا المتصفح. افتح في مترجم خارجي ↗"
   },
   "log.tr_auto": {
     "ja": "他の言語のコメントを自動で翻訳する（ブラウザの翻訳機能）",
@@ -1257,7 +2007,13 @@
     "es": "Traducir automáticamente los comentarios en otros idiomas (traducción del navegador)",
     "it": "Traduci automaticamente i commenti in altre lingue (traduzione del browser)",
     "pt": "Traduzir automaticamente comentários noutros idiomas (tradução do navegador)",
-    "vi": "Tự động dịch bình luận bằng ngôn ngữ khác (dịch của trình duyệt)"
+    "vi": "Tự động dịch bình luận bằng ngôn ngữ khác (dịch của trình duyệt)",
+    "ru": "Автоматически переводить комментарии на других языках (перевод в браузере)",
+    "ko": "다른 언어로 쓴 댓글 자동 번역 (브라우저 번역)",
+    "zh": "自动翻译其他语言的评论（浏览器翻译）",
+    "el": "Αυτόματη μετάφραση σχολίων σε άλλες γλώσσες (μετάφραση προγράμματος περιήγησης)",
+    "nl": "Opmerkingen in andere talen automatisch vertalen (browservertaling)",
+    "ar": "ترجمة التعليقات المكتوبة بلغات أخرى تلقائيًا (ترجمة المتصفح)"
   },
   "opt.audio_label": {
     "ja": "動画の音",
@@ -1267,7 +2023,13 @@
     "es": "Audio del video",
     "it": "Audio del video",
     "pt": "Áudio do vídeo",
-    "vi": "Âm thanh video"
+    "vi": "Âm thanh video",
+    "ru": "Звук видео",
+    "ko": "영상 소리",
+    "zh": "视频声音",
+    "el": "Ήχος βίντεο",
+    "nl": "Videogeluid",
+    "ar": "صوت الفيديو"
   },
   "opt.audio_keep": {
     "ja": "元の音を残す",
@@ -1277,7 +2039,13 @@
     "es": "Mantener el sonido original",
     "it": "Mantieni l'audio originale",
     "pt": "Manter o som original",
-    "vi": "Giữ âm thanh gốc"
+    "vi": "Giữ âm thanh gốc",
+    "ru": "Оставить оригинальный звук",
+    "ko": "원본 소리 유지",
+    "zh": "保留原声",
+    "el": "Διατήρηση αρχικού ήχου",
+    "nl": "Originele geluid behouden",
+    "ar": "الإبقاء على الصوت الأصلي"
   },
   "opt.audio_mute": {
     "ja": "音を消す（無音）",
@@ -1287,7 +2055,13 @@
     "es": "Silenciar (sin sonido)",
     "it": "Disattiva audio (muto)",
     "pt": "Silenciar (sem som)",
-    "vi": "Tắt tiếng (không âm thanh)"
+    "vi": "Tắt tiếng (không âm thanh)",
+    "ru": "Без звука (отключить)",
+    "ko": "음소거 (소리 없음)",
+    "zh": "静音（无声）",
+    "el": "Σίγαση (χωρίς ήχο)",
+    "nl": "Dempen (geen geluid)",
+    "ar": "كتم الصوت (بدون صوت)"
   },
   "opt.bgm": {
     "ja": "BGMを追加する",
@@ -1297,7 +2071,13 @@
     "es": "Añadir música de fondo (BGM)",
     "it": "Aggiungi musica di sottofondo (BGM)",
     "pt": "Adicionar música de fundo (BGM)",
-    "vi": "Thêm nhạc nền (BGM)"
+    "vi": "Thêm nhạc nền (BGM)",
+    "ru": "Добавить фоновую музыку (BGM)",
+    "ko": "배경음악(BGM) 추가",
+    "zh": "添加背景音乐（BGM）",
+    "el": "Προσθήκη μουσικής υπόκρουσης (BGM)",
+    "nl": "Achtergrondmuziek (BGM) toevoegen",
+    "ar": "إضافة موسيقى خلفية (BGM)"
   },
   "opt.bgm_note": {
     "ja": "（音源ファイルを自分で指定します）",
@@ -1307,7 +2087,13 @@
     "es": "(elige tu propio archivo de audio)",
     "it": "(scegli il tuo file audio)",
     "pt": "(escolha seu próprio arquivo de áudio)",
-    "vi": "(tự chọn tệp âm thanh)"
+    "vi": "(tự chọn tệp âm thanh)",
+    "ru": "(выберите свой аудиофайл)",
+    "ko": "(직접 음원 파일을 선택)",
+    "zh": "（自行选择音频文件）",
+    "el": "(επιλέξτε δικό σας αρχείο ήχου)",
+    "nl": "(kies je eigen audiobestand)",
+    "ar": "(اختر ملفًا صوتيًا خاصًا بك)"
   },
   "bgm.notice_title": {
     "ja": "⚠️ BGMのご利用上の注意（必ずお読みください）",
@@ -1317,7 +2103,13 @@
     "es": "⚠️ Avisos sobre el uso de BGM (léelos)",
     "it": "⚠️ Avvertenze sull'uso della BGM (da leggere)",
     "pt": "⚠️ Avisos sobre o uso de BGM (leia)",
-    "vi": "⚠️ Lưu ý khi dùng BGM (vui lòng đọc)"
+    "vi": "⚠️ Lưu ý khi dùng BGM (vui lòng đọc)",
+    "ru": "⚠️ Важно при использовании BGM (прочтите)",
+    "ko": "⚠️ BGM 이용 시 주의사항 (꼭 읽어 주세요)",
+    "zh": "⚠️ BGM 使用注意事项（请务必阅读）",
+    "el": "⚠️ Σημειώσεις για τη χρήση BGM (διαβάστε)",
+    "nl": "⚠️ Opmerkingen over het gebruik van BGM (lees dit)",
+    "ar": "⚠️ ملاحظات حول استخدام BGM (يُرجى القراءة)"
   },
   "bgm.n1": {
     "ja": "BGMを利用する際は、規約に基づきご自身で配布元ページから直接ダウンロードした音源ファイルをご指定ください（当ツール側で音源の保存・再配布は行いません）。",
@@ -1327,7 +2119,13 @@
     "es": "Para usar BGM, selecciona un archivo de audio que hayas descargado tú mismo, según sus términos, directamente desde la página del distribuidor. Esta herramienta no almacena ni redistribuye audio.",
     "it": "Per usare la BGM, seleziona un file audio che hai scaricato tu stesso, nel rispetto dei termini, direttamente dalla pagina del distributore. Questo strumento non salva né ridistribuisce alcun audio.",
     "pt": "Para usar BGM, selecione um arquivo de áudio que você mesmo baixou, de acordo com os termos, diretamente da página do distribuidor. Esta ferramenta não armazena nem redistribui áudio.",
-    "vi": "Khi dùng BGM, hãy chọn tệp âm thanh do chính bạn tải trực tiếp từ trang của nhà phân phối theo đúng điều khoản. Công cụ này không lưu hay phân phối lại âm thanh."
+    "vi": "Khi dùng BGM, hãy chọn tệp âm thanh do chính bạn tải trực tiếp từ trang của nhà phân phối theo đúng điều khoản. Công cụ này không lưu hay phân phối lại âm thanh.",
+    "ru": "При использовании BGM выбирайте аудиофайл, который вы сами скачали по его условиям прямо со страницы правообладателя или дистрибьютора. Этот инструмент не хранит и не распространяет музыку.",
+    "ko": "BGM을 사용할 때는 이용 약관에 따라 배포처 페이지에서 직접 내려받은 음원 파일을 지정해 주세요. 이 도구는 음원을 저장하거나 재배포하지 않습니다.",
+    "zh": "使用 BGM 时，请指定你已按其条款、直接从发布方页面自行下载的音频文件。本工具不会保存或再分发任何音源。",
+    "el": "Όταν χρησιμοποιείτε BGM, επιλέξτε αρχείο ήχου που κατεβάσατε εσείς οι ίδιοι, σύμφωνα με τους όρους του, απευθείας από τη σελίδα του διανομέα. Το εργαλείο δεν αποθηκεύει ούτε αναδιανέμει ήχο.",
+    "nl": "Kies bij BGM een audiobestand dat je zelf, volgens de voorwaarden, rechtstreeks van de pagina van de distributeur hebt gedownload. Deze tool slaat geen audio op en verspreidt die niet.",
+    "ar": "عند استخدام BGM، اختر ملفًا صوتيًا قمت بتنزيله بنفسك وفق شروطه مباشرةً من صفحة الجهة الموزّعة. لا تقوم هذه الأداة بحفظ أي صوت أو إعادة توزيعه."
   },
   "bgm.n2": {
     "ja": "「コンテンツID登録済み」の楽曲を使用すると、動画投稿サイト等で自動の権利申し立てが発生する場合があります。音源の利用条件の確認や公開時の対応はご自身の責任で行ってください。",
@@ -1337,7 +2135,13 @@
     "es": "Usar una pista registrada en Content ID puede provocar reclamaciones automáticas de derechos de autor en sitios de vídeo. Revisar las condiciones de uso y gestionar la publicación es responsabilidad tuya.",
     "it": "L'uso di un brano registrato in Content ID può causare rivendicazioni automatiche di copyright sui siti di condivisione video. Verificare le condizioni d'uso e gestire la pubblicazione è una tua responsabilità.",
     "pt": "Usar uma faixa registrada no Content ID pode gerar reivindicações automáticas de direitos autorais em sites de vídeo. Verificar os termos de uso e lidar com a publicação é de sua responsabilidade.",
-    "vi": "Dùng bản nhạc đã đăng ký Content ID có thể bị khiếu nại bản quyền tự động trên các trang chia sẻ video. Việc kiểm tra điều khoản sử dụng và xử lý khi đăng tải là trách nhiệm của bạn."
+    "vi": "Dùng bản nhạc đã đăng ký Content ID có thể bị khiếu nại bản quyền tự động trên các trang chia sẻ video. Việc kiểm tra điều khoản sử dụng và xử lý khi đăng tải là trách nhiệm của bạn.",
+    "ru": "Использование трека, зарегистрированного в Content ID, может привести к автоматическим претензиям по авторским правам на видеоплатформах. Проверка условий использования музыки и действия при публикации — ваша ответственность.",
+    "ko": "Content ID에 등록된 곡을 사용하면 동영상 사이트 등에서 자동 저작권 신고가 발생할 수 있습니다. 음원의 이용 조건 확인과 공개 시의 대응은 본인의 책임으로 해 주세요.",
+    "zh": "使用已在 Content ID 登记的曲目，可能会在视频网站等平台触发自动版权申诉。音源使用条款的确认及发布时的处理由你自行负责。",
+    "el": "Η χρήση κομματιού καταχωρισμένου στο Content ID μπορεί να προκαλέσει αυτόματες αξιώσεις πνευματικών δικαιωμάτων σε πλατφόρμες βίντεο. Ο έλεγχος των όρων χρήσης του ήχου και ο χειρισμός κατά τη δημοσίευση είναι δική σας ευθύνη.",
+    "nl": "Het gebruik van een nummer dat in Content ID is geregistreerd, kan op videoplatforms automatische auteursrechtclaims veroorzaken. Het controleren van de gebruiksvoorwaarden en de afhandeling bij publicatie zijn je eigen verantwoordelijkheid.",
+    "ar": "قد يؤدي استخدام مقطع مسجّل في Content ID إلى مطالبات تلقائية بحقوق النشر على مواقع الفيديو. التحقق من شروط استخدام الصوت والتعامل مع النشر مسؤوليتك الخاصة."
   },
   "bgm.n3": {
     "ja": "選択した音源ファイルはサーバーへ保存せず、ブラウザのメモリ上で一時的に読み込んで処理します。お使いの端末のメモリ状況やファイルサイズによっては動作が重くなることがあるため、不安定な場合は他のタブを閉じるかページを再読み込みしてお試しください（処理結果や動作による損害等については責任を負いかねます）。",
@@ -1347,7 +2151,13 @@
     "es": "El archivo de audio elegido no se guarda en ningún servidor; se carga temporalmente en la memoria del navegador y se procesa allí. Según la memoria del dispositivo y el tamaño del archivo, puede ir lento. Si es inestable, cierra otras pestañas o recarga la página (no nos responsabilizamos de daños derivados del resultado o del funcionamiento).",
     "it": "Il file audio scelto non viene salvato su alcun server; viene caricato temporaneamente nella memoria del browser ed elaborato lì. In base alla memoria del dispositivo e alla dimensione del file, può risultare lento. Se è instabile, chiudi le altre schede o ricarica la pagina (non siamo responsabili per danni derivanti dal risultato o dal funzionamento).",
     "pt": "O arquivo de áudio escolhido não é salvo em nenhum servidor; ele é carregado temporariamente na memória do navegador e processado ali. Dependendo da memória do dispositivo e do tamanho do arquivo, pode ficar lento. Se instável, feche outras abas ou recarregue a página (não nos responsabilizamos por danos decorrentes do resultado ou da operação).",
-    "vi": "Tệp âm thanh đã chọn không được lưu lên máy chủ; nó chỉ được tải tạm vào bộ nhớ của trình duyệt để xử lý. Tùy bộ nhớ thiết bị và dung lượng tệp, máy có thể chạy chậm. Nếu không ổn định, hãy đóng các tab khác hoặc tải lại trang rồi thử lại (chúng tôi không chịu trách nhiệm về thiệt hại phát sinh từ kết quả hoặc hoạt động)."
+    "vi": "Tệp âm thanh đã chọn không được lưu lên máy chủ; nó chỉ được tải tạm vào bộ nhớ của trình duyệt để xử lý. Tùy bộ nhớ thiết bị và dung lượng tệp, máy có thể chạy chậm. Nếu không ổn định, hãy đóng các tab khác hoặc tải lại trang rồi thử lại (chúng tôi không chịu trách nhiệm về thiệt hại phát sinh từ kết quả hoặc hoạt động).",
+    "ru": "Выбранный аудиофайл не сохраняется на сервере: он временно загружается в память браузера и обрабатывается там. В зависимости от памяти устройства и размера файла работа может замедляться. Если появятся сбои, закройте другие вкладки или перезагрузите страницу и повторите (мы не несём ответственности за ущерб, связанный с результатом или работой).",
+    "ko": "선택한 음원 파일은 서버에 저장되지 않으며, 브라우저 메모리에 일시적으로 불러와 처리됩니다. 기기의 메모리 상태나 파일 크기에 따라 동작이 느려질 수 있으니, 불안정하면 다른 탭을 닫거나 페이지를 새로고침한 뒤 다시 시도해 주세요(처리 결과나 동작으로 인한 손해에 대해서는 책임을 지지 않습니다).",
+    "zh": "所选音源文件不会保存到服务器，而是临时载入浏览器内存中处理。受设备内存状况和文件大小影响，运行可能变慢；如果不稳定，请关闭其他标签页或重新加载页面后再试（对于处理结果或运行所造成的损失，我们不承担责任）。",
+    "el": "Το επιλεγμένο αρχείο ήχου δεν αποθηκεύεται σε κανέναν διακομιστή· φορτώνεται προσωρινά στη μνήμη του προγράμματος περιήγησης και επεξεργάζεται εκεί. Ανάλογα με τη μνήμη της συσκευής και το μέγεθος του αρχείου, ενδέχεται να λειτουργεί αργά. Αν γίνει ασταθές, κλείστε άλλες καρτέλες ή φορτώστε ξανά τη σελίδα και δοκιμάστε πάλι (δεν φέρουμε ευθύνη για ζημιές από το αποτέλεσμα ή τη λειτουργία).",
+    "nl": "Het gekozen audiobestand wordt niet op een server opgeslagen; het wordt tijdelijk in het geheugen van de browser geladen en daar verwerkt. Afhankelijk van het geheugen van je apparaat en de bestandsgrootte kan het traag draaien. Als het onstabiel wordt, sluit dan andere tabbladen of laad de pagina opnieuw en probeer het nog eens (we zijn niet aansprakelijk voor schade door het resultaat of de werking).",
+    "ar": "لا يتم حفظ ملف الصوت المحدد على أي خادم، بل يُحمَّل مؤقتًا في ذاكرة المتصفح ويُعالَج هناك. قد يبطؤ التشغيل بحسب ذاكرة جهازك وحجم الملف؛ فإذا أصبح غير مستقر، أغلق علامات التبويب الأخرى أو أعد تحميل الصفحة وحاول مجددًا (لا نتحمل المسؤولية عن أي أضرار ناتجة عن النتائج أو التشغيل)."
   },
   "bgm.fade_note": {
     "ja": "※BGMは動画の終わりに約3秒かけてフェードアウトします。音源が動画より短い場合はくり返し再生します。",
@@ -1357,7 +2167,13 @@
     "es": "※ La BGM se desvanece durante unos 3 segundos al final del video. Si el audio es más corto que el video, se repite.",
     "it": "※ La BGM sfuma in circa 3 secondi alla fine del video. Se l'audio è più breve del video, viene ripetuto.",
     "pt": "※ A BGM some em cerca de 3 segundos no fim do vídeo. Se o áudio for mais curto que o vídeo, ele se repete.",
-    "vi": "※ BGM sẽ nhỏ dần trong khoảng 3 giây ở cuối video. Nếu âm thanh ngắn hơn video, nó sẽ lặp lại."
+    "vi": "※ BGM sẽ nhỏ dần trong khoảng 3 giây ở cuối video. Nếu âm thanh ngắn hơn video, nó sẽ lặp lại.",
+    "ru": "※ В конце видео BGM плавно затухает примерно за 3 секунды. Если аудио короче видео, оно повторяется.",
+    "ko": "※ BGM은 영상 끝에서 약 3초에 걸쳐 페이드아웃됩니다. 음원이 영상보다 짧으면 반복 재생됩니다.",
+    "zh": "※ BGM 会在视频结尾用约 3 秒淡出。若音源比视频短，则会循环播放。",
+    "el": "※ Η BGM σβήνει σταδιακά σε περίπου 3 δευτερόλεπτα στο τέλος του βίντεο. Αν ο ήχος είναι μικρότερος από το βίντεο, επαναλαμβάνεται.",
+    "nl": "※ De BGM vervaagt aan het einde van de video in ongeveer 3 seconden. Is het audiobestand korter dan de video, dan wordt het herhaald.",
+    "ar": "※ تتلاشى BGM تدريجيًا خلال نحو 3 ثوانٍ في نهاية الفيديو. إذا كان الصوت أقصر من الفيديو فسيُعاد تشغيله."
   },
   "bgm.pick": {
     "ja": "🎵 BGMファイルを選ぶ",
@@ -1367,7 +2183,13 @@
     "es": "🎵 Elegir archivo BGM",
     "it": "🎵 Scegli il file BGM",
     "pt": "🎵 Escolher arquivo BGM",
-    "vi": "🎵 Chọn tệp BGM"
+    "vi": "🎵 Chọn tệp BGM",
+    "ru": "🎵 Выбрать файл BGM",
+    "ko": "🎵 BGM 파일 선택",
+    "zh": "🎵 选择 BGM 文件",
+    "el": "🎵 Επιλογή αρχείου BGM",
+    "nl": "🎵 BGM-bestand kiezen",
+    "ar": "🎵 اختيار ملف BGM"
   },
   "bgm.none": {
     "ja": "ファイル未選択",
@@ -1377,7 +2199,13 @@
     "es": "Ningún archivo seleccionado",
     "it": "Nessun file selezionato",
     "pt": "Nenhum arquivo selecionado",
-    "vi": "Chưa chọn tệp"
+    "vi": "Chưa chọn tệp",
+    "ru": "Файл не выбран",
+    "ko": "선택된 파일 없음",
+    "zh": "未选择文件",
+    "el": "Δεν έχει επιλεγεί αρχείο",
+    "nl": "Geen bestand gekozen",
+    "ar": "لم يتم اختيار ملف"
   },
   "bgm.vol": {
     "ja": "BGMの音量",
@@ -1387,7 +2215,13 @@
     "es": "Volumen de la BGM",
     "it": "Volume della BGM",
     "pt": "Volume da BGM",
-    "vi": "Âm lượng BGM"
+    "vi": "Âm lượng BGM",
+    "ru": "Громкость BGM",
+    "ko": "BGM 볼륨",
+    "zh": "BGM 音量",
+    "el": "Ένταση BGM",
+    "nl": "BGM-volume",
+    "ar": "مستوى صوت BGM"
   },
   "bgm.ack": {
     "ja": "上記の注意事項を読み、同意しました",
@@ -1397,7 +2231,13 @@
     "es": "He leído y acepto los avisos anteriores",
     "it": "Ho letto e accetto le avvertenze sopra",
     "pt": "Li e concordo com os avisos acima",
-    "vi": "Tôi đã đọc và đồng ý với các lưu ý trên"
+    "vi": "Tôi đã đọc và đồng ý với các lưu ý trên",
+    "ru": "Я прочитал(а) и принимаю приведённые выше замечания",
+    "ko": "위 주의사항을 읽고 동의합니다",
+    "zh": "我已阅读并同意以上注意事项",
+    "el": "Διάβασα και συμφωνώ με τις παραπάνω σημειώσεις",
+    "nl": "Ik heb de bovenstaande opmerkingen gelezen en ga akkoord",
+    "ar": "لقد قرأت الملاحظات أعلاه وأوافق عليها"
   },
   "bgm.err_nofile": {
     "ja": "BGMのファイルを選んでください。",
@@ -1407,7 +2247,13 @@
     "es": "Elige un archivo BGM.",
     "it": "Scegli un file BGM.",
     "pt": "Escolha um arquivo BGM.",
-    "vi": "Vui lòng chọn tệp BGM."
+    "vi": "Vui lòng chọn tệp BGM.",
+    "ru": "Выберите файл BGM.",
+    "ko": "BGM 파일을 선택해 주세요.",
+    "zh": "请选择 BGM 文件。",
+    "el": "Επιλέξτε ένα αρχείο BGM.",
+    "nl": "Kies een BGM-bestand.",
+    "ar": "يُرجى اختيار ملف BGM."
   },
   "bgm.err_ack": {
     "ja": "BGMの注意事項を確認し、チェックを入れてください。",
@@ -1417,7 +2263,13 @@
     "es": "Lee los avisos de BGM y marca la casilla.",
     "it": "Leggi le avvertenze sulla BGM e spunta la casella.",
     "pt": "Leia os avisos da BGM e marque a caixa.",
-    "vi": "Vui lòng đọc lưu ý về BGM và đánh dấu vào ô."
+    "vi": "Vui lòng đọc lưu ý về BGM và đánh dấu vào ô.",
+    "ru": "Прочтите замечания о BGM и поставьте галочку.",
+    "ko": "BGM 주의사항을 읽고 체크해 주세요.",
+    "zh": "请阅读 BGM 注意事项并勾选复选框。",
+    "el": "Διαβάστε τις σημειώσεις BGM και επιλέξτε το πλαίσιο.",
+    "nl": "Lees de BGM-opmerkingen en vink het vakje aan.",
+    "ar": "يُرجى قراءة ملاحظات BGM ووضع علامة في المربع."
   },
   "bgm.err_decode": {
     "ja": "BGMファイルを読み込めませんでした。別の形式（MP3・M4A・WAVなど）でお試しください。",
@@ -1427,7 +2279,13 @@
     "es": "No se pudo leer el archivo BGM. Prueba otro formato (MP3, M4A, WAV, etc.).",
     "it": "Impossibile leggere il file BGM. Prova un altro formato (MP3, M4A, WAV, ecc.).",
     "pt": "Não foi possível ler o arquivo BGM. Tente outro formato (MP3, M4A, WAV etc.).",
-    "vi": "Không đọc được tệp BGM. Hãy thử định dạng khác (MP3, M4A, WAV, v.v.)."
+    "vi": "Không đọc được tệp BGM. Hãy thử định dạng khác (MP3, M4A, WAV, v.v.).",
+    "ru": "Не удалось прочитать файл BGM. Попробуйте другой формат (MP3, M4A, WAV и т. д.).",
+    "ko": "BGM 파일을 읽을 수 없습니다. 다른 형식(MP3, M4A, WAV 등)으로 시도해 주세요.",
+    "zh": "无法读取 BGM 文件。请尝试其他格式（MP3、M4A、WAV 等）。",
+    "el": "Δεν ήταν δυνατή η ανάγνωση του αρχείου BGM. Δοκιμάστε άλλη μορφή (MP3, M4A, WAV κ.λπ.).",
+    "nl": "Het BGM-bestand kon niet worden gelezen. Probeer een ander formaat (MP3, M4A, WAV enz.).",
+    "ar": "تعذّرت قراءة ملف BGM. جرّب صيغة أخرى (MP3 أو M4A أو WAV وغيرها)."
   },
   "bgm.err_big": {
     "ja": "BGMファイルが大きすぎます（上限60MB）。サイズの小さいファイルをご指定ください。",
@@ -1437,7 +2295,13 @@
     "es": "El archivo BGM es demasiado grande (límite 60 MB). Elige uno más pequeño.",
     "it": "Il file BGM è troppo grande (limite 60 MB). Scegli un file più piccolo.",
     "pt": "O arquivo BGM é grande demais (limite 60 MB). Escolha um arquivo menor.",
-    "vi": "Tệp BGM quá lớn (tối đa 60 MB). Hãy chọn tệp nhỏ hơn."
+    "vi": "Tệp BGM quá lớn (tối đa 60 MB). Hãy chọn tệp nhỏ hơn.",
+    "ru": "Файл BGM слишком большой (лимит 60 МБ). Выберите файл меньшего размера.",
+    "ko": "BGM 파일이 너무 큽니다(최대 60MB). 더 작은 파일을 선택해 주세요.",
+    "zh": "BGM 文件过大（上限 60 MB）。请选择更小的文件。",
+    "el": "Το αρχείο BGM είναι πολύ μεγάλο (όριο 60 MB). Επιλέξτε μικρότερο αρχείο.",
+    "nl": "Het BGM-bestand is te groot (limiet 60 MB). Kies een kleiner bestand.",
+    "ar": "ملف BGM كبير جدًا (الحد الأقصى 60 ميغابايت). اختر ملفًا أصغر."
   },
   "bgm.err_noac": {
     "ja": "このブラウザではBGMの合成に対応していません。",
@@ -1447,7 +2311,13 @@
     "es": "Este navegador no admite la mezcla de BGM.",
     "it": "Questo browser non supporta il mix della BGM.",
     "pt": "Este navegador não suporta a mixagem de BGM.",
-    "vi": "Trình duyệt này không hỗ trợ ghép BGM."
+    "vi": "Trình duyệt này không hỗ trợ ghép BGM.",
+    "ru": "Этот браузер не поддерживает микширование BGM.",
+    "ko": "이 브라우저는 BGM 합성을 지원하지 않습니다.",
+    "zh": "此浏览器不支持混入 BGM。",
+    "el": "Αυτό το πρόγραμμα περιήγησης δεν υποστηρίζει ανάμειξη BGM.",
+    "nl": "Deze browser ondersteunt het mixen van BGM niet.",
+    "ar": "هذا المتصفح لا يدعم دمج BGM."
   },
   "bgm.loading": {
     "ja": "BGMを読み込み中…",
@@ -1457,7 +2327,13 @@
     "es": "Cargando BGM…",
     "it": "Caricamento BGM…",
     "pt": "Carregando BGM…",
-    "vi": "Đang tải BGM…"
+    "vi": "Đang tải BGM…",
+    "ru": "Загрузка BGM…",
+    "ko": "BGM 불러오는 중…",
+    "zh": "正在加载 BGM…",
+    "el": "Φόρτωση BGM…",
+    "nl": "BGM laden…",
+    "ar": "جارٍ تحميل BGM…"
   },
   "opt.intro": {
     "ja": "地球ズームのオープニングを入れる",
@@ -1467,7 +2343,13 @@
     "es": "Añadir intro con zoom a la Tierra",
     "it": "Aggiungi intro con zoom sulla Terra",
     "pt": "Adicionar abertura com zoom na Terra",
-    "vi": "Thêm đoạn mở đầu zoom Trái Đất"
+    "vi": "Thêm đoạn mở đầu zoom Trái Đất",
+    "ru": "Добавить вступление с зумом на Землю",
+    "ko": "지구 줌 오프닝 추가",
+    "zh": "添加地球缩放开场",
+    "el": "Προσθήκη εισαγωγής με ζουμ στη Γη",
+    "nl": "Aarde-zoomopening toevoegen",
+    "ar": "إضافة مقدمة تقريب من الأرض"
   },
   "opt.intro_note": {
     "ja": "（スポットの位置へ約3.6秒でズーム。日付とスポット名が入ります）",
@@ -1477,6 +2359,60 @@
     "es": "(zoom al spot en ~3.6 s, con fecha y nombre del spot)",
     "it": "(zoom sullo spot in ~3.6 s, con data e nome dello spot)",
     "pt": "(zoom até o pico em ~3.6 s, com data e nome do pico)",
-    "vi": "(zoom tới điểm chơi trong ~2 giây, kèm ngày và tên điểm)"
+    "vi": "(zoom tới điểm chơi trong ~2 giây, kèm ngày và tên điểm)",
+    "ru": "(приближение к споту за ~3,6 с, с датой и названием спота)",
+    "ko": "(약 3.6초 만에 스팟으로 줌인, 날짜와 스팟 이름 표시)",
+    "zh": "（约 3.6 秒缩放到该地点，并显示日期和地点名称）",
+    "el": "(ζουμ στο spot σε ~3,6 δευτ., με ημερομηνία και όνομα spot)",
+    "nl": "(zoomt in ~3,6 s naar de spot, met datum & spotnaam)",
+    "ar": "(تقريب إلى الموقع خلال ~3.6 ثانية مع التاريخ واسم الموقع)"
+  },
+  "tr.fail": {
+    "ja": "⚠️ 自動翻訳に失敗しました（通信エラー、または無料翻訳の利用上限の可能性）",
+    "en": "⚠️ Auto-translate failed (network error or free quota reached)",
+    "de": "⚠️ Auto-Übersetzung fehlgeschlagen (Netzwerkfehler oder Gratis-Limit erreicht)",
+    "fr": "⚠️ Échec de la traduction auto (erreur réseau ou quota gratuit atteint)",
+    "es": "⚠️ Falló la traducción auto (error de red o cuota gratuita agotada)",
+    "it": "⚠️ Traduzione auto non riuscita (errore di rete o limite gratuito raggiunto)",
+    "pt": "⚠️ Falha na tradução auto (erro de rede ou cota gratuita esgotada)",
+    "vi": "⚠️ Dịch tự động thất bại (lỗi mạng hoặc hết hạn mức miễn phí)",
+    "ru": "⚠️ Автоперевод не удался (ошибка сети или исчерпан бесплатный лимит)",
+    "ko": "⚠️ 자동 번역에 실패했습니다 (네트워크 오류 또는 무료 한도 도달)",
+    "zh": "⚠️ 自动翻译失败（网络错误或已达免费额度上限）",
+    "el": "⚠️ Η αυτόματη μετάφραση απέτυχε (σφάλμα δικτύου ή εξάντληση δωρεάν ορίου)",
+    "nl": "⚠️ Automatisch vertalen mislukt (netwerkfout of gratis limiet bereikt)",
+    "ar": "⚠️ فشلت الترجمة التلقائية (خطأ في الشبكة أو بلوغ الحصة المجانية)"
+  },
+  "tr.unavail": {
+    "ja": "⚠️ 自動翻訳を使えません（HTTPS接続・Chrome 138+ が必要）",
+    "en": "⚠️ Auto-translate unavailable (needs HTTPS & Chrome 138+)",
+    "de": "⚠️ Auto-Übersetzung nicht verfügbar (HTTPS & Chrome 138+ nötig)",
+    "fr": "⚠️ Traduction auto indisponible (HTTPS & Chrome 138+ requis)",
+    "es": "⚠️ Traducción auto no disponible (HTTPS y Chrome 138+)",
+    "it": "⚠️ Traduzione auto non disponibile (serve HTTPS e Chrome 138+)",
+    "pt": "⚠️ Tradução auto indisponível (HTTPS e Chrome 138+ necessários)",
+    "vi": "⚠️ Không tự dịch được (cần HTTPS & Chrome 138+)",
+    "ru": "⚠️ Автоперевод недоступен (нужны HTTPS и Chrome 138+)",
+    "ko": "⚠️ 자동 번역을 사용할 수 없습니다 (HTTPS 및 Chrome 138+ 필요)",
+    "zh": "⚠️ 无法使用自动翻译（需要 HTTPS 和 Chrome 138+）",
+    "el": "⚠️ Η αυτόματη μετάφραση δεν είναι διαθέσιμη (απαιτεί HTTPS & Chrome 138+)",
+    "nl": "⚠️ Automatisch vertalen niet beschikbaar (vereist HTTPS & Chrome 138+)",
+    "ar": "⚠️ الترجمة التلقائية غير متاحة (تتطلب HTTPS وChrome 138+)"
+  },
+  "log.map_link": {
+    "ja": "Google Map",
+    "en": "Google Map",
+    "de": "Google Map",
+    "fr": "Google Map",
+    "es": "Google Map",
+    "it": "Google Map",
+    "pt": "Google Map",
+    "vi": "Google Map",
+    "ru": "Google Карты",
+    "ko": "구글 지도",
+    "zh": "谷歌地图",
+    "el": "Google Maps",
+    "nl": "Google Maps",
+    "ar": "خرائط Google"
   }
 }
