@@ -1,25 +1,16 @@
-"use client";
+(function() {
+  var gaId = "G-BRS7GJF9PC";
 
-import Script from "next/script";
+  // gtag.js スクリプト要素を動的に作成
+  var script = document.createElement("script");
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtag/js?id=" + gaId;
+  document.head.appendChild(script);
 
-const GA_ID = "G-BRS7GJF9PC";
-
-export function GoogleAnalytics() {
-  return (
-    <>
-      <Script
-        src="https://www.googletagmanager.com/gtag/js?id=G-BRS7GJF9PC"
-        strategy="afterInteractive"
-      />
-      <Script id="ga4-init" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          window.gtag = gtag;
-          gtag('js', new Date());
-          gtag('config', '${GA_ID}');
-        `}
-      </Script>
-    </>
-  );
-}
+  // dataLayer と gtag 関数の初期化
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', gaId);
+})();
