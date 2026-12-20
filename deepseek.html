@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>Wind Sports Spots Map (Ried Spots Demo)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+  html, body { height: 100%; margin: 0; }
+  #map { height: 100%; width: 100%; }
+  .spot-popup { font-size: 13px; }
+  .spot-popup strong { display: block; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// 添付 JSON のサンプル（実際は 3800 件の spots 配列を読み込む）
+const riedData = {
+  "schema": 1,
+  "updated": "2026-12-18",
+  "count": 3800,
+  "spots": [
+    {
+      "id": "jolly_beach_aq",
+      "name": "Jolly Beach",
+      "display": "Jolly Beach（アンティグア・バーブーダ）",
+      "country": "AG",
+      "tz": "America/Antigua",
+      "lat": 17.03,
+      "lon": -61.89
+    },
+    {
+      "id": "pigeon_point_aq",
+      "name": "Pigeon Point Beach",
+      "display": "Pigeon Point Beach（アンティグア・バーブーダ）",
+      "country": "AG",
+      "tz": "America/Antigua",
+      "lat": 17.16,
+      "lon": -61.80
+    }
+    // ... 残り 3798 件
+  ]
+};
+
+// 地図初期化：世界全体が見えるように設定
+const map = L.map('map', {
+  center: [20, 0],
+  zoom: 2,
+  minZoom: 2,
+  maxZoom: 18
+});
+
+// ベースマップ（OpenStreetMap）
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+
+// Ried スポットをプロット
+riedData.spots.forEach(spot => {
+  const marker = L.circleMarker([spot.lat, spot.lon], {
+    radius: 6,
+    fillColor: '#e74c3c',
+    color: '#ffffff',
+    weight: 1.5,
+    opacity: 1,
+    fillOpacity: 0.9
+  }).addTo(map);
+
+  marker.bindPopup(`
+    <div class="spot-popup">
+      <strong>${spot.display}</strong>
+      国: ${spot.country}<br>
+      タイムゾーン: ${spot.tz}<br>
+      <small>緯度: ${spot.lat}, 経度: ${spot.lon}</small>
+    </div>
+  `);
+});
+
+// 3800 件全てを描画する場合、初回表示時に全マーカーを addTo すると
+// パフォーマンスが落ちる可能性があるため、L.markerClusterGroup の利用を推奨。
+</script>
+</body>
+</html>
