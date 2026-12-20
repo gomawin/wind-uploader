@@ -2,85 +2,161 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8" />
-<title>Wind Sports Spots Map (Ried Spots Demo)</title>
+<title>世界の風スポーツスポット地図</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- Leaflet 本体 -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<!-- MarkerCluster プラグイン（unpkg が失敗したら jsDelivr に切替） -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
+      onerror="this.onerror=null; this.href='https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css';" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"
+      onerror="this.onerror=null; this.href='https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css';" />
+
 <style>
-  html, body { height: 100%; margin: 0; }
+  html, body { height: 100%; margin: 0; font-family: -apple-system, "Segoe UI", sans-serif; }
   #map { height: 100%; width: 100%; }
-  .spot-popup { font-size: 13px; }
-  .spot-popup strong { display: block; margin-bottom: 4px; }
+  .spot-popup { font-size: 13px; line-height: 1.5; }
+  .spot-popup strong { display: block; margin-bottom: 4px; font-size: 14px; }
+  .spot-popup small { color: #666; }
+
+  #info {
+    position: absolute; top: 10px; left: 50px; z-index: 999;
+    background: rgba(255,255,255,0.95); padding: 8px 14px; border-radius: 6px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.2); font-size: 13px;
+  }
+  #info b { font-size: 15px; }
+
+  #legend {
+    position: absolute; bottom: 30px; left: 10px; z-index: 999;
+    background: rgba(255,255,255,0.95); padding: 8px 12px; border-radius: 6px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.2); font-size: 12px;
+  }
+  .legend-dot {
+    display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+    background: #e74c3c; border: 1px solid #fff; margin-right: 4px;
+    vertical-align: middle;
+  }
 </style>
 </head>
 <body>
+
 <div id="map"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-// 添付 JSON のサンプル（実際は 3800 件の spots 配列を読み込む）
-const riedData = {
-  "schema": 1,
-  "updated": "2026-12-18",
-  "count": 3800,
-  "spots": [
-    {
-      "id": "jolly_beach_aq",
-      "name": "Jolly Beach",
-      "display": "Jolly Beach（アンティグア・バーブーダ）",
-      "country": "AG",
-      "tz": "America/Antigua",
-      "lat": 17.03,
-      "lon": -61.89
-    },
-    {
-      "id": "pigeon_point_aq",
-      "name": "Pigeon Point Beach",
-      "display": "Pigeon Point Beach（アンティグア・バーブーダ）",
-      "country": "AG",
-      "tz": "America/Antigua",
-      "lat": 17.16,
-      "lon": -61.80
-    }
-    // ... 残り 3798 件
-  ]
-};
+<div id="info">
+  風スポーツスポット: <b id="spotCount">読み込み中…</b>
+</div>
 
-// 地図初期化：世界全体が見えるように設定
+<div id="legend">
+  <span class="legend-dot"></span>Ried スポット（風スポーツ）
+</div>
+
+<!-- Leaflet 本体 -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- MarkerCluster プラグイン（unpkg 失敗時に jsDelivr へフォールバック） -->
+<script>
+(function loadMarkerCluster() {
+  var s = document.createElement('script');
+  s.src = 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js';
+  s.onerror = function () {
+    var alt = document.createElement('script');
+    alt.src = 'https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js';
+    document.head.appendChild(alt);
+  };
+  document.head.appendChild(s);
+})();
+</script>
+
+<script>
+// --- 地図初期化 ---
 const map = L.map('map', {
   center: [20, 0],
   zoom: 2,
   minZoom: 2,
-  maxZoom: 18
+  maxZoom: 18,
+  worldCopyJump: true
 });
 
-// ベースマップ（OpenStreetMap）
+// --- ベースマップ（OSM）※attribution 必須 ---
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  maxZoom: 19
 }).addTo(map);
 
-// Ried スポットをプロット
-riedData.spots.forEach(spot => {
-  const marker = L.circleMarker([spot.lat, spot.lon], {
-    radius: 6,
-    fillColor: '#e74c3c',
-    color: '#ffffff',
-    weight: 1.5,
-    opacity: 1,
-    fillOpacity: 0.9
-  }).addTo(map);
+// --- spots.json の URL（GitHub Pages） ---
+const SPOTS_URL = 'https://gomawin.github.io/wind-uploader/spots.json';
 
-  marker.bindPopup(`
-    <div class="spot-popup">
-      <strong>${spot.display}</strong>
-      国: ${spot.country}<br>
-      タイムゾーン: ${spot.tz}<br>
-      <small>緯度: ${spot.lat}, 経度: ${spot.lon}</small>
-    </div>
-  `);
-});
+// --- MarkerCluster を初期化（プラグイン読込完了後に実行） ---
+function initSpots() {
+  if (typeof L.markerClusterGroup !== 'function') {
+    // プラグインがまだ読めていない場合は少し待ってリトライ
+    setTimeout(initSpots, 300);
+    return;
+  }
 
-// 3800 件全てを描画する場合、初回表示時に全マーカーを addTo すると
-// パフォーマンスが落ちる可能性があるため、L.markerClusterGroup の利用を推奨。
+  const clusterGroup = L.markerClusterGroup({
+    maxClusterRadius: 40,
+    disableClusteringAtZoom: 11,
+    spiderfyOnMaxZoom: true,
+    showCoverageOnHover: false,
+    chunkedLoading: true
+  });
+  map.addLayer(clusterGroup);
+
+  fetch(SPOTS_URL)
+    .then(res => {
+      if (!res.ok) throw new Error('HTTP ' + res.status + ' / ' + res.statusText);
+      return res.json();
+    })
+    .then(data => {
+      const spots = data.spots || [];
+      document.getElementById('spotCount').textContent = spots.length + ' 地点';
+
+      const markers = [];
+      for (const spot of spots) {
+        const marker = L.circleMarker([spot.lat, spot.lon], {
+          radius: 5,
+          fillColor: '#e74c3c',
+          color: '#ffffff',
+          weight: 1.5,
+          opacity: 1,
+          fillOpacity: 0.9
+        });
+
+        marker.bindPopup(`
+          <div class="spot-popup">
+            <strong>${spot.display || spot.name}</strong>
+            国コード: ${spot.country || '-'}<br>
+            タイムゾーン: ${spot.tz || '-'}<br>
+            <small>緯度 ${spot.lat}, 経度 ${spot.lon}</small><br>
+            <small>ID: ${spot.id}</small>
+          </div>
+        `);
+
+        markers.push(marker);
+      }
+      clusterGroup.addLayers(markers);
+    })
+    .catch(err => {
+      document.getElementById('spotCount').textContent = '読み込みエラー';
+      console.error(err);
+      alert(
+        'spots.json の読み込みに失敗しました。\n' +
+        'URL: ' + SPOTS_URL + '\n\n' +
+        '確認事項:\n' +
+        '・GitHub Pages で spots.json が公開されているか\n' +
+        '・リポジトリ名 / ファイル名が正しいか\n' +
+        '・ブラウザのコンソールに CORS エラーが出ていないか\n\n' +
+        err.message
+      );
+    });
+}
+
+// プラグイン読込を待ってから開始
+initSpots();
 </script>
+
 </body>
 </html>
