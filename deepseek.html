@@ -5,10 +5,7 @@
 <title>世界の風スポーツスポット地図</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<!-- Leaflet 本体 -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-
-<!-- MarkerCluster プラグイン（unpkg が失敗したら jsDelivr に切替） -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
       onerror="this.onerror=null; this.href='https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css';" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"
@@ -52,10 +49,8 @@
   <span class="legend-dot"></span>Ried スポット（風スポーツ）
 </div>
 
-<!-- Leaflet 本体 -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-<!-- MarkerCluster プラグイン（unpkg 失敗時に jsDelivr へフォールバック） -->
 <script>
 (function loadMarkerCluster() {
   var s = document.createElement('script');
@@ -70,7 +65,6 @@
 </script>
 
 <script>
-// --- 地図初期化 ---
 const map = L.map('map', {
   center: [20, 0],
   zoom: 2,
@@ -79,19 +73,15 @@ const map = L.map('map', {
   worldCopyJump: true
 });
 
-// --- ベースマップ（OSM）※attribution 必須 ---
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   maxZoom: 19
 }).addTo(map);
 
-// --- spots.json の URL（GitHub Pages） ---
 const SPOTS_URL = 'https://gomawin.github.io/wind-uploader/spots.json';
 
-// --- MarkerCluster を初期化（プラグイン読込完了後に実行） ---
 function initSpots() {
   if (typeof L.markerClusterGroup !== 'function') {
-    // プラグインがまだ読めていない場合は少し待ってリトライ
     setTimeout(initSpots, 300);
     return;
   }
@@ -125,13 +115,22 @@ function initSpots() {
           fillOpacity: 0.9
         });
 
+        // Google Maps へのリンク
+        const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${spot.lat},${spot.lon}`;
+
         marker.bindPopup(`
           <div class="spot-popup">
             <strong>${spot.display || spot.name}</strong>
             国コード: ${spot.country || '-'}<br>
             タイムゾーン: ${spot.tz || '-'}<br>
             <small>緯度 ${spot.lat}, 経度 ${spot.lon}</small><br>
-            <small>ID: ${spot.id}</small>
+            <small>ID: ${spot.id}</small><br>
+            <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer"
+               style="display:inline-block; margin-top:6px; padding:4px 10px;
+                      background:#1a73e8; color:#fff; border-radius:4px;
+                      text-decoration:none; font-size:12px;">
+              📍 Google Maps で開く
+            </a>
           </div>
         `);
 
@@ -144,17 +143,11 @@ function initSpots() {
       console.error(err);
       alert(
         'spots.json の読み込みに失敗しました。\n' +
-        'URL: ' + SPOTS_URL + '\n\n' +
-        '確認事項:\n' +
-        '・GitHub Pages で spots.json が公開されているか\n' +
-        '・リポジトリ名 / ファイル名が正しいか\n' +
-        '・ブラウザのコンソールに CORS エラーが出ていないか\n\n' +
-        err.message
+        'URL: ' + SPOTS_URL + '\n\n' + err.message
       );
     });
 }
 
-// プラグイン読込を待ってから開始
 initSpots();
 </script>
 
